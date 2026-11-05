@@ -329,10 +329,10 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="alert alert-danger">🚨 <strong>미처리 민원</strong> 1건 — 8층 복도 형광등 불량 (2026.03.10 접수, 처리 지연)</div>
 
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">이번 달 점검</div><div class="kpi-value">6</div><div class="kpi-sub">건 (전월 5건)</div></div>
+        <div class="kpi-card"><div class="kpi-label">이번 달 점검</div><div class="kpi-value" id="kpiMonthV">6</div><div class="kpi-sub" id="kpiMonthS">건 (전월 5건)</div></div>
         <div class="kpi-card"><div class="kpi-label">보수 건수</div><div class="kpi-value">2</div><div class="kpi-sub">건 처리중 포함</div></div>
         <div class="kpi-card warn"><div class="kpi-label">미처리 민원</div><div class="kpi-value">1</div><div class="kpi-sub">건 (즉시 조치 필요)</div></div>
-        <div class="kpi-card ok"><div class="kpi-label">안전점검 완료율</div><div class="kpi-value">87%</div><div class="kpi-sub">법정 6/10건</div></div>
+        <div class="kpi-card ok" id="kpiLegalCard"><div class="kpi-label" id="kpiLegalL">안전점검 완료율</div><div class="kpi-value" id="kpiLegalV">87%</div><div class="kpi-sub" id="kpiLegalS">법정 6/10건</div></div>
         <div class="kpi-card ok"><div class="kpi-label">시설 가동률</div><div class="kpi-value">97%</div><div class="kpi-sub">정상 가동 중</div></div>
       </div>
 
@@ -1143,16 +1143,6 @@ function tmplEquip(name,cat,status){
   const statusMap={정상:'현재 정상 가동 중이며 이상 없음. 정기 점검 주기 유지 필요.',필터교체필요:'필터 오염도 증가로 교체 필요. 즉시 교체 조치 요청 권고.',이상:'이상 발생 확인. 전문업체 점검 후 수리/교체 여부 결정 필요.'};
   return `【${name} 설비 점검 의견】\n\n▶ 분류: ${cat}\n▶ 현재 상태: ${status}\n▶ 진단: ${statusMap[status]||'상태 확인 필요.'}\n▶ 권고사항:\n  - 정기 점검 일정 준수 및 점검일지 기록 유지\n  - 이상 징후 발견 시 즉시 담당업체 연락 조치\n  - 설비 교체 예정일 사전 확인 및 예산 반영\n\n※ 본 의견은 템플릿 기반 자동 생성 내용입니다. AI 모드에서는 Claude가 맞춤 분석을 제공합니다.`;
 }
-function aiAnalyzeFacility(){
-  const statusList=DATA.facilities.map(f=>`${f.name}(${f.status})`).join(', ');
-  callAI(`당신은 한국마사회시설관리 대구사업소의 시설관리 전문가입니다.
-현재 12개 설비 현황: ${statusList}
-전체 설비 상태를 분석하고 우선 관리가 필요한 설비와 예방 조치 사항을 5~7줄로 요약해주세요.`,'facilityAI','설비 현황 AI 분석 중...',
-  ()=>{
-    const issues=DATA.facilities.filter(f=>f.status!=='정상');
-    return `【설비 현황 종합 분석 — ${new Date().toLocaleDateString('ko-KR')}】\n\n▶ 전체 설비 ${DATA.facilities.length}개 중 정상 ${DATA.facilities.filter(f=>f.status==='정상').length}개, 조치 필요 ${issues.length}개\n\n▶ 즉시 조치 필요 설비:\n${issues.length?issues.map(f=>`  - ${f.name} (${f.loc}): ${f.status}`).join('\n'):'  - 해당 없음 (전 설비 정상)'}\n\n▶ 예방 관리 권고:\n  - 공조기 필터 교체: 즉시 시행 (공조테크 연락)\n  - 냉각탑 수질관리: D-28 (위생검사원 일정 확인)\n  - 엘리베이터 월간점검: 7월 내 실시 (엘리텍)\n\n▶ 종합 의견: 전반적 설비 상태 양호. 정기 점검 주기 준수 및 소모품(필터류) 교체 시기 관리 강화 필요.\n\n※ 템플릿 기반 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.`;
-  });
-}
 
 // 점검 AI
 function aiInspectSummary(){
@@ -1195,17 +1185,6 @@ function aiRepairReport(){
 }
 
 // 안전점검 AI
-function aiSafetyCheck(){
-  const upcoming=DATA.safety.filter(s=>s.result!=='완료'||s.next<'2027-01-01').map(s=>`${s.name}: 다음점검 ${s.next}`).join('\n');
-  callAI(`한국마사회시설관리 대구사업소 안전관리 전문가입니다.
-법정 안전점검 현황 (임박/예정):
-${upcoming}
-법정점검 준수 현황을 분석하고 우선 조치가 필요한 항목과 일정 관리 권고사항을 5~7줄로 작성해주세요.`,'safetyAI','법정점검 현황 분석 중...',
-  ()=>{
-    const urgent=DATA.safety.filter(s=>{const d=new Date(s.next);const t=new Date();return d>t&&(d-t)<1000*60*60*24*60;});
-    return `【법정 안전점검 현황 분석 보고】\n\n▶ 총 법정점검 항목: ${DATA.safety.length}건\n▶ 완료: ${DATA.safety.filter(s=>s.result==='완료').length}건 / 예정: ${DATA.safety.filter(s=>s.result!=='완료').length}건\n\n▶ 긴급 관리 필요 항목 (60일 이내):\n${urgent.length?urgent.map(s=>{const d=Math.ceil((new Date(s.next)-new Date())/(1000*60*60*24));return `  - ${s.name}: ${s.next} (D-${d}) → ${s.org} 일정 확인 필요`;}).join('\n'):'  - 해당 없음'}\n\n▶ 지적사항 미조치 확인:\n${DATA.safety.filter(s=>s.issue!=='없음'&&s.issue!=='이상없음'&&s.issue!=='-').map(s=>`  - ${s.name}: ${s.issue}`).join('\n')||'  - 전 항목 조치 완료'}\n\n▶ 권고사항:\n  1. 냉각탑 수질관리 (D-28) 위생검사원 즉시 일정 확정 요망\n  2. 소방시설 작동점검 (08월) 소방안전(주) 사전 협의\n  3. 승강기 정기검사 (11월) 승강기관리원 예약 필요\n\n※ 템플릿 기반 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.`;
-  });
-}
 
 // 민원 AI 답변
 function aiComplaintReply(){
@@ -1246,39 +1225,6 @@ function aiCostAnalysis(){
 }
 
 // AI 종합 분석
-function aiComprehensive(){
-  callAI(`당신은 한국마사회시설관리 대구사업소의 시설관리 총괄 전문가입니다.
-현황 요약:
-- 관리 설비: 12종 (소방/전기/승강기/공조/급배수/보안/가스/주차)
-- 이번 달 점검: 6건, 보수: 2건, 미처리 민원: 1건
-- 법정점검 완료율: 87%, 시설 가동률: 97%
-- 연간 예산 집행률: 95.6% (1억4,571만/1억5,240만)
-- 주요 이슈: 냉각탑 수질관리 D-28, 8층 복도 형광등 민원 미처리
-
-이 데이터를 종합 분석하여 이번 달 주요 조치사항, 위험 요소, 개선 권고사항을 포함한 종합 보고 형식으로 작성해주세요.`,'aiAnalysisResult','종합 분석 중...',
-  ()=>`【대구사업소 시설관리 종합 현황 분석 — 2026년 7월】\n\n═══════════════════════════════\n1. 핵심 KPI 현황\n═══════════════════════════════\n▶ 설비 가동률: 97% (정상 11/12종, 공조기 필터교체 필요)\n▶ 이번 달 점검: 6건 완료\n▶ 미처리 민원: 1건 (즉시 조치 필요)\n▶ 법정점검 완료율: 87%\n▶ 예산 집행률: 95.6%\n\n═══════════════════════════════\n2. 즉시 조치 사항 (긴급)\n═══════════════════════════════\n① 【긴급】 8층 복도 형광등 불량 민원 (MC-2603-001) — 접수 후 미처리 상태. 즉시 시설팀 배정 요망\n② 【D-28】 냉각탑 수질관리 (2026.07.31) — 위생검사원 일정 즉시 확정 필요\n③ 공조기(중앙) 필터 교체 — 공조테크 연락하여 교체 일정 수립\n\n═══════════════════════════════\n3. 이번 달 예정 점검 관리\n═══════════════════════════════\n- 승강기 월간점검 (07.07, 엘리텍) — 일정 확인\n- 전기 절연저항 측정 (07.15, 자체)\n- CCTV 분기점검 (07.20, 보안테크)\n\n═══════════════════════════════\n4. 종합 의견\n═══════════════════════════════\n전반적인 시설 상태는 양호하나, 민원 미처리 및 법정점검 일정 관리에 주의가 필요합니다.\n예산 잔여분(669만원)의 효율적 집행 계획 수립을 권고드립니다.\n\n※ 템플릿 기반 자동 생성. AI 모드에서 Claude 맞춤 심층 분석 제공.`);
-}
-function aiRisk(){
-  callAI(`한국마사회시설관리 대구사업소 안전관리 전문가입니다.
-현재 위험 징후:
-1. 냉각탑 수질관리 D-28 (2026.07.31 예정)
-2. 8층 복도 형광등 불량 민원 미처리 (2026.03.10 접수)
-3. 공조기 필터 교체 필요 상태
-4. 전기설비보수 예산 집행률 33% (잔여 200만원)
-위험 요소를 등급화(긴급/주의/모니터링)하고 즉시 조치 사항을 구체적으로 5~8줄 작성해주세요.`,'aiAnalysisResult','위험 요소 분석 중...',
-  ()=>`【위험 요소 조기 경보 분석】\n\n🔴 [긴급 — 즉시 조치]\n① 8층 복도 형광등 불량 민원 (MC-2603-001)\n   → 접수일 2026.03.10 이후 미처리 상태 (처리 지연 심각)\n   → 즉시 시설팀 배정, 금일 처리 후 민원인 결과 통보\n\n🟠 [주의 — 1주일 이내 조치]\n② 냉각탑 수질관리 D-28 (2026.07.31)\n   → 위생검사원 일정 즉시 확정 및 사전 준비물 확인\n③ 공조기(중앙) 필터 교체 필요\n   → 공조테크(053-XXX-XXXX) 연락, 7월 내 교체 일정 수립\n\n🟡 [모니터링 — 이번 달 내 검토]\n④ 전기설비보수 예산 잔여 200만원 (집행률 33%)\n   → 하반기 전기설비 보수 계획 수립하여 예산 집행\n⑤ 소방시설 작동점검 (2026.08.10 예정)\n   → 소방안전(주) 사전 협의 및 점검 준비\n\n▶ 종합: 현재 긴급 사항 1건, 주의 사항 2건 즉시 조치 필요.\n\n※ 템플릿 기반 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.`);
-}
-function aiMaintPlan(){
-  callAI(`한국마사회시설관리 대구사업소 시설관리 전문가입니다.
-하반기(7~12월) 주요 예방보수 계획을 수립해주세요:
-- 냉각탑 수질관리 (7월)
-- 소방시설 작동점검 (8월)
-- 냉방기→난방기 전환 점검 (10월)
-- 승강기 정기검사 (11월)
-- 전기안전점검 (12월)
-각 항목별 준비사항, 담당업체, 주의사항을 포함하여 실무 계획서 형태로 작성해주세요.`,'aiAnalysisResult','예방보수 계획 수립 중...',
-  ()=>`【2026년 하반기 예방보수 실행 계획】\n\n─────────────────────────────\n7월 (이번 달)\n─────────────────────────────\n▶ 냉각탑 수질관리 (07.31, D-28)\n   담당: 위생검사원 | 준비: 수질검사 시료 채취 준비, 접근 안전조치\n   주의: 레지오넬라균 검사 포함, 결과 구청 제출\n▶ 공조기 필터 교체 (07월 중)\n   담당: 공조테크 | 준비: 미디엄필터 수량 확인, TBM·위험성평가 서류\n\n─────────────────────────────\n8월\n─────────────────────────────\n▶ 소방시설 작동점검 (08.10)\n   담당: 소방안전(주) | 준비: 정전 사전 공지, 소방서 신고\n   주의: 법정 점검, 결과 소방서 제출 필수\n\n─────────────────────────────\n10월\n─────────────────────────────\n▶ 냉방→난방 전환 점검\n   담당: 공조테크 | 준비: 보일러 시운전, 난방배관 점검\n▶ 승강기 월간점검 (10.07)\n   담당: 엘리텍\n\n─────────────────────────────\n11월\n─────────────────────────────\n▶ 승강기 정기검사 (법정)\n   담당: 승강기관리원 | 준비: 검사 신청서 사전 제출\n   주의: 결과 행안부 보고 필수\n\n─────────────────────────────\n12월\n─────────────────────────────\n▶ 전기안전점검 (법정)\n   담당: 한국전기안전 | 준비: 정전작업 공지, LOTO 준비\n   주의: 결과 산업부 보고, TBM·위험성평가 서류 사전 준비\n\n※ 템플릿 기반 자동 생성. AI 모드에서 Claude 맞춤 계획 제공.`);
-}
 function aiCostSave(){
   callAI(`한국마사회시설관리 대구사업소 예산 전문가입니다.
 연간 예산 1억5,240만원. 주요 고정비: 청소용역 2,400만, 경비용역 3,600만, 전기요금 4,800만.
@@ -1290,7 +1236,7 @@ AI 분석을 통해 절감 가능한 항목, 에너지 효율화 방안, 용역�
 async function genDoc(type){
   const name=document.getElementById('docWorkName').value.trim();
   if(!name){alert('작업명을 입력하세요');return;}
-  const date=document.getElementById('docDate').value||'2026년 07월 04일';
+  const date=document.getElementById('docDate').value||(function(){const t=new Date();return t.getFullYear()+'년 '+String(t.getMonth()+1).padStart(2,'0')+'월 '+String(t.getDate()).padStart(2,'0')+'일';})();
   const place=document.getElementById('docPlace').value||'대구사업소';
   const vendor=document.getElementById('docVendor').value||'협력업체';
   const period=document.getElementById('docPeriod').value||'1일';
@@ -1622,6 +1568,7 @@ function syncLegalStatus(){
 
 // 전체 연동 실행
 function syncAll(){
+  try{ syncKpi(); }catch(e){ console.error('syncKpi', e); }
   const sd = getSchedData();
   if(sd.legal.length === 0){
     const tb = document.getElementById('thisMonthTbl');
@@ -1634,6 +1581,318 @@ function syncAll(){
   syncThisMonth();
   syncYearPlan();
   syncLegalStatus();
+}
+
+
+// ══════════════════════════════════════════
+// 점검계획 연결 — KPI 카드 · AI 분석 · 예방보수 계획
+//  (연간점검계획에 저장된 마지막 시행일·주기·월 계획에서 매번 계산합니다)
+// ══════════════════════════════════════════
+const CIRC = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨'];
+function escT(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function ddLabel(dd){ return dd < 0 ? 'D+' + Math.abs(dd) + ' 초과' : (dd === 0 ? '오늘' : 'D-' + dd); }
+function mdStr(ds){ return ds ? ds.slice(5).replace('-', '.') : ''; }
+function korToday(){ const d = new Date(); return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일'; }
+
+// 법정·정기 점검 목록: 연간점검계획 저장 데이터가 있으면 그것, 없으면 대시보드 기본 데이터
+function planCtx(){
+  const sd = getSchedData();
+  const has = sd.legal.length > 0;
+  let items;
+  if(has){
+    items = sd.legal.map(function(s){
+      const nd = nextDate(s.lastDate, s.cycle, s.unit);
+      const ds = nd ? nd.toISOString().slice(0,10) : '';
+      return {id: s.id, name: s.name, next: ds, dd: ds ? dDay(ds) : 99999, vendor: s.vendor || s.person || '', basis: s.basis || '', last: s.lastDate || ''};
+    });
+  } else {
+    items = DATA.safety.map(function(s){
+      return {id: '', name: s.name, next: s.next, dd: dDay(s.next), vendor: s.org || '', basis: s.basis || '', last: s.last || ''};
+    });
+  }
+  items.sort(function(a, b){ return a.dd - b.dd; });
+  const ym = todayStr().slice(0,7);
+  return {
+    has: has, items: items, total: items.length,
+    overdue: items.filter(function(i){ return i.dd < 0; }),
+    soon: items.filter(function(i){ return i.dd >= 0 && i.dd <= 30; }),
+    mid: items.filter(function(i){ return i.dd > 30 && i.dd <= 90; }),
+    thisMonth: items.filter(function(i){ return i.next && i.next.slice(0,7) === ym; }),
+    onTime: items.filter(function(i){ return i.dd >= 0; }).length
+  };
+}
+function planLines(arr, max, indent){
+  max = max || 5; indent = indent == null ? '  - ' : indent;
+  const out = arr.slice(0, max).map(function(i){
+    return indent + i.name + ' (' + i.next + ', ' + ddLabel(i.dd) + ')' + (i.vendor ? ' — ' + i.vendor : '');
+  });
+  if(arr.length > max) out.push(indent + '… 외 ' + (arr.length - max) + '건');
+  return out;
+}
+function openComplaints(){ return DATA.complaints.filter(function(c){ return c.status !== '처리완료'; }); }
+function facIssues(){ return DATA.facilities.filter(function(f){ return f.status !== '정상'; }); }
+function costTotals(){
+  const bud = DATA.costs.reduce(function(a, c){ return a + c.budget; }, 0);
+  const spent = DATA.costs.reduce(function(a, c){ return a + c.m.reduce(function(x, y){ return x + y; }, 0); }, 0);
+  return {bud: bud, spent: spent, pct: bud ? (spent / bud * 100).toFixed(1) : '0.0', remainMan: Math.round((bud - spent) / 10000)};
+}
+// Claude(AI 모드)에 함께 보내는 점검계획 요약
+function planSummaryText(){
+  const p = planCtx();
+  const nm = function(arr){ return arr.slice(0, 6).map(function(i){ return i.name + '(' + i.next + ', ' + ddLabel(i.dd) + ')'; }).join(', '); };
+  return '점검계획 현황(' + todayStr() + ' 기준, 법정·정기 점검 ' + p.total + '건' + (p.has ? ', 연간점검계획 데이터' : ', 기본 데이터') + ')\n' +
+    '- 기한 초과 ' + p.overdue.length + '건' + (p.overdue.length ? ': ' + nm(p.overdue) : '') + '\n' +
+    '- 30일 이내 도래 ' + p.soon.length + '건' + (p.soon.length ? ': ' + nm(p.soon) : '') + '\n' +
+    '- 31~90일 이내 ' + p.mid.length + '건' + (p.mid.length ? ': ' + nm(p.mid) : '') + '\n' +
+    '- 이번 달 예정 ' + p.thisMonth.length + '건' + (p.thisMonth.length ? ': ' + nm(p.thisMonth) : '');
+}
+
+// 점검 종류별 준비·주의 안내(날짜가 아닌 일반 실무 메모)
+const PLAN_HINTS = [
+  {k: /소방/, t: '준비: 정전 사전 공지, 소방서 신고 · 주의: 법정 점검, 결과 소방서 제출'},
+  {k: /승강기|엘리베이터/, t: '준비: 검사·점검 일정 사전 협의 · 주의: 점검 중 이용 제한 공지'},
+  {k: /전기안전|수배전|변압기|절연|계전기|차단기/, t: '준비: 정전작업 공지, LOTO 준비 · 주의: TBM·위험성평가 서류 사전 준비'},
+  {k: /수질|물탱크|냉각탑|저수조/, t: '준비: 시료 채취·접근 안전조치 · 주의: 결과 보관·제출'},
+  {k: /가스/, t: '준비: 점검 일정 사전 통보 · 주의: 점검 중 화기 사용 금지'},
+  {k: /보일러/, t: '준비: 운전 정지·냉각 일정 조율 · 주의: 개방검사 결과 보관'},
+  {k: /필터|공조|냉온수기|냉방|난방/, t: '준비: 자재 수량 확인, TBM·위험성평가 서류'},
+  {k: /안전진단|건축/, t: '준비: 도면·이전 점검 자료 준비 · 주의: 결과 보고 기한 확인'}
+];
+function planHint(name){
+  for(let i = 0; i < PLAN_HINTS.length; i++){ if(PLAN_HINTS[i].k.test(name)) return PLAN_HINTS[i].t; }
+  return '';
+}
+
+// 올해 남은 기간의 월별 점검 계획 (법정 항목 = 다음 기한 기준 / 자체 항목 = 계획표의 월 표시 기준)
+function remainingPlan(){
+  const sd = getSchedData(), p = planCtx();
+  const now = new Date(), yr = now.getFullYear(), m0 = now.getMonth() + 1;
+  const byMonth = {}; for(let m = m0; m <= 12; m++) byMonth[m] = [];
+  const always = [];
+  p.items.forEach(function(i){
+    if(!i.next || i.dd < 0) return;
+    const y = parseInt(i.next.slice(0,4), 10), m = parseInt(i.next.slice(5,7), 10);
+    if(y === yr && m >= m0 && m <= 12) byMonth[m].push({name: i.name, legal: true, vendor: i.vendor, date: i.next, basis: i.basis});
+  });
+  if(p.has){
+    [['기계', sd.mechItems], ['전기', sd.elecItems]].forEach(function(g){
+      (g[1] || []).forEach(function(it){
+        if(it.legal) return;
+        const pl = String(it.plan || '');
+        if(pl === 'MONTHLY' || pl === 'WEEKLY' || pl === 'DAILY'){ always.push({name: it.name, grp: g[0], cycle: it.cycle || pl}); return; }
+        if(pl === 'TRIENNIAL') return;
+        pl.split(',').forEach(function(tok){
+          const mo = parseInt(String(tok).replace('M', ''), 10);
+          if(!isNaN(mo) && mo >= m0 && mo <= 12) byMonth[mo].push({name: it.name, legal: false, sub: it.sub || '', grp: g[0]});
+        });
+      });
+    });
+  } else {
+    DATA.schedule.forEach(function(s){
+      s.m.forEach(function(v, idx){
+        if(v === '●' && idx + 1 >= m0) byMonth[idx + 1].push({name: s.name, legal: !!s.legal, sub: '', grp: s.cat});
+      });
+    });
+  }
+  return {byMonth: byMonth, always: always, overdue: p.overdue, yr: yr, m0: m0};
+}
+
+// ── KPI 카드 (이번 달 점검 / 법정점검 기한 준수) ──
+function syncKpi(){
+  const p = planCtx();
+  const set = function(id, v){ const el = document.getElementById(id); if(el) el.textContent = v; };
+  set('kpiMonthV', p.thisMonth.length);
+  set('kpiMonthS', '건 예정' + (p.overdue.length ? ' · 기한초과 ' + p.overdue.length + '건' : ''));
+  const pct = p.total ? Math.round(p.onTime / p.total * 100) : 0;
+  set('kpiLegalL', '법정점검 기한 준수율');
+  set('kpiLegalV', pct + '%');
+  set('kpiLegalS', '법정 ' + p.onTime + '/' + p.total + '건 기한 내');
+  const card = document.getElementById('kpiLegalCard');
+  if(card){ card.classList.toggle('ok', p.overdue.length === 0); card.classList.toggle('warn', p.overdue.length > 0); }
+}
+
+// ── AI 분석: 설비 ──
+function aiAnalyzeFacility(){
+  const p = planCtx(), fi = facIssues();
+  const statusList = DATA.facilities.map(function(f){ return f.name + '(' + f.status + ')'; }).join(', ');
+  const prompt = '당신은 한국마사회시설관리 대구사업소의 시설관리 전문가입니다.\n' +
+    '현재 ' + DATA.facilities.length + '개 설비 현황: ' + statusList + '\n' + planSummaryText() + '\n' +
+    '설비 상태와 점검계획 일정을 함께 분석하고 우선 관리가 필요한 설비와 예방 조치 사항을 5~7줄로 요약해주세요.';
+  callAI(prompt, 'facilityAI', '설비 현황 AI 분석 중...', function(){
+    const L = ['【설비 현황 종합 분석 — ' + korToday() + ' 기준】', ''];
+    L.push('▶ 전체 설비 ' + DATA.facilities.length + '개 중 정상 ' + (DATA.facilities.length - fi.length) + '개, 조치 필요 ' + fi.length + '개', '');
+    L.push('▶ 즉시 조치 필요 설비:');
+    if(fi.length) fi.forEach(function(f){ L.push('  - ' + f.name + ' (' + f.loc + '): ' + f.status); }); else L.push('  - 해당 없음 (전 설비 정상)');
+    L.push('', '▶ 예방 관리 권고:');
+    const acts = [];
+    fi.forEach(function(f){ acts.push('  - ' + f.name + ' ' + f.status + ': ' + (f.vendor || '담당업체') + ' 연락, 조치 일정 수립'); });
+    planLines(p.overdue.concat(p.soon), 5).forEach(function(l){ acts.push(l); });
+    if(acts.length) acts.forEach(function(a){ L.push(a); }); else L.push('  - 30일 이내 도래·기한 초과 점검 없음');
+    L.push('');
+    let op = '정기 점검 주기 준수 및 소모품(필터류) 교체 시기 관리를 이어가시기 바랍니다.';
+    if(p.overdue.length) op = '점검 기한 초과 ' + p.overdue.length + '건의 일정 확정이 시급합니다.';
+    else if(p.soon.length) op = '30일 이내 도래 점검 ' + p.soon.length + '건의 사전 준비가 필요합니다.';
+    L.push('▶ 종합 의견: ' + op, '', '※ 연간점검계획(' + (p.has ? '저장 데이터' : '기본 데이터') + ') 기준 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.');
+    return escT(L.join('\n'));
+  });
+}
+
+// ── AI 분석: 법정 안전점검 ──
+function aiSafetyCheck(){
+  const p = planCtx();
+  const prompt = '한국마사회시설관리 대구사업소 안전관리 전문가입니다.\n' + planSummaryText() + '\n' +
+    '법정 점검 준수 현황을 분석하고 우선 조치가 필요한 항목과 일정 관리 권고사항을 5~7줄로 작성해주세요.';
+  callAI(prompt, 'safetyAI', '법정점검 현황 분석 중...', function(){
+    const urgent = p.items.filter(function(i){ return i.dd <= 60; });
+    const L = ['【법정 안전점검 현황 분석 보고 — ' + korToday() + ' 기준】', ''];
+    L.push('▶ 총 법정·정기 점검 항목: ' + p.total + '건 (' + (p.has ? '연간점검계획 저장 데이터' : '기본 데이터') + ')');
+    L.push('▶ 기한 내: ' + p.onTime + '건 / 기한 초과: ' + p.overdue.length + '건', '');
+    L.push('▶ 긴급 관리 필요 항목 (기한 초과 및 60일 이내):');
+    if(urgent.length) planLines(urgent, 8).forEach(function(l){ L.push(l); }); else L.push('  - 해당 없음');
+    if(!p.has){
+      const iss = DATA.safety.filter(function(s){ return s.issue !== '없음' && s.issue !== '이상없음' && s.issue !== '-'; });
+      L.push('', '▶ 지적사항 미조치 확인:');
+      if(iss.length) iss.forEach(function(s){ L.push('  - ' + s.name + ': ' + s.issue); }); else L.push('  - 전 항목 조치 완료');
+    }
+    L.push('', '▶ 권고사항:');
+    let n = 0;
+    p.overdue.slice(0, 3).forEach(function(i){ L.push('  ' + (++n) + '. ' + i.name + ' — 기한 ' + i.next + ' (' + ddLabel(i.dd) + '), ' + (i.vendor || '담당업체') + ' 일정 즉시 확정 요망'); });
+    p.soon.slice(0, 3).forEach(function(i){ L.push('  ' + (++n) + '. ' + i.name + ' (' + mdStr(i.next) + ', ' + ddLabel(i.dd) + ') ' + (i.vendor || '담당업체') + ' 사전 협의·예약'); });
+    p.mid.slice(0, 2).forEach(function(i){ L.push('  ' + (++n) + '. ' + i.name + ' (' + mdStr(i.next) + ', ' + ddLabel(i.dd) + ') 일정 사전 확인'); });
+    if(!n) L.push('  - 현재 즉시 조치가 필요한 항목은 없습니다.');
+    L.push('', '※ 연간점검계획 기준 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.');
+    return escT(L.join('\n'));
+  });
+}
+
+// ── AI 분석: 종합 ──
+function aiComprehensive(){
+  const p = planCtx(), ct = costTotals(), oc = openComplaints(), fi = facIssues();
+  const pct = p.total ? Math.round(p.onTime / p.total * 100) : 0;
+  const prompt = '당신은 한국마사회시설관리 대구사업소의 시설관리 총괄 전문가입니다.\n현황 요약(' + todayStr() + ' 기준):\n' +
+    '- 관리 설비: ' + DATA.facilities.length + '종 (정상 ' + (DATA.facilities.length - fi.length) + '종' + (fi.length ? ', 조치 필요: ' + fi.map(function(f){ return f.name + ' ' + f.status; }).join(', ') : '') + ')\n' +
+    '- 미처리 민원: ' + oc.length + '건' + (oc.length ? ' (' + oc.map(function(c){ return c.loc + ' ' + c.content; }).join(', ') + ')' : '') + '\n' +
+    '- 연간 예산 집행률: ' + ct.pct + '%\n' + planSummaryText() + '\n\n' +
+    '이 데이터를 종합 분석하여 이번 달 주요 조치사항, 위험 요소, 개선 권고사항을 포함한 종합 보고 형식으로 작성해주세요.';
+  callAI(prompt, 'aiAnalysisResult', '종합 분석 중...', function(){
+    const BAR = '═══════════════════════════════';
+    const L = ['【대구사업소 시설관리 종합 현황 분석 — ' + korToday() + ' 기준】', '', BAR, '1. 핵심 KPI 현황', BAR];
+    L.push('▶ 설비 상태: 정상 ' + (DATA.facilities.length - fi.length) + '/' + DATA.facilities.length + '종' + (fi.length ? ' (' + fi.map(function(f){ return f.name + ' ' + f.status; }).join(', ') + ')' : ''));
+    L.push('▶ 이번 달 예정 점검: ' + p.thisMonth.length + '건' + (p.overdue.length ? ' / 기한 초과 ' + p.overdue.length + '건' : ''));
+    L.push('▶ 미처리 민원: ' + oc.length + '건' + (oc.length ? ' (즉시 조치 필요)' : ''));
+    L.push('▶ 법정점검 기한 준수율: ' + pct + '% (' + p.onTime + '/' + p.total + '건)');
+    L.push('▶ 예산 집행률: ' + ct.pct + '%', '', BAR, '2. 즉시 조치 사항 (긴급)', BAR);
+    let n = 0; const num = function(){ return CIRC[n++] || (n + '.'); };
+    oc.forEach(function(c){ L.push(num() + ' 【긴급】 ' + c.loc + ' ' + c.content + ' 민원 (' + c.no + ') — ' + c.date.slice(0,10) + ' 접수 후 미처리. 즉시 시설팀 배정 요망'); });
+    p.overdue.slice(0, 3).forEach(function(i){ L.push(num() + ' 【' + ddLabel(i.dd) + '】 ' + i.name + ' (' + i.next + ') — ' + (i.vendor || '담당업체') + ' 일정 즉시 확정 필요'); });
+    p.soon.slice(0, 3).forEach(function(i){ L.push(num() + ' 【' + ddLabel(i.dd) + '】 ' + i.name + ' (' + i.next + ') — ' + (i.vendor || '담당업체') + ' 일정 확인'); });
+    fi.forEach(function(f){ L.push(num() + ' ' + f.name + ' ' + f.status + ' — ' + (f.vendor || '담당업체') + ' 연락하여 조치 일정 수립'); });
+    if(!n) L.push('- 즉시 조치가 필요한 사항 없음');
+    L.push('', BAR, '3. 이번 달 예정 점검 관리', BAR);
+    if(p.thisMonth.length) p.thisMonth.forEach(function(i){ L.push('- ' + i.name + ' (' + mdStr(i.next) + ', ' + (i.vendor || '담당 확인') + ') — ' + ddLabel(i.dd)); });
+    else L.push('- 이번 달 예정된 점검 없음');
+    L.push('', BAR, '4. 종합 의견', BAR);
+    const op = [];
+    if(p.overdue.length) op.push('법정·정기 점검 기한 초과 ' + p.overdue.length + '건의 일정 확정이 시급합니다.');
+    else if(p.soon.length) op.push('30일 이내 도래 점검 ' + p.soon.length + '건의 사전 준비가 필요합니다.');
+    else op.push('점검 일정은 안정적으로 관리되고 있습니다.');
+    if(oc.length) op.push('미처리 민원 ' + oc.length + '건의 신속한 조치가 필요합니다.');
+    op.push('예산 집행률 ' + ct.pct + '%, 잔여 ' + ct.remainMan.toLocaleString() + '만원의 효율적 집행 계획 수립을 권고드립니다.');
+    L.push(op.join('\n'), '', '※ 연간점검계획 기준 자동 생성. AI 모드에서 Claude 맞춤 심층 분석 제공.');
+    return escT(L.join('\n'));
+  });
+}
+
+// ── AI 분석: 위험 요소 ──
+function aiRisk(){
+  const p = planCtx(), oc = openComplaints(), fi = facIssues(), ct = costTotals();
+  const prompt = '한국마사회시설관리 대구사업소 안전관리 전문가입니다.\n현재 위험 징후(' + todayStr() + ' 기준):\n' + planSummaryText() + '\n' +
+    '- 미처리 민원 ' + oc.length + '건' + (oc.length ? ': ' + oc.map(function(c){ return c.loc + ' ' + c.content + '(' + c.date.slice(0,10) + ' 접수)'; }).join(', ') : '') + '\n' +
+    '- 조치 필요 설비: ' + (fi.length ? fi.map(function(f){ return f.name + ' ' + f.status; }).join(', ') : '없음') + '\n' +
+    '- 예산 집행률 ' + ct.pct + '%\n위험 요소를 등급화(긴급/주의/모니터링)하고 즉시 조치 사항을 구체적으로 5~8줄 작성해주세요.';
+  callAI(prompt, 'aiAnalysisResult', '위험 요소 분석 중...', function(){
+    const L = ['【위험 요소 조기 경보 분석 — ' + korToday() + ' 기준】', ''];
+    let n = 0; const num = function(){ return CIRC[n++] || (n + '.'); };
+    L.push('🔴 [긴급 — 즉시 조치]');
+    let urgent = 0;
+    oc.forEach(function(c){
+      urgent++;
+      const days = Math.max(0, Math.round((new Date(todayStr()) - new Date(c.date.slice(0,10))) / 86400000));
+      L.push(num() + ' ' + c.loc + ' ' + c.content + ' 민원 (' + c.no + ')');
+      L.push('   → 접수일 ' + c.date.slice(0,10) + ' 이후 미처리 (경과 ' + days + '일)');
+      L.push('   → 즉시 시설팀 배정, 처리 후 민원인 결과 통보');
+    });
+    p.overdue.slice(0, 5).forEach(function(i){
+      urgent++;
+      L.push(num() + ' ' + i.name + ' — 기한 ' + i.next + ' (' + ddLabel(i.dd) + ')');
+      L.push('   → ' + (i.vendor || '담당업체') + ' 일정 즉시 확정, 법정 기한 초과 여부 확인');
+    });
+    if(p.overdue.length > 5) L.push('   … 기한 초과 ' + (p.overdue.length - 5) + '건 더 있음 (연간점검계획 화면에서 확인)');
+    if(!urgent) L.push('  - 해당 없음');
+    L.push('', '🟠 [주의 — 30일 이내 조치]');
+    let caution = 0;
+    p.soon.slice(0, 5).forEach(function(i){
+      caution++;
+      L.push(num() + ' ' + i.name + ' (' + i.next + ', ' + ddLabel(i.dd) + ')');
+      L.push('   → ' + (i.vendor || '담당업체') + ' 일정 확정 및 사전 준비물 확인');
+    });
+    fi.forEach(function(f){
+      caution++;
+      L.push(num() + ' ' + f.name + ' ' + f.status);
+      L.push('   → ' + (f.vendor || '담당업체') + ' 연락, 조치 일정 수립');
+    });
+    if(!caution) L.push('  - 해당 없음');
+    L.push('', '🟡 [모니터링 — 90일 이내 도래]');
+    p.mid.slice(0, 4).forEach(function(i){
+      L.push(num() + ' ' + i.name + ' (' + i.next + ', ' + ddLabel(i.dd) + ')');
+      L.push('   → ' + (i.vendor || '담당업체') + ' 사전 협의 및 점검 준비');
+    });
+    if(!p.mid.length) L.push('  - 해당 없음');
+    L.push('', '▶ 종합: 긴급 ' + (oc.length + p.overdue.length) + '건, 주의 ' + (p.soon.length + fi.length) + '건, 모니터링 ' + p.mid.length + '건.');
+    L.push('', '※ 연간점검계획 기준 자동 생성. AI 모드에서 Claude 맞춤 분석 제공.');
+    return escT(L.join('\n'));
+  });
+}
+
+// ── AI 분석: 남은 기간 예방보수 계획 ──
+function aiMaintPlan(){
+  const rp = remainingPlan();
+  const mLine = function(it){
+    const h = planHint(it.name);
+    if(it.legal) return ['▶ ' + it.name + ' (' + mdStr(it.date) + ', 법정' + (it.basis ? ' · ' + it.basis : '') + ')', '   담당: ' + (it.vendor || '-') + (h ? ' | ' + h : '')];
+    return ['▶ ' + it.name + (it.sub ? ' (' + it.sub + ')' : ''), '   구분: ' + it.grp + (h ? ' | ' + h : ' 자체 점검')];
+  };
+  const textPlan = function(){
+    const SEP = '─────────────────────────────';
+    const L = ['【' + rp.yr + '년 ' + rp.m0 + '월~12월 예방보수 실행 계획】', '(연간점검계획 기준 · ' + korToday() + ' 작성)', ''];
+    let any = false;
+    if(rp.overdue.length){
+      any = true;
+      L.push(SEP, '⚠ 기한 초과 — 우선 처리', SEP);
+      rp.overdue.slice(0, 10).forEach(function(i){ L.push('▶ ' + i.name + ' (기한 ' + i.next + ', ' + ddLabel(i.dd) + ')', '   담당: ' + (i.vendor || '-') + (planHint(i.name) ? ' | ' + planHint(i.name) : '')); });
+      if(rp.overdue.length > 10) L.push('… 외 ' + (rp.overdue.length - 10) + '건 (연간점검계획 화면 참고)');
+      L.push('');
+    }
+    for(let m = rp.m0; m <= 12; m++){
+      const list = rp.byMonth[m];
+      if(!list.length) continue;
+      any = true;
+      L.push(SEP, m + '월' + (m === rp.m0 ? ' (이번 달)' : ''), SEP);
+      list.forEach(function(it){ mLine(it).forEach(function(l){ L.push(l); }); });
+      L.push('');
+    }
+    if(rp.always.length){
+      any = true;
+      L.push(SEP, '상시 점검 (매월·매주·매일)', SEP);
+      L.push(rp.always.slice(0, 12).map(function(a){ return a.name + '(' + a.cycle + ')'; }).join(', ') + (rp.always.length > 12 ? ' 외 ' + (rp.always.length - 12) + '건' : ''), '');
+    }
+    if(!any) L.push('남은 기간에 예정된 점검이 없습니다.', '');
+    L.push('※ 연간점검계획 기준 자동 생성. AI 모드에서 Claude 맞춤 계획 제공.');
+    return L.join('\n');
+  };
+  const prompt = '한국마사회시설관리 대구사업소 시설관리 전문가입니다.\n' + rp.yr + '년 ' + rp.m0 + '월~12월 주요 예방보수 계획을 수립해주세요. 아래는 연간점검계획에 등록된 일정입니다:\n' + textPlan() +
+    '\n\n각 항목별 준비사항, 담당업체, 주의사항을 포함하여 실무 계획서 형태로 작성해주세요.';
+  callAI(prompt, 'aiAnalysisResult', '예방보수 계획 수립 중...', function(){ return escT(textPlan()); });
 }
 
 </script>
