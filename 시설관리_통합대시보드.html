@@ -207,35 +207,31 @@ function getOrg(){
   catch(e){ return {org:'우리 사업소',leader:'반장',elec:'전기안전관리자',p1:'담당자1',p2:'담당자2'}; }
 }
 
+const _orgMemo = new WeakMap();
+const _origTitle = document.title;
 function applyOrgName(cfg){
   cfg = cfg || getOrg();
-  // 페이지 내 텍스트 치환
+  const ORG_RE = /한국마사회시설관리 대구사업소|KRA 대구지사 빌딩|대구사업소/g;
+  // 항상 '원래 글자'에서 한 번만 바꿉니다 (여러 번 실행해도 이름이 겹치지 않음)
+  const tf = function(s){
+    return s.replace(ORG_RE, function(){ return cfg.org; })
+            .replace(/김 ?재 ?홀/g, function(){ return cfg.leader; })
+            .replace(/이 ?준 ?호/g, function(){ return cfg.elec; })
+            .replace(/배 ?진 ?영/g, function(){ return cfg.p1; })
+            .replace(/박 ?성 ?웅/g, function(){ return cfg.p2; });
+  };
+  const nodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while(walker.nextNode()){
-    const n = walker.currentNode;
-    if(n.nodeValue.includes('한국마사회시설관리 대구사업소') ||
-       n.nodeValue.includes('대구사업소') ||
-       n.nodeValue.includes('KRA 대구지사 빌딩')){
-      n.nodeValue = n.nodeValue
-        .replace(/한국마사회시설관리 대구사업소/g, cfg.org)
-        .replace(/KRA 대구지사 빌딩/g, cfg.org)
-        .replace(/대구사업소/g, cfg.org);
-    }
-    if(n.nodeValue.includes('김재홀')||n.nodeValue.includes('김 재 홀')){
-      n.nodeValue=n.nodeValue.replace(/김 재 홀/g,cfg.leader).replace(/김재홀/g,cfg.leader);
-    }
-    if(n.nodeValue.includes('이준호')||n.nodeValue.includes('이 준 호')){
-      n.nodeValue=n.nodeValue.replace(/이 준 호/g,cfg.elec).replace(/이준호/g,cfg.elec);
-    }
-    if(n.nodeValue.includes('배진영')){
-      n.nodeValue=n.nodeValue.replace(/배진영/g,cfg.p1);
-    }
-    if(n.nodeValue.includes('박성웅')){
-      n.nodeValue=n.nodeValue.replace(/박성웅/g,cfg.p2);
-    }
-  }
-  // title도 교체
-  document.title = document.title.replace(/대구사업소|한국마사회시설관리 대구사업소|KRA 대구지사 빌딩/g, cfg.org);
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(n.parentElement && n.parentElement.closest('#org-setup-overlay,[data-noorg]')) return;
+    const memo = _orgMemo.get(n);
+    const orig = (memo && n.nodeValue === memo.out) ? memo.orig : n.nodeValue;
+    const out = tf(orig);
+    if(out !== n.nodeValue) n.nodeValue = out;
+    _orgMemo.set(n, {orig: orig, out: out});
+  });
+  document.title = _origTitle.replace(ORG_RE, function(){ return cfg.org; });
 }
 
 // 설정 버튼 추가
@@ -246,6 +242,7 @@ function addSettingBtn(){
   btn.style.cssText='position:fixed;bottom:20px;right:20px;background:#1F4E79;color:#fff;border:none;padding:10px 16px;border-radius:99px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.2)';
   btn.onclick=()=>{ localStorage.removeItem('fm_org'); location.reload(); };
   btn.title='클릭하면 사업소 설정 재입력';
+  btn.setAttribute('data-noorg','1');
   document.body.appendChild(btn);
   // 이름 적용
   applyOrgName(cfg);
