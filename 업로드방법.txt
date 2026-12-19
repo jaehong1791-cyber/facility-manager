@@ -1,0 +1,12 @@
+[GitHub 업로드 방법]
+1. GitHub 저장소(facility-manager) → Add file → Upload files
+2. 이 폴더 안의 파일 전부를 끌어다 놓고 Commit (같은 이름은 자동으로 덮어쓰기 됩니다)
+3. 1~2분 뒤 기존 주소(github.io/facility-manager/)에서 Ctrl+F5 로 새로고침
+
+[이번에 바뀐 파일]
+- 안전서류_자동생성기.html : 공조기 점검 내용 전면수정 최종본 + 작업 목록 오류 수정
+- quick_tasks.json         : 새 생성기 기본 작업 목록으로 갱신 (사업소 정보는 기존 값 유지)
+- index.html               : 30일 이내 법정점검 D-Day 요약 띠 추가, HWP 표기 추가
+- 연간점검계획_자동화.html : 상단에 사업소명 표시, 홈 버튼
+- 시설관리_통합대시보드.html: 홈 버튼
+- 이전_quick_tasks_백업.json: 교체 전 quick_tasks.json (필요 없으면 삭제)

@@ -98,10 +98,14 @@ select.ei{cursor:pointer}
 </style>
 </head>
 <body>
+<style>.fm-home{position:fixed;left:12px;bottom:12px;z-index:90;background:#1F4E79;color:#fff;text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:9px 14px;border-radius:99px;box-shadow:0 3px 12px rgba(0,0,0,.3);opacity:.92}.fm-home:hover{opacity:1;background:#153352}@media print{.fm_home,.fm-home{display:none!important}}</style>
+<a class="fm-home" href="index.html" title="시설관리 자동화 시스템 첫 화면">🏠 홈</a>
+
 
 <header class="hdr">
   <span style="font-size:18px">📅</span>
   <span class="hdr-title">연간 점검계획 자동화</span>
+  <span id="fmOrgLbl" style="font-size:11px;opacity:.75;margin-left:6px"></span>
   <div class="hdr-right">
     <div class="year-box">
       <label>관리연도</label>
@@ -967,6 +971,10 @@ window.onload=function(){
   try{ renderEditLegal(); }catch(e){}
   try{ renderEditPlan(); }catch(e){}
 };
+</script>
+<script>
+(function(){try{var o=JSON.parse(localStorage.getItem('fm_org')||'null');
+if(o&&o.org){document.getElementById('fmOrgLbl').textContent='· '+o.org;}}catch(e){}})();
 </script>
 </body>
 </html>

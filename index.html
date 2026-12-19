@@ -99,7 +99,7 @@ body{font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-seri
       <span class="tag">위험성평가표</span>
       <span class="tag">TBM 일지</span>
       <span class="tag">작업완료보고서</span>
-      <span class="tag g">Word 다운로드</span>
+      <span class="tag g">Word·HWP 다운로드</span>
     </div>
   </a>
 
@@ -127,6 +127,13 @@ body{font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-seri
     </div>
   </a>
 
+</div>
+
+<div class="info" id="alertWrap" style="display:none">
+  <div class="info-in" style="background:rgba(255,224,130,.16);border-color:rgba(255,224,130,.4)">
+    <p id="alertTxt"></p>
+    <a href="연간점검계획_자동화.html">📅 점검계획 열기</a>
+  </div>
 </div>
 
 <div class="info">
@@ -199,6 +206,30 @@ window.onload=function(){
   if(c) document.getElementById('orgName').textContent = c.org + ' · ' + c.leader + ' 반장';
   else setTimeout(showSetup, 700);
 };
+</script>
+<script>
+// 연간 점검계획에 저장된 법정점검 일정 → 30일 이내·기한초과 항목을 첫 화면에 요약
+(function(){
+  function J(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[];}catch(e){return [];}}
+  var list=[].concat(J('fm_settings_mech'),J('fm_settings_elec'),J('fm_settings_edu'));
+  if(!list.length) return;
+  var today=new Date(); today.setHours(0,0,0,0);
+  var hits=[];
+  list.forEach(function(s){
+    if(!s||!s.lastDate||!s.cycle) return;
+    var d=new Date(s.lastDate); if(isNaN(d)) return;
+    if(s.unit==='year') d.setFullYear(d.getFullYear()+Number(s.cycle)); else d.setMonth(d.getMonth()+Number(s.cycle));
+    d.setHours(0,0,0,0);
+    var dd=Math.round((d-today)/86400000);
+    if(dd<=30) hits.push({name:s.name||'점검',dd:dd});
+  });
+  if(!hits.length) return;
+  hits.sort(function(a,b){return a.dd-b.dd;});
+  var over=hits.filter(function(h){return h.dd<0;}).length;
+  var top=hits.slice(0,3).map(function(h){return h.name+' ('+(h.dd<0?'D+'+Math.abs(h.dd)+' 초과':h.dd===0?'오늘':'D-'+h.dd)+')';}).join(' · ');
+  document.getElementById('alertTxt').textContent='⚠️ 30일 이내 법정점검 '+hits.length+'건'+(over?' (기한초과 '+over+'건 포함)':'')+' — '+top+(hits.length>3?' 외':'');
+  document.getElementById('alertWrap').style.display='block';
+})();
 </script>
 </body>
 </html>

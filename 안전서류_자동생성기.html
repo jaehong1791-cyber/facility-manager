@@ -23152,44 +23152,21 @@ body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;background:#eef2f7;f
 .qsync{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed #F0A500}
 .qtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1F4E79;color:#fff;padding:10px 18px;border-radius:99px;font-size:12px;font-weight:700;z-index:400;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 
-/* 미리보기 */
-.pvmodal{position:fixed;top:0;left:0;width:100%;height:100%;background:#e9eef5;z-index:250;display:none;flex-direction:column}
-.pvmodal.on{display:flex}
-.pv-bar{background:#1F4E79;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pv-bar button{font-family:inherit;font-size:12px;font-weight:700;border:none;border-radius:6px;padding:7px 11px;cursor:pointer;background:#fff;color:#1F4E79}
-.pv-bar .pv-tabs button.on{background:#F0A500;color:#111}
-.pv-bar button.pv-dl{background:#F0A500;color:#111}
-.pv-act{margin-left:auto;display:inline-flex;flex-wrap:wrap;gap:6px}
-.pv-help{background:#FFF8E1;color:#7F6000;font-size:12px;padding:6px 12px;border-bottom:1px solid #F0A500}
-.pv-body{flex:1;overflow:auto;padding:12px}
-.pv-page{display:none;background:#fff;max-width:900px;margin:0 auto;padding:18px 20px;box-shadow:0 2px 14px rgba(0,0,0,.18);font-size:12px;color:#111}
-.pv-page.on{display:block}
-.pv-title{text-align:center;font-size:20px;font-weight:700;letter-spacing:6px;margin:4px 0 12px}
-.pv-sub{text-align:center;font-size:12px;color:#1F4E79;margin-bottom:8px}
-.pv-banner{background:#1F4E79;color:#fff;text-align:center;font-weight:700;font-size:15px;padding:9px}
-.pv-t{width:100%;border-collapse:collapse;margin:0 0 8px}
-.pv-t th,.pv-t td{border:1px solid #999;padding:4px 6px;vertical-align:middle;font-size:12px}
-.pv-t th{background:#BDD7EE;color:#1F4E79;text-align:center;font-weight:700}
-.pv-risk thead th{background:#1F4E79;color:#fff}
-.pv-scroll{overflow-x:auto}
-.pv-risk{min-width:760px}
-.pv-sec{background:#1F4E79;color:#fff;font-weight:700;padding:5px 8px;margin-top:8px}
-.pv-legend{font-size:11px;color:#1F4E79;background:#D6E4F0;text-align:center;padding:4px;margin-bottom:8px}
-.pv-mute{color:#999}.pv-photo{text-align:center;color:#999;height:46px}
-.ce{display:inline-block;min-width:18px;outline:none;border-radius:3px;padding:1px 2px}
-.ce:hover{background:#FFFBE6}.ce:focus{background:#FFF3C4;box-shadow:0 0 0 2px #F0A500}
-.ce.ml{display:block;white-space:pre-wrap}
-td.num{text-align:center;width:44px}
-.g-hi{background:#FCE4D6;color:#C00000;font-weight:700;text-align:center}
-.g-mid{background:#FFF2CC;color:#9A6700;font-weight:700;text-align:center}
-.g-lo{background:#E2EFDA;color:#375623;font-weight:700;text-align:center}
-.pv-addrow{text-align:right;margin-bottom:8px}
-.pv-addrow button{font-family:inherit;font-size:12px;font-weight:700;border:1.5px dashed #2E75B6;border-radius:6px;background:#fff;color:#1F4E79;padding:5px 12px;cursor:pointer}
-.pv-delrow{border:none;background:#fee2e2;color:#cf222e;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:11px}
-[data-f="wNote"]:empty::before{content:"(비워 두면 '시설 정기 유지보수 계획 및 현장 점검 결과에 따른 작업'으로 표시)";color:#999}
+/* 3종 문서 미리보기·편집 */
+.preview-layer{display:none;position:fixed;inset:0;background:#eef2f6;z-index:500;overflow:auto;padding:18px}
+.preview-layer.on{display:block}.preview-toolbar{position:sticky;top:0;z-index:5;background:#173b5e;color:#fff;padding:12px 16px;border-radius:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 14px #0002;margin:0 auto 16px;max-width:980px}
+.preview-toolbar button{border:0;border-radius:7px;padding:9px 14px;font-weight:700;cursor:pointer}.pv-save{background:#d8f3dc;color:#14532d}.pv-print{background:#fff;color:#173b5e}.pv-close{background:#dbe3ec;color:#243447}.pv-note{font-size:12px;opacity:.9;flex:1 1 220px}
+.preview-paper{background:#fff;color:#111;max-width:900px;margin:0 auto 22px;padding:28px 34px;min-height:900px;box-shadow:0 2px 14px #0001;font-family:'Malgun Gothic',sans-serif;line-height:1.5}
+.preview-paper h2{text-align:center;font-size:22px;margin:4px 0 18px;letter-spacing:3px}.preview-paper h3{background:#1f4e79;color:#fff;padding:6px 9px;font-size:14px;margin:15px 0 6px}.preview-paper table{width:100%;border-collapse:collapse;font-size:11px;margin:5px 0 10px;table-layout:fixed}.preview-paper th,.preview-paper td{border:1px solid #777;padding:5px;vertical-align:top;overflow-wrap:anywhere}.preview-paper th{background:#d9e8f5;text-align:center}.preview-paper td[contenteditable="true"]{background:#fffef4}.preview-paper [contenteditable="true"]:focus{outline:2px solid #4b91d1;background:#fff}
+.preview-paper .meta{font-size:11px;text-align:center;color:#345}.preview-paper .editable-block{border:1px dashed #c7d2df;padding:8px;min-height:35px}.preview-paper .hint{font-size:10px;color:#64748b;text-align:right;margin-bottom:8px}
+@media print{body>*:not(#previewLayer){display:none!important}#previewLayer{display:block!important;position:static!important;background:#fff!important;padding:0!important;overflow:visible!important}.preview-toolbar{display:none!important}.preview-paper{box-shadow:none!important;margin:0!important;padding:10mm!important;max-width:none!important;min-height:0!important;page-break-after:always}.preview-paper:last-child{page-break-after:auto}@page{size:A4;margin:10mm}}
+
 </style>
 </head>
 <body>
+<style>.fm-home{position:fixed;left:12px;bottom:12px;z-index:90;background:#1F4E79;color:#fff;text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:9px 14px;border-radius:99px;box-shadow:0 3px 12px rgba(0,0,0,.3);opacity:.92}.fm-home:hover{opacity:1;background:#153352}@media print{.fm_home,.fm-home{display:none!important}}</style>
+<a class="fm-home" href="index.html" title="시설관리 자동화 시스템 첫 화면">🏠 홈</a>
+
 
 <div class="hdr">
   <span style="font-size:19px">📝</span>
@@ -23263,17 +23240,19 @@ td.num{text-align:center;width:44px}
     <div class="card-title">🏢 사업소 정보</div>
     <div class="row2">
       <div class="fg"><label>사업소명</label><input id="sOrg" value="한국마사회시설관리(주) 대구사업소"></div>
-      <div class="fg"><label>반장 이름</label><input id="sLeader" value="김 재 홀"></div>
+      <div class="fg"><label>반장 이름</label><input id="sLeader" placeholder="공란"></div>
     </div>
     <div class="row3">
-      <div class="fg"><label>전기안전관리자</label><input id="sElec" value="이 준 호"></div>
-      <div class="fg"><label>담당자1</label><input id="sP1" value="배 진 영"></div>
-      <div class="fg"><label>담당자2</label><input id="sP2" value="박 성 웅"></div>
+      <div class="fg"><label>전기안전관리자</label><input id="sElec" placeholder="공란"></div>
+      <div class="fg"><label>기계안전관리자</label><input id="sP1" placeholder="공란"></div>
+      <div class="fg"><label>건축영선안전관리자</label><input id="sP2" placeholder="공란"></div>
     </div>
   </div>
 
   <div class="gen-wrap" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <button class="btn-gen" id="pvOpenBtn" onclick="openPreview()" style="background:#2E7D32"><span>👁</span><span>미리보기·수정</span></button>
+    <button class="btn-gen" id="previewBtn" onclick="openDocumentPreview()" style="background:#28704a">
+      <span>👁️</span><span>3종 문서 미리보기 · 수정</span>
+    </button>
     <button class="btn-gen" id="genBtn" onclick="generate()">
       <span id="genIcon">📄</span>
       <span id="genTxt">Word 3종 문서 생성</span>
@@ -23285,6 +23264,17 @@ td.num{text-align:center;width:44px}
     </button>
   </div>
 
+</div>
+
+<div class="preview-layer" id="previewLayer">
+  <div class="preview-toolbar">
+    <strong>📑 안전서류 3종 미리보기</strong><span class="pv-note">공정별 최신 위험요인 데이터 적용본</span>
+    <span class="pv-note">문서 안의 글자를 클릭해 직접 수정하세요. 수정 후 저장하고 출력할 수 있습니다.</span>
+    <button class="pv-save" onclick="saveDocumentPreview()">💾 수정내용 저장</button>
+    <button class="pv-print" onclick="printDocumentPreview()">🖨 저장 후 출력</button>
+    <button class="pv-close" onclick="closeDocumentPreview()">닫기</button>
+  </div>
+  <div id="previewDocuments"></div>
 </div>
 
 <div class="qmodal" id="qModal" onclick="if(event.target===this)closeQuickModal()">
@@ -23305,23 +23295,6 @@ td.num{text-align:center;width:44px}
   </div>
 </div>
 
-<div class="pvmodal" id="pvModal">
-  <div class="pv-bar">
-    <b>👁 미리보기·수정</b>
-    <span class="pv-tabs"><button id="pvT0" onclick="pvTab(0)">① 위험성평가표</button> <button id="pvT1" onclick="pvTab(1)">② TBM 일지</button> <button id="pvT2" onclick="pvTab(2)">③ 작업완료보고서</button></span>
-    <span class="pv-act">
-      <button onclick="pvReset()">↩ 수정 취소</button>
-      <button onclick="pvSaveCustom()">⭐ 내 기준으로 저장</button>
-      <button id="pvDelCustom" onclick="pvDeleteCustom()" style="display:none">🗑 기본 내용으로</button>
-      <button class="pv-dl" onclick="previewDownload('word')">📄 Word 다운로드</button>
-      <button class="pv-dl" onclick="previewDownload('hwp')">📋 한글 다운로드</button>
-      <button onclick="closePreview()">✕ 닫기</button>
-    </span>
-  </div>
-  <div class="pv-help">글자를 눌러 바로 수정하세요. 수정한 내용은 <b>Word·한글 다운로드에 그대로 반영</b>됩니다. 가능성·심각성은 1~3 숫자만 입력합니다. 현재: <b id="pvState"></b></div>
-  <div class="pv-body" id="pvBody"></div>
-</div>
-
 <script>
 // 한국(PC 설정) 기준 오늘 날짜 — toISOString()은 UTC라서 새벽 0~9시에 하루 전으로 나옵니다
 function localToday(){
@@ -23333,10 +23306,7 @@ window.onload = () => {
   document.getElementById('wDate').value = localToday();
   const s = getOrg();
   if(s.org) document.getElementById('sOrg').value = s.org;
-  if(s.leader) document.getElementById('sLeader').value = s.leader;
-  if(s.elec) document.getElementById('sElec').value = s.elec;
-  if(s.p1) document.getElementById('sP1').value = s.p1;
-  if(s.p2) document.getElementById('sP2').value = s.p2;
+  ['sLeader','sElec','sP1','sP2'].forEach(id => { document.getElementById(id).value = ''; });
 };
 
 function getOrg(){
@@ -23346,8 +23316,8 @@ function getOrg(){
 // ══════════════════════════════════════════
 // 빠른 작업 선택 — 이름 수정 · 추가 · 삭제 (이 브라우저에 자동 저장)
 // ══════════════════════════════════════════
-const QUICK_KEY = 'fm_quick_tasks_v1';
-const QUICK_DEFAULT = [{"g": "🔺 고소작업", "items": [{"n": "고소사다리(설비)", "name": "고소사다리 이용 설비 점검작업", "type": "고소작업-설비", "place": "기계실·각층", "vendor": "자체", "period": "1일 / 2명", "tid": "ladder-fac"}, {"n": "고소사다리(전기)", "name": "고소사다리 이용 전기 점검작업", "type": "고소작업-전기", "place": "전기실·각층 분전반", "vendor": "자체", "period": "1일 / 2명", "tid": "ladder-elec"}, {"n": "천정텍스 교체", "name": "천정텍스 교체작업", "type": "고소작업-설비", "place": "각층 천정", "vendor": "협력업체", "period": "1일 / 3명", "tid": "ceiling-tex"}, {"n": "전등 교체", "name": "전등 교체작업", "type": "고소작업-전기", "place": "각층 조명", "vendor": "자체", "period": "1일 / 2명", "tid": "light-replace"}, {"n": "통신장비 교체", "name": "통신장비 교체작업", "type": "고소작업-전기", "place": "통신실·각층", "vendor": "협력업체", "period": "1일 / 2명", "tid": "comm-replace"}, {"n": "영상장비 교체", "name": "영상장비 교체작업", "type": "고소작업-설비", "place": "CCTV·영상실", "vendor": "협력업체", "period": "1일 / 2명", "tid": "cctv-replace"}, {"n": "가동설비 부품교체", "name": "가동설비 부품 교체작업", "type": "고소작업-설비", "place": "기계실", "vendor": "자체", "period": "1일 / 2명", "tid": "equip-part"}, {"n": "배관 보온", "name": "천장 배관 보온작업", "type": "고소작업-설비", "place": "기계실·천장 배관", "vendor": "협력업체", "period": "2일 / 3명", "tid": "pipe-insul"}, {"n": "고정사다리 점검", "name": "고정사다리 이용 점검작업", "type": "고소작업-설비", "place": "옥상·저수조", "vendor": "자체", "period": "1일 / 2명", "tid": "fixed-ladder"}, {"n": "기타 고소작업", "name": "기타 고소작업", "type": "고소작업-기타", "place": "작업장소", "vendor": "자체", "period": "1일 / 2명", "tid": "high-other"}]}, {"g": "🔥 화기·특수작업", "items": [{"n": "용접작업", "name": "용접작업", "type": "화기작업", "place": "용접 작업장소", "vendor": "협력업체", "period": "1일 / 2명", "tid": "welding"}, {"n": "화기작업", "name": "화기작업 (절단·연마)", "type": "화기작업", "place": "작업장소", "vendor": "협력업체", "period": "1일 / 2명", "tid": "hotwork"}, {"n": "밀폐작업", "name": "밀폐공간 작업", "type": "밀폐작업", "place": "지하 밀폐공간", "vendor": "자체", "period": "1일 / 2명", "tid": "confined"}, {"n": "중량물작업", "name": "중량물 취급 작업", "type": "중량물작업", "place": "기계실·창고", "vendor": "자체", "period": "1일 / 3명", "tid": "heavy"}]}, {"g": "🔧 설비·점검", "items": [{"n": "물탱크 점검·청소", "name": "물탱크 점검 및 청소", "type": "밀폐작업", "place": "지하 저수조", "vendor": "위생업체", "period": "1일 / 3명", "tid": "tank-clean"}, {"n": "오배수실 점검", "name": "오배수실 점검", "type": "밀폐작업", "place": "오배수실", "vendor": "자체", "period": "1일 / 2명", "tid": "sump"}, {"n": "전기작업", "name": "전기작업 (배전반 점검)", "type": "전기작업", "place": "B2F 수변전실·각층 분전반", "vendor": "전기안전공사", "period": "1일 / 2명", "tid": "elec-work"}, {"n": "옥외외벽 방수", "name": "옥외 외벽 방수작업", "type": "외벽방수작업", "place": "건물 외벽", "vendor": "방수업체", "period": "3일 / 2명", "tid": "wall-waterproof"}]}, {"g": "🏗 외주·특수장비", "items": [{"n": "외주업체공사", "name": "외주업체 공사작업", "type": "외주업체공사", "place": "건물 내·외부", "vendor": "외주업체", "period": "공사기간", "tid": "contractor"}, {"n": "고가사다리작업", "name": "고가사다리차 이용 작업", "type": "고가사다리작업", "place": "건물 외부", "vendor": "협력업체", "period": "1일 / 2명", "tid": "aerial"}, {"n": "크레인작업", "name": "크레인 이용 중량물 작업", "type": "크레인작업", "place": "옥상·외부", "vendor": "크레인업체", "period": "1일 / 3명", "tid": "crane"}, {"n": "용적작업", "name": "용적작업 (용접·절단 등)", "type": "화기작업", "place": "작업장소", "vendor": "협력업체", "period": "1일 / 2명", "tid": "weld-cut"}]}];
+const QUICK_KEY = 'fm_quick_tasks_v3_coolingfix';
+const QUICK_DEFAULT = [{"g":"전기·통신·전자설비","items":[{"n":"전등 교체","name":"전등 교체작업","type":"고소작업-전기","place":"각층 조명","vendor":"자체","period":"1일 / 2명","tid":"light-replace"},{"n":"분전반 점검","name":"분전반 점검작업","type":"전기작업","place":"B2F 수변전실·각층 분전반","vendor":"전기안전관리자","period":"1일 / 2명","tid":"elec-work"},{"n":"차단기 교체","name":"차단기 교체작업","type":"전기작업","place":"분전반·전기실","vendor":"전기안전관리자","period":"1일 / 2명","tid":"breaker-replace"},{"n":"콘센트·배선 교체","name":"콘센트·배선 교체작업","type":"전기작업","place":"각층·사무실","vendor":"전기안전관리자","period":"1일 / 2명","tid":"cable-replace"},{"n":"통신장비 교체","name":"통신장비 교체작업","type":"고소작업-전기","place":"통신실·각층","vendor":"협력업체","period":"1일 / 2명","tid":"comm-replace"},{"n":"CCTV·영상장비 교체","name":"CCTV·영상장비 교체작업","type":"고소작업-설비","place":"CCTV·영상실","vendor":"협력업체","period":"1일 / 2명","tid":"cctv-replace"},{"n":"방송·음향장비 점검","name":"방송·음향장비 점검작업","type":"전기작업","place":"방송실·객장","vendor":"협력업체","period":"1일 / 2명","tid":"av-check"},{"n":"비상발전기 정기점검","name":"비상발전기 정기점검작업","type":"전기작업","place":"B2F 발전기실","vendor":"전기안전관리자","period":"1일 / 2명","tid":"generator-elec"}]},{"g":"기계·공조·펌프설비","items":[{"n":"펌프 분해·정비","name":"펌프 분해·정비작업","type":"기타","place":"B2F 기계실·펌프실","vendor":"자체","period":"1일 / 2명","tid":"pump-service"},{"n":"모터 교체","name":"모터 교체작업","type":"중량물작업","place":"기계실","vendor":"협력업체","period":"1일 / 2명","tid":"motor-replace"},{"n":"공조기 및 휀벨트 교체","name":"공조기 및 휀벨트 교체작업","type":"기타","place":"공조기실·각층 공조기","vendor":"자체","period":"1일 / 2명","tid":"air-handler-check"},{"n":"공조기 점검","name":"공조기 점검작업","type":"기타","place":"공조기실·각층 공조기","vendor":"자체","period":"1일 / 2명","tid":"air-handler-check"},{"n":"냉각탑 점검·내부수조 청소","name":"냉각탑 점검 및 내부수조 청소작업","type":"고소작업-설비","place":"옥상 냉각탑","vendor":"자체","period":"1일 / 2명","tid":"cooling-tower"},{"n":"송풍기·배기팬 점검","name":"송풍기·배기팬 점검작업","type":"기타","place":"기계실·옥상","vendor":"자체","period":"1일 / 2명","tid":"fan-check"},{"n":"밸브 교체","name":"밸브 교체작업","type":"기타","place":"기계실·배관실","vendor":"자체","period":"1일 / 2명","tid":"valve-replace"},{"n":"배관 보온·보수","name":"배관 보온·보수작업","type":"고소작업-설비","place":"기계실·천장 배관","vendor":"협력업체","period":"1일 / 2명","tid":"pipe-insul"}]},{"g":"건축·마감·고소작업","items":[{"n":"천정텍스 교체","name":"천정텍스 교체작업","type":"고소작업-설비","place":"각층 천정","vendor":"협력업체","period":"1일 / 3명","tid":"ceiling-tex"},{"n":"고정사다리 점검","name":"고정사다리 이용 점검작업","type":"고소작업-설비","place":"옥상·저수조","vendor":"자체","period":"1일 / 2명","tid":"fixed-ladder"},{"n":"이동식 사다리 작업","name":"이동식 사다리 작업","type":"고소작업-설비","place":"각층·기계실","vendor":"자체","period":"1일 / 2명","tid":"ladder-fac"},{"n":"고소작업대 작업","name":"고소작업대 이용 작업","type":"고가사다리작업","place":"건물 내·외부","vendor":"협력업체","period":"1일 / 2명","tid":"aerial"},{"n":"옥외외벽 방수","name":"옥외 외벽 방수작업","type":"외벽방수작업","place":"건물 외벽","vendor":"방수업체","period":"3일 / 2명","tid":"wall-waterproof"},{"n":"용접·절단 작업","name":"용접·절단 작업","type":"화기작업","place":"작업장소","vendor":"협력업체","period":"1일 / 2명","tid":"welding"},{"n":"천장·벽체 보수","name":"천장·벽체 보수작업","type":"고소작업-설비","place":"각층 천장·벽체","vendor":"협력업체","period":"1일 / 2명","tid":"ceiling-wall"}]},{"g":"배수·청소·환경·운반","items":[{"n":"물탱크 점검·청소","name":"물탱크 점검 및 청소","type":"밀폐작업","place":"지하 저수조","vendor":"위생업체","period":"1일 / 3명","tid":"tank-clean"},{"n":"오배수실 점검","name":"오배수실 점검작업","type":"밀폐작업","place":"오배수실","vendor":"자체","period":"1일 / 2명","tid":"sump"},{"n":"집수정·배수로 청소","name":"집수정·배수로 청소작업","type":"기타","place":"지하 집수정·배수로","vendor":"협력업체","period":"1일 / 2명","tid":"drain-clean"},{"n":"누수·침수 대응","name":"누수·침수 대응작업","type":"기타","place":"건물 내·외부","vendor":"자체","period":"긴급작업","tid":"leak-response"},{"n":"중량물 운반·설치","name":"중량물 운반·설치작업","type":"중량물작업","place":"기계실·창고","vendor":"자체","period":"1일 / 3명","tid":"heavy"},{"n":"크레인 인양 작업","name":"크레인 인양작업","type":"크레인작업","place":"옥상·건물 외부","vendor":"크레인업체","period":"1일 / 3명","tid":"crane"},{"n":"기계식 주차설비 점검","name":"기계식 주차설비 점검작업","type":"기타","place":"주차장","vendor":"전문업체","period":"1일 / 2명","tid":"parking-check"},{"n":"옥외시설·조경 점검","name":"옥외시설·조경 점검작업","type":"외주업체공사","place":"건물 외부·조경구역","vendor":"자체","period":"1일 / 2명","tid":"outdoor-landscape"}]}]
 const DEFAULT_TID_BY_LABEL = {}, DEFAULT_TID_BY_NAME = {};
 QUICK_DEFAULT.forEach(function(g){ g.items.forEach(function(i){ if(i.tid){ DEFAULT_TID_BY_LABEL[i.n] = i.tid; DEFAULT_TID_BY_NAME[i.name] = i.tid; } }); });
 function migrateQuick(a){
@@ -23412,13 +23382,25 @@ function toggleQuickEdit(){
   renderQuick();
 }
 
+function resolveSelectedTaskId(){
+  const sel = document.getElementById('wTask');
+  const chosen = sel && sel.value ? sel.value : '';
+  const name = (document.getElementById('wName') && document.getElementById('wName').value || '').trim();
+  // 작업명 기준 전용 데이터 강제 연결: 사용자 저장 빠른작업의 오래된 tid보다 우선
+  if (/냉각탑/.test(name) && /(점검|청소)/.test(name)) return 'cooling-tower';
+  if (/비상\s*발전기/.test(name) && /(정기점검|전기점검|점검작업)/.test(name)) return 'generator-elec';
+  return chosen;
+}
+
 function quickClick(gi, ii, btn){
   const it = QUICK[gi] && QUICK[gi].items[ii];
   if(!it) return;
   if(quickEdit){ openQuickModal(gi, ii); return; }
   document.querySelectorAll('.qbtn').forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
-  setVal('wName', it.name); setVal('wType', it.type); setVal('wTask', it.tid || ''); setVal('wPlace', it.place);
+  const itemLabel=(it.name||'')+' '+(it.n||'');
+  const resolvedTid = (/냉각탑/.test(itemLabel)) ? 'cooling-tower' : ((/비상\s*발전기/.test(itemLabel)) ? 'generator-elec' : (it.tid || ''));
+  setVal('wName', it.name); setVal('wType', it.type); setVal('wTask', resolvedTid); setVal('wPlace', it.place);
   setVal('wVendor', it.vendor); setVal('wPeriod', it.period);
 }
 
@@ -23490,7 +23472,7 @@ function deleteGroup(gi){
   saveQuick(); renderQuick();
 }
 function resetQuick(){
-  if(!confirm('빠른 작업을 처음 상태(기본 22개)로 되돌릴까요?\n직접 추가·수정한 내용은 사라집니다.')) return;
+  if(!confirm('빠른 작업을 처음 상태(기본 30개)로 되돌릴까요?\n직접 추가·수정한 내용은 사라집니다.')) return;
   QUICK = JSON.parse(JSON.stringify(QUICK_DEFAULT));
   saveQuick(); renderQuick();
 }
@@ -23567,14 +23549,13 @@ function applySettings(d, opts){
   QUICK = q;
   saveQuick();
   if(d.org && (opts.overwriteOrg || !lsGet('fm_org'))) applyOrg(d.org);
-  if(d.custom && typeof d.custom === 'object' && (opts.overwriteOrg || !lsGet(CUSTOM_KEY))){ try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(sanitizeCustom(d.custom))); }catch(e){} }
   if(d.saved) lsSet(QUICK_VER_KEY, String(d.saved));
   setDirty(false);
   renderQuick();
 }
 
 function exportSettings(){
-  const data = {app: 'fm-safety-docs', version: 1, saved: new Date().toISOString(), quick: QUICK, org: orgFromFields(), custom: loadCustom()};
+  const data = {app: 'fm-safety-docs', version: 1, saved: new Date().toISOString(), quick: QUICK, org: orgFromFields()};
   downloadBlob(new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'}), SHARED_FILE);
   lsSet(QUICK_VER_KEY, data.saved);
   setDirty(false);
@@ -24317,9 +24298,76 @@ TASKS['weld-cut'] = {label:'용적작업', type:'화기작업', permit:PHW,
  counter:'① 가연물 제거 또는 성능인증 용접방화포, 소화기 비치, 화재감시자 배치\n② 배관·용기 내부 가연물 제거·농도 측정 후 작업\n③ 가스용기 고정·역화방지기·누설 점검, 종료 후 30분 이상 잔불 감시',
  end:'· 불씨·잔불 최종 확인(30분 이상 감시)\n· 가스용기 밸브 잠금·호스 정리·고정 보관\n· 절단 부위·이면 가연물 점검 결과 확인\n· 구역 청소·정리정돈'};
 
+
+// 30종 빠른작업 전용 공정별 세부 위험성평가 데이터 (KOSHA 자료를 참고해 현장 적용용으로 재구성)
+TASKS["breaker-replace"] = {label:"차단기 교체", type:"전기작업", permit:PHA, risks:[mkRisk("정전·격리","차단기 교체 전 회로를 잘못 특정하거나 역송전·비상전원으로 충전되어 감전",2,3,"단선결선도와 회로명을 대조하고 관련 전원·역송전원을 모두 차단한 뒤 잠금표지(LOTO) 실시",1,3,"회로 확인·전원 차단·잠금표지"),mkRisk("무전압 확인","검전 누락 또는 검전기 오작동으로 충전부 접촉 감전",2,3,"검전기 작동상태를 전후 확인하고 정격에 맞는 검전기로 각 상 무전압 확인 후 방전·접지",1,3,"검전기로 각 상 무전압 확인"),mkRisk("기존 차단기 분리","단자 체결부·모선의 잔류전하 및 인접 충전부 접촉으로 감전·아크화상",2,3,"절연공구와 절연보호구 사용, 인접 충전부 절연방호 및 작업공간 확보",1,3,"인접 충전부 방호·절연공구 사용"),mkRisk("신품 설치·체결","정격·차단용량이 맞지 않는 차단기 설치 또는 단자 풀림으로 과열·화재",2,3,"설계 정격·극수·차단용량 확인, 제조사 토크 기준으로 체결하고 접속상태 재점검",1,3,"정격 확인·규정 토크 체결"),mkRisk("복전·시험","공구·작업자 잔류 상태에서 복전하거나 오결선으로 단락·감전",2,3,"인원·공구 철수 확인, 방호덮개 복구, 작업책임자 승인 후 단계별 복전 및 부하·발열 확인",1,3,"인원 철수 확인 후 승인 복전")], center:"차단기 교체 전 회로를 잘못 특정하거나 역송전·비상전원으로 충전되어 감전 / 검전 누락 또는 검전기 오작동으로 충전부 접촉 감전", counter:"1. 회로 확인·전원 차단·잠금표지\\n2. 검전기로 각 상 무전압 확인\\n3. 인접 충전부 방호·절연공구 사용", end:"· 차단기 정격·극수·단자 체결 및 절연상태 확인\n· 분전반 방호덮개·회로표찰 복구 후 승인 복전\n· 부하전류·이상 발열·소음 유무 확인"};
+TASKS["cable-replace"] = {label:"콘센트·배선 교체", type:"전기작업", permit:PHA, risks:[mkRisk("회로 식별","다른 회로 오차단 또는 공용회로 역송전으로 작업 중 감전",2,3,"분전반 회로표와 현장 부하를 대조하고 차단기 차단·잠금표지 후 무전압 검전",1,3,"회로 대조·차단·검전"),mkRisk("기존 배선 철거","피복 손상·노후 전선 절단 중 충전부 접촉 및 단락",2,3,"전원 격리 후 절연공구 사용, 손상된 전선은 당기지 말고 양단 확인 후 분리",1,3,"전원 격리·절연공구"),mkRisk("배선 포설","천장·벽체 내부 날카로운 금속 모서리와 케이블 당김으로 손 베임·근골격 부담",2,2,"전선관 버 제거·보호부싱 설치, 케이블 롤러와 2인 협업으로 무리한 당김 방지",1,2,"전선관 끝단 보호·2인 포설"),mkRisk("콘센트 결선","극성·접지선 오결선 또는 단자 풀림으로 감전·발열·화재",2,3,"전원측·부하측 및 접지선 식별, 규정 토크 체결 후 절연저항·접지 연속성 확인",1,3,"극성·접지·절연 확인"),mkRisk("통전 시험","커버 미복구·노출단자 상태에서 통전하거나 주변 물기로 감전",2,3,"커버·플레이트 고정, 주변 건조 확인, 시험구역 통제 후 누전차단기와 부하 작동 시험",1,3,"커버 복구·건조 확인 후 시험")], center:"다른 회로 오차단 또는 공용회로 역송전으로 작업 중 감전 / 피복 손상·노후 전선 절단 중 충전부 접촉 및 단락", counter:"1. 회로 대조·차단·검전\\n2. 전원 격리·절연공구\\n3. 전선관 끝단 보호·2인 포설", end:"· 콘센트 극성·접지 연속성·절연저항 확인\n· 전선관·플레이트 고정 및 노출 충전부 유무 확인\n· 시험 부하 작동과 주변 정리 완료"};
+TASKS["av-check"] = {label:"방송·음향장비 점검", type:"전기작업", permit:PHA, risks:[mkRisk("장비 접근","랙 후면 협소공간에서 케이블 걸림·바닥 단차로 넘어짐",2,2,"랙 전면·후면 통로 확보, 케이블 임시 정리 및 조명 확보",1,2,"랙 주변 통로·케이블 정리"),mkRisk("전원부 점검","앰프·전원분배기 내부 충전부 접촉으로 감전",2,3,"외관점검과 내부점검을 구분하고 내부 개방 전 전원 차단·잠금·무전압 확인",1,3,"내부 개방 전 차단·검전"),mkRisk("신호선 분리","다수 커넥터 오접속·케이블 단선으로 장비 오동작 및 갑작스런 음향 출력",2,2,"분리 전 포트 라벨링·사진 기록, 출력 음소거 후 한 회선씩 분리",1,2,"포트 표시·출력 음소거"),mkRisk("장비 청소·팬 점검","냉각팬 회전부 접촉 및 분진 비산으로 손가락 부상·눈 자극",2,2,"팬 정지 확인 후 청소, 압축공기 비산 억제 및 보안경·방진마스크 착용",1,2,"팬 정지·분진 보호구"),mkRisk("기능 시험","시험 방송 중 갑작스런 고음량 출력으로 청력 손상·이용객 놀람",2,2,"시험 전 관계자 통보, 저음량부터 단계 시험하고 시험구역·시간 통제",1,2,"사전 안내·저음량 시험")], center:"랙 후면 협소공간에서 케이블 걸림·바닥 단차로 넘어짐 / 앰프·전원분배기 내부 충전부 접촉으로 감전", counter:"1. 랙 주변 통로·케이블 정리\\n2. 내부 개방 전 차단·검전\\n3. 포트 표시·출력 음소거", end:"· 방송랙 커넥터·포트 라벨 및 케이블 연결상태 확인\n· 팬·필터·커버 복구 후 저음량 시험방송 실시\n· 방송 출력·잡음·장비 발열 이상 여부 인계"};
+TASKS["generator-elec"] = {label:"비상발전기 전기점검", type:"전기작업", permit:PHA, risks:[mkRisk("운전 전 점검","배터리 단자 단락·전해액 접촉으로 화상 및 아크",2,3,"절연공구 사용, 단자 커버 확인, 보안경·내화학 장갑 착용 및 금속장신구 제거",1,3,"배터리 단자 절연·보안경"),mkRisk("자동기동 격리","자동기동 신호로 발전기가 예기치 않게 기동해 회전체 접촉",2,3,"자동기동·원격기동 모드를 정지하고 제어전원 격리 및 기동금지 표찰 부착",1,3,"자동기동 해제·기동금지"),mkRisk("전기반 점검","발전기 출력단·ATS 충전부 접촉으로 감전·아크",2,3,"전기적 격리 범위 확인, 검전·방전 후 절연보호구와 차폐구 사용",1,3,"출력단 검전·방호"),mkRisk("시운전","배기가스가 실내·흡기구로 유입되어 일산화탄소 중독",2,3,"배기덕트 연결·누설 확인, 환기 확보, 실내 체류 최소화 및 CO 측정",1,3,"배기 누설·CO 확인"),mkRisk("부하 시험·복귀","부하전환 중 정전·역전력 또는 과열로 설비 손상",2,3,"시험계획·부하단계 확인, 관계자 통보, 계측값 감시 후 정상 자동모드 복귀 확인",1,3,"부하 단계 시험·자동모드 복귀")], center:"배터리 단자 단락·전해액 접촉으로 화상 및 아크 / 자동기동 신호로 발전기가 예기치 않게 기동해 회전체 접촉", counter:"1. 배터리 단자 절연·보안경\\n2. 자동기동 해제·기동금지\\n3. 출력단 검전·방호", end:"· 배터리 단자·출력반·ATS 점검결과 기록\n· 발전기 배기 누설·CO 및 부하전압·주파수 확인\n· 자동기동·상용전원 복귀 등 정상 대기상태 확인"};
+TASKS["pump-service"] = {label:"펌프 분해·정비", type:"기타", permit:PHA, risks:[mkRisk("정비 준비","펌프 자동운전·원격기동으로 임펠러·커플링 회전부에 끼임",2,3,"전원 차단 및 LOTO, 자동수위·압력 연동 정지, 잔압·잔류 회전 확인",1,3,"자동운전 차단·LOTO"),mkRisk("배관 격리·배수","흡입·토출밸브 오조작 또는 잔압으로 물 분출·침수",2,2,"상·하류 밸브 잠금표시, 드레인으로 잔압 제거 및 배수 유도",1,2,"밸브 격리·잔압 제거"),mkRisk("커플링·임펠러 분해","중량 부품 낙하·공구 미끄러짐으로 손·발 협착",2,2,"전용 인양구·받침대 사용, 부품 무게 확인, 손 끼임 위치에 손 넣지 않기",1,2,"부품 받침·손 끼임 방지"),mkRisk("베어링·패킹 교체","세척제·윤활유 피부 접촉 및 분해부 날카로운 모서리 베임",2,2,"물질안전보건자료 확인, 적합 장갑·보안경 착용, 모서리 보호 및 누유 즉시 제거",1,2,"화학물질 보호구·누유 제거"),mkRisk("조립·시운전","축 정렬 불량·커플링 덮개 미설치 상태 운전으로 진동·말림",2,3,"체결·축정렬 확인, 커플링 방호덮개 복구, 무부하 후 단계별 시운전",1,3,"축정렬·방호덮개 복구")], center:"펌프 자동운전·원격기동으로 임펠러·커플링 회전부에 끼임 / 흡입·토출밸브 오조작 또는 잔압으로 물 분출·침수", counter:"1. 자동운전 차단·LOTO\\n2. 밸브 격리·잔압 제거\\n3. 부품 받침·손 끼임 방지", end:"· 펌프 축정렬·커플링 체결·방호덮개 복구 확인\n· 흡입·토출 밸브 개방 및 플랜지 누수 확인\n· 압력·유량·진동·소음 운전값 기록"};
+TASKS["air-handler-check"] = {label:"공조기 점검", type:"기타", permit:PHA, risks:[
+mkRisk("협착 및 말림","벨트·풀리·송풍기 휠·댐퍼 구동부 사이에 손가락이나 공구가 끼이거나 말림. 원격·자동 운전 신호에 의해 점검 중 불시 기동",2,3,"작업 전 운전정지 통보 후 주전원·제어전원 및 자동·원격기동 신호를 확인해 차단하고 잠금·표지(LOTO) 실시. 송풍기 관성 회전이 완전히 멈춘 것을 눈으로 확인한 뒤 점검. 방호덮개·가드 탈거 시 작업 종료 후 원상복구하고 임의 재투입 금지",1,3,"주전원·제어전원 차단 및 LOTO, 송풍기 관성정지 확인, 가드 원상복구"),
+mkRisk("감전 및 누전","모터 단자함·제어반·전동공구·작업등 취급 중 감전 위험. 결로·세척수·습한 바닥으로 전기설비 누전 발생",2,3,"전원 차단 후 검전기로 무전압 확인. 누전차단기(ELCB/RCD) 동작 및 접지 상태를 확인하고 절연 공구와 습윤환경에 적합한 방수형 작업등 사용. 전기 단자함·제어반 내부 점검은 자격·권한이 있는 담당자가 수행",1,3,"전원 차단·검전, 누전차단기·접지 확인, 절연공구·방수형 작업등 사용"),
+mkRisk("베임 및 긁힘","냉·온수 코일 방열핀, 필터 프레임, 점검문·커버의 날카로운 금속 모서리에 손이 베이거나 공구가 미끄러져 상처 발생",2,2,"보호장갑과 보안경을 착용하고 코일 핀 및 날카로운 금속 모서리에 손이 직접 닿지 않도록 주의. 규격에 맞는 공구를 사용하고 점검문·커버 체결부와 변형·돌출 부위를 확인",1,2,"보호장갑 착용, 코일 핀·판금 모서리 주의, 규격 공구 사용"),
+mkRisk("넘어짐 및 자세 불량","배관·전선·자재가 놓인 기계실 바닥에서 걸려 넘어짐. 좁은 공간·낮은 천장·덕트 주변에서 쪼그리거나 허리를 숙인 자세가 지속되어 요추·근골격계 부담",2,2,"작업 전 통로와 발판을 확보하고 배관·전선·자재·공구를 정리정돈. 조명을 확보하고 물기·장애물을 제거. 작업 자세를 교대하고 중간 스트레칭을 실시하며 무리한 자세로 중량물을 들지 말고 필요 시 보조장비·2인 작업 실시",1,2,"작업동선·발판·조명 확보, 장애물 정리, 자세 교대 및 스트레칭"),
+mkRisk("분진·미생물 흡입","필터 점검·교체 및 코일·드레인 팬·챔버 내부 확인 과정에서 먼지·분진·곰팡이 포자가 비산하여 호흡기로 흡입",2,2,"현장 분진 수준과 작업조건에 맞는 방진마스크(특급·1급 등 현장 기준)와 보안경 착용. 분진을 날리는 압축공기 청소를 지양하고 젖은 걸레 닦기·국소집진 등으로 비산 억제. 오염된 필터·폐기물은 비산되지 않도록 밀봉·회수",1,2,"현장 기준 방진마스크·보안경 착용, 젖은 걸레·국소집진으로 비산 억제")
+], center:"자동·원격 운전에 따른 송풍기 불시 기동 및 벨트·풀리·댐퍼 협착·말림 / 결로·습윤환경의 감전·누전 / 코일 핀·판금 모서리 베임 / 기계실 넘어짐·부자연스러운 자세 / 필터·코일 분진 및 곰팡이 포자 흡입", counter:`1. 주전원·제어전원 및 자동·원격기동 차단, LOTO 실시 후 검전 및 송풍기 관성정지 확인
+2. 모터·제어반 전장 점검 시 누전차단기·접지 확인, 절연공구·방수형 작업등 사용
+3. 보호장갑·보안경·현장 기준 방진마스크 착용, 통로 정리 및 젖은 청소·국소집진으로 분진 억제`, end:`· 작업 전 운전정지 통보, 주전원·제어전원·자동 및 원격기동 차단, LOTO·검전·송풍기 관성정지 확인
+· 회전·구동부 및 방호장치: 벨트 장력·마모·쏠림, 풀리 정렬, 축·베어링 이상 소음·진동·발열, 벨트 가드·점검문 체결상태 확인
+· 열교환기·필터·배수부: 냉·온수 코일 오염·핀 변형·누수, 프리·미디엄·헤파 필터 차압·파손·먼지 적체, 드레인 팬 물 고임·배수구 막힘 확인
+· 전장·제어·시운전: 전동기 전류·절연·접지 상태, 댐퍼 개폐 동작 확인
+· 시운전 후 이상 진동·소음·누수 여부와 풍량·온도 정상 작동 확인
+· 점검문·커버·벨트 가드 원상복구, 공구·자재 회수 및 작업자 철수 확인`};
+TASKS["cooling-tower"] = {label:"냉각탑 점검 및 내부수조 청소", type:"고소작업-설비", permit:PHA, risks:[
+mkRisk("상부 접근·추락 및 수조 빠짐","상부 점검·사다리 이동 중 추락하거나, 약품·수분에 장기간 노출된 그레이팅·앵글·볼트가 부식·파손되어 작업자가 수조로 떨어져 익수",2,3,"작업 전 사다리·난간·그레이팅·지지대·체결부의 부식과 하중 지지상태를 육안·두드림 등으로 확인하고 불량 구간 출입 금지. 지정 통로·작업발판과 난간을 사용하고, 난간 밖 작업은 별도 추락방지계획·승인된 앵커에 전신형 안전대 체결. 수조는 가능한 한 배수한 상태에서 작업하고 개구부·수조 가장자리는 방호",1,3,"그레이팅·지지대 사전점검, 수조 배수, 난간·안전대·개구부 방호"),
+mkRisk("팬·모터·펌프 불시기동 및 감전","냉각탑 팬·모터·벨트·순환펌프·보충수 밸브·약품주입기가 자동제어 또는 원격신호로 불시에 작동해 말림·협착·끼임. 물기·습기가 있는 상태에서 고압세척기·작업등·전동공구 사용 시 누전·감전",2,3,"팬·순환펌프·약품주입기와 관련 자동제어를 정지하고 전원 차단 후 잠금·표지(LOTO) 실시. 현장·원격·자동운전 및 연동기동 차단 여부와 회전체 완전 정지를 확인. 전동공구·작업등은 습윤환경에 적합한 방수형 제품을 사용하고 누전차단기 동작·접지·케이블 피복을 확인하며 접속부는 물과 이격",1,3,"팬·펌프·약품주입기 정지 및 LOTO, 누전차단기·접지·방수장비 확인"),
+mkRisk("세척약품·미생물 에어로졸 노출","스케일·슬라임 제거제와 염소계 살균제 취급 중 눈·피부 접촉 및 증기 흡입. 슬라임·오염수 세척 과정에서 물방울·에어로졸이 발생해 레지오넬라균 등 미생물 흡입 위험",2,3,"사용 약품의 MSDS와 희석·취급기준을 확인하고 약품별 내화학 장갑·보안경·안면보호구 및 물질 특성에 맞는 호흡보호구 착용. 염소계 약품을 산성세제·암모니아 등 다른 약품과 절대 혼합하지 않으며, 가능한 운전 정지·배수 후 저압 습식 세척으로 비산을 억제하고 작업자·주변 흡기구 접근을 통제",1,3,"MSDS 확인·약품 혼합금지·내화학 보호구·습식 저비산 세척"),
+mkRisk("내부수조·덕트 구획공간의 환기불량","하부 수조·덕트 등 구획되고 환기가 제한된 공간에 산소결핍 또는 유해가스가 체류할 수 있으며, 내부 작업 중 이상 발생 시 구조자도 질식할 위험",2,3,"내부 공간의 구조·출입구·환기상태를 먼저 평가하고 밀폐공간 해당 여부를 판단. 해당 작업은 허가·위험성평가 후 개방 및 강제환기, 진입 전과 작업 중 산소·유해가스 측정, 외부 감시인·연락수단·구조장비를 확보. 측정·환기·감시체계 없이 진입하거나 무보호 구조 진입 금지",1,3,"밀폐공간 해당성 판단, 허가·환기·가스측정·감시인·구조계획"),
+mkRisk("수조 바닥·그레이팅 미끄럼 및 동절기 결빙","젖은 바닥·슬라임·이끼·세척수로 미끄러져 넘어지거나, 동절기 잔류수가 얼어 미끄러짐. 결빙·동결팽창으로 배관·밸브·수조 부품이 파손될 위험",3,2,"미끄럼 방지 안전화와 필요한 보호구 착용, 작업 중 고임물·슬라임을 수시 제거하고 호스·공구를 통로에 방치하지 않음. 작업 종료 후 잔류수 배수, 배관·밸브 보온 및 동결방지 상태를 확인하고 결빙 구간은 해빙·통제 후 이동",1,2,"미끄럼방지 안전화·고임물 제거·호스 정리·배수 및 동결방지"),
+mkRisk("수조·충진재·노즐·스트레이너 청소 및 복구","수조 바닥 슬러지 제거 중 오염수 접촉·비산, 충진재·엘리미네이터 파손부 날카로운 모서리에 베임, 노즐·스트레이너 막힘 잔류로 재가동 시 유량저하·누수·진동 발생",2,2,"수조 배수 후 슬러지·이물질을 전용 도구로 제거하고 오염물 비산을 최소화. 충진재(Fill)·엘리미네이터·살수노즐·스트레이너의 파손·변형·막힘을 확인하고 절단방지 장갑·보안경 착용. 폐기물·세척수 적정 회수 후 수조·배수구 청결, 약품주입 상태와 수위 확인. 공구·걸레 회수, 커버·방호망·점검발판 복구 후 관계자 확인을 거쳐 단계적으로 시운전하며 이상 소음·진동·누수 확인",1,2,"슬러지·이물 제거, Fill·엘리미네이터·노즐·스트레이너 점검, 폐기물 회수·복구·시운전" )
+], center:"부식된 그레이팅·지지대 파손 및 상부 작업 중 추락·수조 빠짐 / 팬·펌프 자동기동과 습윤 전기장비 누전 / 세척약품·슬라임 에어로졸 노출", counter:`1. 작업 전 그레이팅·지지대 부식 및 하중상태 확인, 수조 배수·개구부 방호·추락방지
+2. 팬·모터·펌프·약품주입기 정지 및 LOTO, 방수형 장비·누전차단기·접지 확인
+3. MSDS·약품 혼합금지·보호구 준수, 저비산 습식세척 및 내부진입 시 밀폐공간 절차 적용`, end:`· 팬·모터·순환펌프·약품주입기 정지 및 전원격리·잠금표지 상태 확인
+· 그레이팅·앵글·볼트·난간·사다리와 수조 구조물 부식·파손 여부 확인
+· 수조 슬러지·이물질 제거, Fill·엘리미네이터·살수노즐·스트레이너 파손·막힘 확인
+· 세척약품·폐수·폐기물 회수, 수조 배수·청결·수위 및 약품주입 상태 확인
+· 공구·걸레 회수, 커버·방호망·점검발판 복구 후 단계적 시운전하여 이상 소음·진동·누수 확인
+· 동절기 잔류수 배수·배관 보온·동결방지 상태 및 작업구역 정리 확인`};
+// 냉각탑 점검·내부수조 청소 전용 최종 데이터: 작업선택·위험성평가·TBM·완료보고서 공통 사용
+TASKS["cooling-tower"] = {label:"냉각탑 점검 및 내부수조 청소", type:"고소작업-설비", permit:PHA, risks:[
+mkRisk("작업 전 설비정지·에너지 격리","냉각탑 팬·순환펌프·보충수 계통·약품주입기가 자동제어·원격신호·수위제어로 재기동하여 청소 중 회전체 말림·협착 또는 물 유입·넘침 발생",2,3,"운전정지 후 팬·펌프·약품주입기 및 자동·원격·연동 기동원을 확인해 차단하고 LOTO 잠금·표지 실시. 보충수 밸브 차단 및 잔류수 배수, 회전체 완전 정지와 재기동 불가 상태를 작업자가 직접 확인",1,3,"팬·펌프·약품주입기 정지, 보충수 차단·배수, 자동기동 차단 및 LOTO"),
+mkRisk("상부 접근·그레이팅 파손·추락 및 익수","상부 사다리·점검통로 이동 중 미끄러져 추락하거나 장기간 습윤·약품 노출로 부식된 그레이팅·앵글·볼트·지지대가 하중을 견디지 못해 파손되며 수조로 떨어져 익수",2,3,"작업 전 사다리 고정·발판·난간·그레이팅·앵글·볼트의 부식·변형·들뜸·체결상태와 지지하중을 확인하고 불량부는 밟거나 진입하지 않음. 지정통로·안전발판·난간을 사용하고 가장자리 작업은 승인된 앵커에 전신형 안전대 체결, 수조는 가능한 배수하고 개구부 방호",1,3,"사다리·그레이팅·지지대 부식 및 하중 확인, 불량구간 통제, 난간·안전대·개구부 방호"),
+mkRisk("팬·모터·벨트·펌프 협착 및 습윤 감전","팬·모터·벨트·풀리·순환펌프가 불시 기동해 손·의복이 말리거나 협착. 물기·세척수 환경에서 고압세척기·전동공구·임시조명 사용 중 누전·감전",2,3,"전원 차단·LOTO 후 검전 및 회전정지 확인. 벨트·풀리·팬 날개에 손을 넣지 않고 방호덮개를 임의 해체하지 않음. 습윤장소 적합 장비와 누전차단기·접지 상태를 확인하고 플러그·접속부는 물과 이격, 케이블 손상 장비 사용 금지",1,3,"전원 격리·검전·회전정지, 방호덮개 유지, 누전차단기·접지·방수형 장비 확인"),
+mkRisk("세척약품·슬라임 및 미생물 비산 노출","스케일 제거제·살균제·염소계 약품이 눈·피부에 튀거나 증기를 흡입하고, 슬라임·오염수 고압분사 시 에어로졸이 발생해 레지오넬라균 등 미생물 흡입 위험",2,3,"약품별 MSDS·희석방법·응급조치 확인 후 내화학 장갑·보안경·안면보호구 및 물질에 적합한 호흡보호구 착용. 염소계 약품을 산성세제·암모니아 등과 혼합하지 않으며, 고압분사 대신 배수 후 저압 습식 세척·브러시 작업으로 비산 억제. 작업구역 및 주변 공조 흡기구 접근 통제",1,3,"MSDS·희석기준 확인, 약품 혼합금지, 적합 보호구 착용, 저비산 습식청소"),
+mkRisk("내부수조 진입·환기불량 및 구조 위험","하부 수조·덕트 등 실제 진입 공간의 구조·환기상태에 따라 산소결핍·유해가스가 체류할 수 있고, 내부 작업자 이상 시 무계획 구조로 구조자까지 질식 위험",2,3,"가능한 외부에서 청소하고 진입 필요성부터 검토. 내부 구조·출입구·환기·유해요인을 평가해 밀폐공간 해당 여부를 판단하고 해당 시 작업허가, 개방·강제환기, 진입 전·작업 중 산소·유해가스 측정, 외부 감시인·연락수단·구조장비 및 구조계획 확보. 측정·환기·감시 없이 진입하거나 무보호 구조 진입 금지",1,3,"외부작업 우선, 밀폐공간 해당성 평가, 해당 시 허가·환기·가스측정·감시인·구조계획"),
+mkRisk("수조 바닥 슬라임·세척수 미끄럼 및 동절기 동파","수조 바닥의 슬라임·이끼·세척수와 배수호스로 미끄러져 넘어지거나, 동절기 잔류수 결빙으로 미끄럼·배관·밸브·수조 부품 동결파손",3,2,"미끄럼방지 안전화 착용, 수조 바닥 고임물·슬라임을 구역별로 제거하고 호스·공구를 통로에 방치하지 않음. 동절기 작업 후 수조·배관·저점부 잔류수 배수, 보온·열선·동결방지 상태 확인 및 결빙구역 출입통제",1,2,"미끄럼방지 안전화, 슬라임·고임물 제거, 호스 정리, 잔류수 배수·보온 확인"),
+mkRisk("슬러지 제거·충진재·노즐·스트레이너 점검 및 복구","슬러지·오염수 취급 중 피부접촉·비산, 충진재(Fill)·엘리미네이터 파손부와 금속 모서리에 베임, 노즐·스트레이너 막힘·파손을 놓치면 재가동 후 유량저하·비산·누수·진동 발생",2,2,"수조 배수 후 슬러지를 전용 도구로 회수하고 오염물 접촉을 최소화하며 절단방지 장갑·보안경 착용. 충진재·엘리미네이터 변형·파손, 살수노즐 분사상태·막힘, 스트레이너 이물·막힘, 배수구 상태를 확인·세척·교체. 폐수·슬러지 적정 회수 후 공구·걸레·자재 전량 반출, 커버·그레이팅·방호망 복구 및 작업자 이탈 확인 후 단계적 시운전으로 소음·진동·누수·수위·살수상태 확인",1,2,"슬러지 회수, Fill·엘리미네이터·노즐·스트레이너 점검, 폐기물 반출·커버 복구·단계적 시운전")
+], center:"부식된 그레이팅·지지대 파손으로 상부에서 수조로 추락·익수 / 팬·펌프 자동기동에 의한 협착 및 습윤 전기장비 감전 / 세척약품·슬라임 에어로졸 흡입 / 내부 진입 시 환기불량 위험", counter:"1. 팬·모터·순환펌프·약품주입기 정지, 보충수 차단·배수 및 자동기동 차단 후 LOTO\n2. 그레이팅·앵글·볼트·지지대 부식·하중 확인, 불량구간 출입금지 및 난간·안전대 설치\n3. MSDS 확인·약품 혼합금지·적합 보호구 착용, 저비산 습식청소\n4. 내부 진입은 외부작업 우선 검토 후 밀폐공간 해당 시 허가·환기·가스측정·감시인·구조계획 적용", end:"· 팬·모터·순환펌프·약품주입기 정지, 전원격리·LOTO 및 보충수 차단 상태 확인\n· 사다리·난간·그레이팅·앵글·볼트·지지대 부식·파손 및 체결상태 확인\n· 수조 슬러지·이물질 제거, 충진재(Fill)·엘리미네이터·살수노즐·스트레이너 파손·막힘 확인\n· 약품 MSDS·희석·주입상태 확인, 폐수·슬러지·폐기물 적정 회수 및 주변 오염 제거\n· 공구·걸레·자재 전량 회수, 커버·그레이팅·방호망·점검발판 복구 및 인원 이탈 확인\n· 단계적 시운전으로 누수·수위·살수상태·이상 소음·진동 확인, 동절기 잔류수 배수·보온·동결방지 확인"};
+
+TASKS["fan-check"] = {label:"송풍기·배기팬 점검", type:"기타", permit:PHA, risks:[mkRisk("전원 격리","원격스위치·타이머 작동으로 팬이 갑자기 회전해 말림",2,3,"현장·원격 제어전원 차단, 잠금표지 및 회전 정지 확인",1,3,"현장·원격 전원 격리"),mkRisk("벨트·풀리 확인","벨트 장력 확인 중 손가락 끼임 및 풀리 모서리 베임",2,3,"완전 정지 후 장력 측정공구 사용, 회전체 손으로 직접 확인 금지",1,3,"정지 후 전용 공구 사용"),mkRisk("덕트·그릴 점검","덕트 내부 분진·이물 낙하 및 날카로운 철판 모서리 베임",2,2,"점검구 하부 통제, 보안경·절단방지 장갑 착용 및 이물 제거",1,2,"하부 통제·절단방지 장갑"),mkRisk("옥상 팬 접근","옥상 단부·사다리 승강 중 추락 및 강풍에 의한 균형 상실",2,3,"기상 확인, 고정된 통로 이용, 강풍·우천 시 작업 연기",1,3,"기상 확인·안전통로 이용"),mkRisk("시운전","방호덮개 미복구·고정볼트 풀림으로 부품 비산·소음",2,3,"덮개·볼트 체결 확인, 시험구역 통제 후 진동·소음·전류 확인",1,3,"덮개·볼트 체결 후 시험")], center:"원격스위치·타이머 작동으로 팬이 갑자기 회전해 말림 / 벨트 장력 확인 중 손가락 끼임 및 풀리 모서리 베임", counter:"1. 현장·원격 전원 격리\\n2. 정지 후 전용 공구 사용\\n3. 하부 통제·절단방지 장갑", end:"· 팬 벨트 장력·풀리·베어링 고정상태 확인\n· 덕트 점검구·그릴·회전체 방호덮개 복구 확인\n· 전류·진동·소음 및 풍량 이상 여부 기록"};
+TASKS["valve-replace"] = {label:"밸브 교체", type:"기타", permit:PHA, risks:[mkRisk("배관 계통 확인","유체 종류·흐름 방향 오인으로 고온수·약품이 분출",2,3,"배관 계통도·표찰로 유체 확인, 상·하류 차단 및 작업허가 확인",1,3,"유체·밸브 계통 확인"),mkRisk("차단·잔압 제거","차단밸브 누설 또는 잔압으로 플랜지 분리 시 분출·화상",2,3,"이중 차단 필요성 검토, 드레인·벤트로 압력·온도 해소 확인",1,3,"잔압·온도 해소 확인"),mkRisk("플랜지 분리","배관 지지 불량으로 처짐·회전, 볼트 해체 중 손 끼임",2,2,"배관 임시 지지대 설치, 대각선 순서로 해체하고 손 위치 확보",1,2,"배관 지지·안전한 해체 순서"),mkRisk("밸브 교체·체결","밸브 중량물 낙하 및 가스켓 끼임",2,2,"중량에 맞는 체인블록·슬링 사용, 접촉면 정렬 후 손 대신 정렬공구 사용",1,2,"인양구 사용·손 끼임 방지"),mkRisk("복구·누설시험","플랜지 체결 불량으로 재가동 후 누수·분출",2,3,"규정 토크로 대각 체결, 단계적 가압 및 누설 확인 후 보온·표찰 복구",1,3,"대각 체결·단계 가압 누설 확인")], center:"유체 종류·흐름 방향 오인으로 고온수·약품이 분출 / 차단밸브 누설 또는 잔압으로 플랜지 분리 시 분출·화상", counter:"1. 유체·밸브 계통 확인\\n2. 잔압·온도 해소 확인\\n3. 배관 지지·안전한 해체 순서", end:"· 밸브 방향·규격·가스켓 및 플랜지 체결 확인\n· 단계 가압 후 연결부 누설·압력 유지 확인\n· 보온재·유체 표찰·밸브 개폐표시 복구"};
+TASKS["ceiling-wall"] = {label:"천장·벽체 보수", type:"고소작업-설비", permit:PHA, risks:[mkRisk("작업구역 설정","천장재·공구·분진 낙하로 하부 통행자 맞음",2,3,"작업구역 바리케이드·안내표지 설치, 하부 통행 우회 및 자재 낙하방지",1,3,"하부 출입통제·낙하방지"),mkRisk("천장 내부 확인","천장 속 전선·배관을 못·절단공구로 손상시켜 감전·누수",2,3,"도면·탐지기로 매립설비 확인, 전기·소방설비 관계자와 격리 범위 협의",1,3,"매립 전선·배관 확인"),mkRisk("발판·사다리 설치","불안정한 의자·상자 사용 또는 사다리 전도로 추락",2,3,"작업높이에 적합한 작업발판·비계 사용, 사다리 잠금·고정 및 2인 확인",1,3,"적정 작업발판·고정 확인"),mkRisk("절단·천공·보수","그라인더·드릴 비산물과 분진 흡입, 날 접촉",2,2,"공구 덮개·보조손잡이 확인, 보안경·방진마스크 착용 및 집진",1,2,"공구 방호·보안경·집진"),mkRisk("마감·청소","폐자재·분진 방치로 미끄러짐·찔림 및 화재하중 증가",2,2,"폐자재 즉시 수거, 날카로운 폐기물 별도 용기 보관, 분진 청소",1,2,"폐자재 즉시 수거·청소")], center:"천장재·공구·분진 낙하로 하부 통행자 맞음 / 천장 속 전선·배관을 못·절단공구로 손상시켜 감전·누수", counter:"1. 하부 출입통제·낙하방지\\n2. 매립 전선·배관 확인\\n3. 적정 작업발판·고정 확인", end:"· 천장재·벽체 고정상태 및 마감 들뜸 확인\n· 천장 내부 전선·배관 손상 및 분진 잔류 확인\n· 폐자재 반출·하부 통제 해제 전 낙하 위험 확인"};
+TASKS["drain-clean"] = {label:"집수정·배수로 청소", type:"기타", permit:PHA, risks:[
+ mkRisk("작업 전 수위·유입 확인","상류 배수 유입이나 우수 유입으로 수위가 갑자기 상승해 작업자가 고립·익수",2,3,"상류 유입원·우천 여부·수위 확인, 필요 시 유입 차단 및 우회배수, 수위 변화 감시자 지정",1,3,"유입·수위 확인 및 감시자 지정"),
+ mkRisk("덮개 개방·주변 통제","무거운 덮개가 갑자기 움직여 손·발 협착 또는 개구부로 추락",2,3,"전용 개폐공구·인양장비 사용, 무리한 단독 인양 금지, 개방 즉시 난간·덮개·바리케이드 설치",1,3,"전용 공구·2인 작업·개구부 방호"),
+ mkRisk("오수·퇴적물 제거","젖은 슬러지·이끼·세척수로 미끄러짐, 날카로운 폐기물·오염수 접촉으로 상해·감염",3,2,"미끄럼방지 장화·방수장갑·보안경 착용, 집게·삽 등 전용도구 사용, 상처부위 노출 방지 및 작업 후 세척·소독",1,2,"보호구·전용도구·세척소독"),
+ mkRisk("흡입·배수펌프 사용","펌프 자동기동·전기연장선 침수·누전으로 감전 또는 흡입호스 반동·이탈",2,3,"펌프 자동운전 여부 확인 후 필요 시 정지·잠금, 누전차단기와 방수형 장비 사용, 전기접속부를 물기·바닥에서 이격하고 호스 고정",1,3,"자동기동 방지·누전차단·호스 고정"),
+ mkRisk("집수정 내부 진입 시","내부 진입이 필요한 경우 산소결핍·황화수소 등 유해가스 중독 및 구조 중 2차 질식",2,3,"내부 진입 작업에 해당하는지 먼저 판단하고 해당 시 밀폐공간 작업허가, 진입 전·작업 중 산소·유해가스 측정, 강제환기, 외부 감시인·연락수단·구조장비 확보; 보호구 없는 구조 진입 금지",1,3,"내부 진입 시 밀폐공간 절차·측정·환기·감시인"),
+ mkRisk("청소 후 복구·재가동","덮개 미복구·바닥 오염수 방치 또는 펌프 오작동으로 추락·미끄러짐·재침수",2,3,"슬러지·폐기물 반출, 바닥 세척·건조, 덮개와 고정장치 복구, 펌프 자동·수동 운전 및 수위제어 기능 확인 후 인계",1,3,"폐기물 반출·덮개 복구·펌프 기능 확인")
+], center:"배수 유입·수위 상승에 따른 고립 위험 / 덮개 개방부 추락 / 젖은 바닥·전기펌프 누전 감전", counter:`① 상류 유입·우천·수위 확인 및 작업구역 출입통제
+② 덮개 전용 공구 사용, 개구부 방호·미끄럼 방지 보호구 착용
+③ 펌프 자동기동·누전 방지, 내부 진입 시에만 밀폐공간 허가·가스측정·환기·감시인 적용`, end:`· 집수정·배수로 내 슬러지와 폐기물 반출 여부 확인\n· 펌프 자동·수동 운전, 수위제어·배수상태 및 누수 확인
+· 덮개·고정장치 원상복구, 바닥 세척·건조 및 출입통제 해제
+· 내부 진입을 실시한 경우 가스측정·환기·작업허가 기록과 인원 퇴실 확인`};
+TASKS["leak-response"] = {label:"누수·침수 대응", type:"기타", permit:PHA, risks:[mkRisk("현장 접근","침수 바닥과 물속 전기설비로 감전·미끄러짐",2,3,"접근 전 전기실·분전반 위험 확인, 안전한 위치에서 전원 차단 요청 및 출입통제",1,3,"전기 위험 확인·접근 통제"),mkRisk("누수원 차단","고온수·급수 배관 밸브 조작 중 분출·화상",2,3,"누수 계통·유체 확인, 보호구 착용, 안전한 차단밸브를 단계적으로 조작",1,3,"유체 확인·단계 차단"),mkRisk("배수 장비 설치","이동식 펌프·전선이 물에 잠겨 누전 및 감전",2,3,"누전차단기·방수 커넥터 확인, 전기연결부를 침수 높이 위로 설치",1,3,"누전차단·전기연결부 고정"),mkRisk("물 제거·자재 이동","젖은 바닥에서 호스·자재 운반 중 미끄러짐·요통",2,2,"배수 진행 방향으로 통로 확보, 미끄럼 방지화 착용 및 중량물 2인 운반",1,2,"통로 확보·2인 운반"),mkRisk("복구·재가동","누수 미확인 상태에서 설비 재가동해 재침수·전기 사고",2,3,"누수원 보수·절연상태 확인, 전기·설비 담당자 승인 후 단계 재가동",1,3,"누수·절연 확인 후 승인 재가동")], center:"침수 바닥과 물속 전기설비로 감전·미끄러짐 / 고온수·급수 배관 밸브 조작 중 분출·화상", counter:"1. 전기 위험 확인·접근 통제\\n2. 유체 확인·단계 차단\\n3. 누전차단·전기연결부 고정", end:"· 누수원 보수·밸브 상태 및 잔여 누수 확인\n· 침수 전기설비 절연·건조 상태를 담당자와 확인\n· 배수펌프·전원 복구 승인 및 재침수 감시사항 인계"};
+TASKS["parking-check"] = {label:"기계식 주차설비 점검", type:"기타", permit:PHA, risks:[mkRisk("운행중지·출입통제","이용자 호출·자동운전으로 팔레트가 움직여 협착·충돌",2,3,"운행정지·운전모드 해제, 조작반 잠금 및 입출고구 양측 통제",1,3,"운행정지·양측 출입통제"),mkRisk("전원·구동부 격리","체인·와이어·유압장치 잔류에너지로 갑작스런 하강·이동",2,3,"전원 차단·잠금표지, 유압·기계 잔류에너지 해소 및 기계적 고정",1,3,"잔류에너지 해소·기계 고정"),mkRisk("센서·안전장치 확인","센서 오작동·인터록 우회로 예기치 않은 구동",2,3,"센서별 작동시험, 인터록 임의 해제 금지, 결함 시 운행 재개 금지",1,3,"인터록 유지·센서 시험"),mkRisk("체인·레일 점검","이동부·협착점 접근 중 손 끼임 및 윤활유 미끄러짐",2,3,"고정·정지 확인 후 지정 점검 위치에서 공구 사용, 누유 즉시 제거",1,3,"정지 확인·협착점 접근 금지"),mkRisk("시험운전·인계","시험 중 차량·작업자 잔류로 충돌·끼임",2,3,"설비 내부·승강장 잔류 인원 확인, 경보 후 무부하 시험 및 관리자 인계",1,3,"잔류 인원 확인·무부하 시험")], center:"이용자 호출·자동운전으로 팔레트가 움직여 협착·충돌 / 체인·와이어·유압장치 잔류에너지로 갑작스런 하강·이동", counter:"1. 운행정지·양측 출입통제\\n2. 잔류에너지 해소·기계 고정\\n3. 인터록 유지·센서 시험", end:"· 체인·와이어·레일·안전센서 점검결과 기록\n· 인터록·비상정지·경보장치 기능시험 확인\n· 무부하 시험 후 차량 입출고 재개 승인·인계"};
+TASKS["outdoor-landscape"] = {label:"옥외시설·조경 점검", type:"외주업체공사", permit:PHA, risks:[mkRisk("작업구역 통제","보행자·차량 동선과 작업구역이 겹쳐 충돌·맞음",2,3,"차량·보행 동선 분리, 라바콘·안내표지·유도자 배치",1,3,"차량·보행 동선 분리"),mkRisk("수목·시설 접근","가지 절단·시설물 상부 점검 중 낙하물·추락",2,3,"낙하 예상구역 통제, 안전한 작업발판 사용, 강풍 시 고소작업 중지",1,3,"낙하구역 통제·기상 확인"),mkRisk("예초·전동공구 사용","회전날 돌·파편 비산 및 타인 접촉으로 안면·다리 부상",2,3,"날·보호덮개 점검, 보안면·보안경·안전화 착용, 주변 작업자 거리 확보",1,3,"보호덮개·보안면·거리 확보"),mkRisk("약제·비료 취급","농약·세척제 비산·피부흡수 및 오사용",2,2,"제품표시·물질안전보건자료 확인, 희석·살포 기준 준수 및 보호구 착용",1,2,"제품표시·적정 보호구"),mkRisk("작업 후 정리","전정 가지·공구·호스 방치로 통행자 찔림·걸림",2,2,"폐기물 즉시 수거, 공구 회수 및 보행로 상태 확인 후 통제 해제",1,2,"잔재물·공구 회수 후 통제 해제")], center:"보행자·차량 동선과 작업구역이 겹쳐 충돌·맞음 / 가지 절단·시설물 상부 점검 중 낙하물·추락", counter:"1. 차량·보행 동선 분리\\n2. 낙하구역 통제·기상 확인\\n3. 보호덮개·보안면·거리 확보", end:"· 예초기·전동공구 날·보호덮개 및 연료 차단 확인\n· 전정 잔재·약제용기·호스·공구 전량 회수\n· 보행로·차량 동선 안전 확인 후 통제 해제"};
+
+TASKS["motor-replace"] = {label:"모터 교체", type:"중량물작업", permit:PHA, risks:[mkRisk("전원·구동 격리","모터 결선 분리 중 잔류전원 또는 자동기동으로 감전·회전부 말림",2,3,"전원·인버터·원격기동 회로 차단, LOTO 및 검전 후 축 회전 정지 확인",1,3,"전원·인버터 격리·검전"),mkRisk("모터 분리","모터 중량·중심 불균형으로 발등 협착 및 낙하",2,3,"모터 중량·인양점 확인, 정격 호이스트·슬링 사용 및 받침대 설치",1,3,"인양점 확인·받침대 설치"),mkRisk("커플링·베이스 해체","커플링·축 사이 손 끼임 및 고착 볼트 풀림 시 공구 이탈",2,2,"축 고정 후 전용 풀러 사용, 타격 작업 최소화 및 손 끼임 위치 회피",1,2,"축 고정·전용 풀러 사용"),mkRisk("신품 설치·정렬","베이스 수평·축심 불량으로 진동·베어링 파손·과열",2,3,"베이스 수평·축 정렬 측정, 앵커·커플링 체결 토크 확인",1,3,"수평·축정렬·체결 확인"),mkRisk("결선·시운전","상순서·접지 오결선 또는 방호덮개 미복구로 감전·말림",2,3,"결선도 대조·접지 확인, 커플링 덮개 복구 후 무부하 시운전 및 전류 측정",1,3,"결선·접지·덮개 복구")], center:"모터 인양 중 낙하·협착 / 축정렬 불량·결선 오류", counter:"① 전원·인버터 격리 후 LOTO·검전\n② 모터 중량·인양점 확인 및 받침대 설치\n③ 축정렬·결선·접지 확인 후 무부하 시운전", end:"· 모터 고정볼트·베이스 수평 및 축정렬 상태 확인\\n· 결선·접지·절연상태와 회전방향 확인\\n· 무부하 시운전 전류·진동·소음 확인 후 인계"};
 // ── 문서 구성에 쓰는 도우미 ─────────────────────────────
 // 선택한 작업(tid)이 있으면 작업별 내용, 없으면 큰 분류(type) 내용을 사용
-function getDocSetBase(tid, type){
+function getDocSet(tid, type){
   const t = TASKS[tid];
   if(t){
     const risks = t.risks.map(function(x){ return {s:x.s, r:x.r, a:x.a, b:x.b, c:x.c, m:x.m, d:x.d, e:x.e, f:x.f}; });
@@ -24363,10 +24411,10 @@ function checkRowsFor(tbm){
 
 // 작업 선택 목록 (화면 · 빠른 작업 편집 창 공통)
 const TASK_GROUPS = [
-  {g:'🔺 고소작업', ids:['ladder-fac','ladder-elec','ceiling-tex','light-replace','comm-replace','cctv-replace','equip-part','pipe-insul','fixed-ladder','high-other']},
-  {g:'🔥 화기·특수작업', ids:['welding','hotwork','confined','heavy']},
-  {g:'🔧 설비·점검', ids:['tank-clean','sump','elec-work','wall-waterproof']},
-  {g:'🏗 외주·특수장비', ids:['contractor','aerial','crane','weld-cut']}
+  {g:'🔺 고소작업', ids:['ladder-fac','ladder-elec','ceiling-tex','ceiling-wall','light-replace','comm-replace','cctv-replace','equip-part','pipe-insul','fixed-ladder','high-other']},
+  {g:'🔥 화기·특수작업', ids:['welding','hotwork','confined','heavy','motor-replace']},
+  {g:'🔧 설비·점검', ids:['air-handler-check','cooling-tower','fan-check','pump-service','valve-replace','tank-clean','sump','drain-clean','leak-response','parking-check','elec-work','breaker-replace','cable-replace','av-check','generator-elec','wall-waterproof']},
+  {g:'🏗 외주·특수장비', ids:['contractor','aerial','crane','weld-cut','outdoor-landscape']}
 ];
 function taskOptionsHtml(prefix){
   return TASK_GROUPS.map(function(grp){
@@ -24404,275 +24452,33 @@ fillTaskSelect();
 (function(){ const y = document.getElementById('wType'); if(y) y.addEventListener('change', onTypeChange); })();
 
 
-// ══════════════════════════════════════════
-// 미리보기 · 수정 · 다운로드 / 내 기준 저장
-// ══════════════════════════════════════════
-const CUSTOM_KEY = 'fm_task_custom_v1';
-let EDITED = null, PV_TAB = 0, PV_BOUND = false;
-window.__useEdited = false;
-function activeModel(){ return (window.__useEdited && EDITED) ? EDITED : null; }
-function clone(o){ return JSON.parse(JSON.stringify(o)); }
-function loadCustom(){ try{ const o = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } }
-function saveCustomObj(o){
-  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(o)); }catch(e){ alert('이 브라우저에서는 저장할 수 없습니다.'); return; }
-  setDirty(true);
+// ── 3종 문서 미리보기·직접 수정·저장·출력 ───────────────
+function pvEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pvCell(v,edit=true){return '<td'+(edit?' contenteditable="true" spellcheck="false"':'')+'>'+pvEsc(v).replace(/\n/g,'<br>')+'</td>';}
+function pvTable(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+pvEsc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>pvCell(x)).join('')+'</tr>').join('')+'</tbody></table>';}
+function pvPaper(title,body){return '<section class="preview-paper" contenteditable="false"><div class="hint">※ 노란색 영역 및 문서 내용을 클릭하여 수정할 수 있습니다.</div><h2>'+title+'</h2>'+body+'</section>';}
+function openDocumentPreview(){
+ const name=document.getElementById('wName').value.trim(); if(!name){alert('작업명을 먼저 입력하거나 빠른 작업을 선택하세요.');return;}
+ const date=document.getElementById('wDate').value||localToday(), place=document.getElementById('wPlace').value||'작업장소', vendor=document.getElementById('wVendor').value||'협력업체', period=document.getElementById('wPeriod').value||'1일', type=document.getElementById('wType').value, note=document.getElementById('wNote').value, org=document.getElementById('sOrg').value, leader=document.getElementById('sLeader').value, elec=document.getElementById('sElec').value, p1=document.getElementById('sP1').value, p2=document.getElementById('sP2').value;
+ const tid=resolveSelectedTaskId(); const ds=date.replace(/-/g,'.'); const dk=date;
+ const set=getDocSet(tid,type), risks=set.risks||[], tbm=set.tbm||{}, task=set.task||{}; const checks=checkRowsFor(tbm);
+ const riskRows=risks.map((r,i)=>[i+1,r.s,r.r,'가능성 '+r.a+' / 중대성 '+r.b+' / 위험도 '+r.c,r.m,'가능성 '+r.d+' / 중대성 '+r.e+' / 위험도 '+r.f]);
+ const tbmRows=(tbm.risks||[]).map((r,i)=>[i+1,r,(tbm.counters||[])[i]||'','□ 예  □ 아니오']);
+ const checkHtml=pvTable(['작업 전 점검항목','점검결과','비고'],checks);
+ const riskHtml=pvTable(['No','작업단계','위험요인','개선 전 위험도','감소대책','개선 후 위험도'],riskRows);
+ const tbmHtml=pvTable(['No','잠재위험요인','안전조치 및 확인사항','확인'],tbmRows);
+ const reportRows=[['작업일시',dk+' / 09:00~완료 시까지 ('+period+')','작업장소',org+' '+place],['작업명',name,'작업업체·인원',vendor+' / '+leader+', '+p1+', '+p2],['작업근거',note||'시설 정기 유지보수 계획 및 현장 점검 결과','작업분류',type]];
+ const docs=[];
+ docs.push(pvPaper('위 험 성 평 가 표','<p class="meta">'+pvEsc(org)+'　|　평가일자 '+pvEsc(ds)+'　|　평가자 '+pvEsc(leader)+'</p><h3>1. 작업 기본정보</h3>'+pvTable(['항목','내용','항목','내용'],[['작업명',name,'작업장소',place],['작업분류',type,'작업인원',vendor+' / '+period],['평가구분','수시평가','평가자',leader+' (반장)']])+'<h3>2. 공정별 위험요인 및 감소대책</h3>'+riskHtml+'<h3>3. 중점관리 및 추가 확인사항</h3><div class="editable-block" contenteditable="true">'+pvEsc(specialLines(tbm,note).join('\n')).replace(/\n/g,'<br>')+'</div>'));
+ docs.push(pvPaper('T B M 일 지','<p class="meta">'+pvEsc(org)+'　|　작업명 '+pvEsc(name)+'　|　장소 '+pvEsc(place)+'　|　일자 '+pvEsc(ds)+'</p><h3>1. 작업 전 잠재위험요인 및 안전조치 확인</h3>'+tbmHtml+'<h3>2. 중점관리 위험요인</h3><div class="editable-block" contenteditable="true"><b>중점 위험:</b> '+pvEsc(tbm.center||'현장 위험요인 확인')+'<br><b>중점 대책:</b><br>'+pvEsc(tbm.counter||'작업 전 안전조치 확인') .replace(/\n/g,'<br>')+'</div><h3>3. 작업 종료 후 미팅 및 추가 조치</h3><div class="editable-block" contenteditable="true">'+pvEsc(tbm.end||'작업 결과 및 잔여 위험 확인').replace(/\n/g,'<br>')+'</div><h3>4. 참석자 확인</h3>'+pvTable(['구분','성명','확인','구분','성명','확인'],[['반장',leader,'서명','전기안전관리자',elec,'서명'],['기계안전관리자',p1,'서명','건축영선안전관리자',p2,'서명']]) ));
+ docs.push(pvPaper('작 업 완 료 보 고 서','<p class="meta">'+pvEsc(org)+'　|　'+pvEsc(place)+'</p><h3>1. 작업 개요</h3>'+pvTable(['항목','내용','항목','내용'],[['작업일시',dk+' / '+period,'작업명',name],['작업장소',place,'작업업체',vendor],['작업인원',leader+', '+p1+', '+p2,'작업근거',note||'시설 유지보수 계획 및 현장 점검 결과']])+'<h3>2. 작업 전 점검 내용</h3>'+checkHtml+'<h3>3. 작업 수행 및 완료 확인</h3><div class="editable-block" contenteditable="true">'+pvEsc((task.end||tbm.end||'작업 완료 후 상태 확인')+'\n① 작업 전 TBM 실시 및 위험성평가 공유\n② 작업별 안전조치 및 보호구 착용 확인\n③ '+name+' 수행\n④ 작업 결과 및 설비 정상 작동 확인\n⑤ 공구·자재 회수 및 작업구역 정리정돈').replace(/\n/g,'<br>')+'</div><h3>4. 작업 전·후 사진 및 특이사항</h3>'+pvTable(['구분','작업 전','작업 후'],[['현장 사진','[사진 첨부 영역]','[사진 첨부 영역]'],['설비 상태','[사진 첨부 영역]','[사진 첨부 영역]']])+'<div class="editable-block" contenteditable="true">특이사항 및 종합의견: 작업 결과, 잔여 위험요인, 후속 조치사항을 기록하세요.</div><h3>5. 결재</h3>'+pvTable(['작성','검토','승인'],[[vendor+' / '+leader,'시설 담당자','시설팀장'],['서명','서명','서명']]) ));
+ const root=document.getElementById('previewDocuments'); root.innerHTML=docs.join('');
+ const saved=localStorage.getItem('safety3_preview_v5_'+(tid||type)+'_'+name); if(saved && confirm('이번 수정본에서 저장한 미리보기 내용이 있습니다. 불러올까요?')) root.innerHTML=saved;
+ document.getElementById('previewLayer').classList.add('on'); document.body.style.overflow='hidden';
 }
-function customKey(tid, type){ return tid || ('type:' + type); }
-// '내 기준'으로 저장한 위험성평가·TBM이 있으면 그것을, 없으면 기본 내용을 사용
-function getDocSet(tid, type){
-  const cu = loadCustom()[customKey(tid, type)];
-  if(cu && Array.isArray(cu.risks) && cu.risks.length && cu.tbm){
-    return {risks: clone(cu.risks), tbm: clone(cu.tbm), task: TASKS[tid] || null, custom: true};
-  }
-  return getDocSetBase(tid, type);
-}
-function sanitizeCustom(o){
-  const out = {};
-  const s = function(v, n){ return String(v == null ? '' : v).slice(0, n || 400); };
-  const num = function(v){ v = parseInt(v, 10); return (v >= 1 && v <= 3) ? v : 2; };
-  Object.keys(o || {}).forEach(function(k){
-    const okKey = TASKS[k] || (k.indexOf('type:') === 0 && VALID_TYPES.indexOf(k.slice(5)) >= 0);
-    const v = o[k];
-    if(!okKey || !v || !Array.isArray(v.risks) || !v.tbm || typeof v.tbm !== 'object') return;
-    const risks = v.risks.slice(0, 30).map(function(x){
-      x = x || {};
-      const a = num(x.a), b = num(x.b), d = num(x.d), e = num(x.e);
-      return {s: s(x.s, 40), r: s(x.r), a: a, b: b, c: a * b, m: s(x.m, 800), d: d, e: e, f: d * e};
-    });
-    if(!risks.length) return;
-    const t = v.tbm;
-    out[k] = {risks: risks, tbm: {
-      risks: (Array.isArray(t.risks) ? t.risks : []).slice(0, 5).map(function(x){ return s(x); }),
-      counters: (Array.isArray(t.counters) ? t.counters : []).slice(0, 5).map(function(x){ return s(x); }),
-      center: s(t.center), counter: s(t.counter, 1200), end: s(t.end, 1200), permit: s(t.permit)}};
-  });
-  return out;
-}
-
-// 작업완료보고서의 기본 문구
-function defaultSteps(name){
-  return ['① 작업 전 TBM 실시 및 위험성평가 공유·서명 (09:00~09:10)','② 개인보호구 착용 확인 및 작업구역 출입통제 조치','③ ' + name + ' 작업 수행','④ 작업 진행 중 이상 유무 지속 모니터링','⑤ 작업 완료 후 결과 육안 확인 및 이상 무 확인','⑥ 공구·자재 전수 수량 확인 및 정리정돈 완료','⑦ 작업구역 청소 및 출입통제 해제','⑧ 작업 완료 보고 및 담당자 서명'];
-}
-function defaultNotes(note){
-  const L = ['· 작업 기간 중 특이사항 없음 (정상 완료)'];
-  if(note) L.push('· ' + note);
-  L.push('· 안전사고 없음, 담당자 확인 완료');
-  return L;
-}
-function defaultOpinion(org, name){
-  return ['· ' + org + ' ' + name + '을 안전수칙을 철저히 이행하여 완료하였음.', '· 작업 중 안전사고 없음. 작업 완료 상태 이상 무.'];
-}
-function curSig(){
-  return [document.getElementById('wTask').value, document.getElementById('wType').value, fieldVal('wName'), fieldVal('wNote'), fieldVal('sOrg')].join('|');
-}
-function buildModel(){
-  const tid = document.getElementById('wTask').value || '', type = document.getElementById('wType').value;
-  const name = fieldVal('wName'), note = fieldVal('wNote'), org = fieldVal('sOrg');
-  const ds0 = getDocSet(tid, type);
-  return {tid: tid, type: type, custom: !!ds0.custom, risks: clone(ds0.risks), tbm: clone(ds0.tbm),
-          special: specialLines(ds0.tbm, note), checkRows: checkRowsFor(ds0.tbm),
-          steps: defaultSteps(name), notes: defaultNotes(note), opinion: defaultOpinion(org, name), sig: curSig()};
-}
-
-// ── 화면 그리기 ──
-function pvE(path, text, t, cls){
-  return '<span class="ce' + (cls ? ' ' + cls : '') + '" contenteditable="true" data-k="' + path + '" data-t="' + (t || 't') + '">' + esc(text) + '</span>';
-}
-function pvF(id){ return '<span class="ce" contenteditable="true" data-f="' + id + '">' + esc(fieldVal(id)) + '</span>'; }
-function gcls(n){ return n >= 6 ? 'g-hi' : (n >= 3 ? 'g-mid' : 'g-lo'); }
-
-function pvPage1(M, ds){
-  let h = '<div class="pv-title">위 험 성 평 가 표</div>';
-  h += '<table class="pv-t"><tr><th>사업장명</th><td>' + pvF('sOrg') + '</td><th>평가일자</th><td>' + ds + '</td></tr>' +
-       '<tr><th>평가대상</th><td>' + pvF('wName') + '</td><th>작업장소</th><td>' + pvF('wPlace') + '</td></tr>' +
-       '<tr><th>평가근거</th><td></td><th>평가자</th><td>' + pvF('sLeader') + ' (반장)</td></tr>' +
-       '<tr><th>평가구분</th><td>□ 정기평가(년1회) &nbsp;■ 수시평가 &nbsp;□ 최초평가</td><th>다음평가일</th><td></td></tr></table>';
-  h += '<div class="pv-scroll"><table class="pv-t pv-risk"><thead><tr><th rowspan="2">작업단계</th><th rowspan="2">위험요인</th><th colspan="3">개선 전 위험성</th><th rowspan="2">개선대책 (안전조치)</th><th colspan="3">개선 후 위험성</th><th rowspan="2"></th></tr>' +
-       '<tr><th>가능성</th><th>심각성</th><th>등급</th><th>가능성</th><th>심각성</th><th>등급</th></tr></thead><tbody>';
-  M.risks.forEach(function(x, i){
-    const p = 'risks.' + i + '.';
-    h += '<tr><td>' + pvE(p + 's', x.s) + '</td><td>' + pvE(p + 'r', x.r) + '</td>' +
-         '<td class="num">' + pvE(p + 'a', x.a, 'n') + '</td><td class="num">' + pvE(p + 'b', x.b, 'n') + '</td><td id="pvc_' + i + '" class="' + gcls(x.a * x.b) + '">' + (x.a * x.b) + '</td>' +
-         '<td>' + pvE(p + 'm', x.m) + '</td>' +
-         '<td class="num">' + pvE(p + 'd', x.d, 'n') + '</td><td class="num">' + pvE(p + 'e', x.e, 'n') + '</td><td id="pvf_' + i + '" class="' + gcls(x.d * x.e) + '">' + (x.d * x.e) + '</td>' +
-         '<td><button class="pv-delrow" title="이 행 삭제" onclick="pvDelRisk(' + i + ')">✕</button></td></tr>';
-  });
-  h += '</tbody></table></div><div class="pv-addrow"><button onclick="pvAddRisk()">➕ 위험요인 행 추가</button></div>';
-  h += '<table class="pv-t"><tr><th style="width:80px">특이사항</th><td>' + pvE('special', M.special.join('\n'), 'a', 'ml') + '</td></tr></table>';
-  h += '<div class="pv-legend">위험등급: 1~2 낮음(허용) / 3~4 보통(주의) / 6~9 높음(개선필요) · 가능성·심각성: 1낮음 / 2보통 / 3높음</div>';
-  h += '<table class="pv-t"><tr><th>작 성</th><th>검 토</th><th>승 인</th><th>시행일자</th></tr><tr><td align="center">' + pvF('wVendor') + '(협력업체)</td><td align="center">' + pvF('sLeader') + ' (반장)</td><td align="center">시 설 팀 장</td><td align="center">' + ds + '</td></tr></table>';
-  return h;
-}
-function pvPage2(M, dk){
-  const tb = M.tbm; let h = '<div class="pv-banner">&lt; TBM(작업 시작 전 안전 회의) 회의록 &gt;</div>';
-  h += '<table class="pv-t"><tr><th>일 시</th><td>' + dk + ' 09:00 ~ 09:10</td><th>장 소</th><td>' + pvF('wPlace') + '</td></tr>' +
-       '<tr><th>작 업 명</th><td colspan="3">시설 업무</td></tr>' +
-       '<tr><th>작업내용</th><td colspan="3"><b>' + pvF('wName') + '</b></td></tr>' +
-       '<tr><th>위험성평가</th><td colspan="3">■ 정기평가 포함 실시 &nbsp;□ 수시평가 실시</td></tr>' +
-       '<tr><th>안전작업허가서</th><td colspan="3">' + pvE('tbm.permit', tb.permit || '') + '</td></tr></table>';
-  h += '<table class="pv-t"><tr><th style="width:36%">잠재위험요인</th><th>개선대책 및 안전조치 여부 사전점검 (✓)</th><th style="width:80px">예 / 아니오</th></tr>';
-  (tb.risks || []).forEach(function(x, k){
-    h += '<tr><td>' + pvE('tbm.risks.' + k, x) + '</td><td>' + pvE('tbm.counters.' + k, (tb.counters || [])[k] || '') + '</td><td align="center">예 / 아니오</td></tr>';
-  });
-  h += '</table><div class="pv-sec">■ 잠재위험요인 안전조치 여부 확인 결과 미조치 사항 중점관리</div><table class="pv-t">' +
-       '<tr><th style="width:90px">선정</th><td>' + pvE('tbm.center', tb.center || '') + '</td></tr>' +
-       '<tr><th>대책</th><td>' + pvE('tbm.counter', tb.counter || '', 's', 'ml') + '</td></tr></table>';
-  h += '<div class="pv-sec">■ 작업 종료 후 미팅 (중점대책의 실효성 및 추가 안전조치 필요사항 기록)</div><table class="pv-t"><tr><td>' + pvE('tbm.end', tb.end || '', 's', 'ml') + '</td></tr></table>';
-  h += '<div class="pv-sec">■ 참석자 확인</div><table class="pv-t"><tr><th>TBM 리더 확인</th><td>시 설 / 반 장 ' + pvF('sLeader') + ' (서명)</td></tr>' +
-       '<tr><td>시 설 &nbsp; ' + pvF('sElec') + ' <span class="pv-mute">(서 명)</span></td><td>시 설 &nbsp; ' + pvF('sP1') + ' <span class="pv-mute">(서 명)</span></td></tr>' +
-       '<tr><td>시 설 &nbsp; ' + pvF('sP2') + ' <span class="pv-mute">(서 명)</span></td><td>' + pvF('wVendor') + ' <span class="pv-mute">(서 명)</span></td></tr></table>';
-  return h;
-}
-function pvPage3(M, dk){
-  let h = '<div class="pv-title">작 업 완 료 보 고 서</div><div class="pv-sub">' + pvF('sOrg') + ' | ' + pvF('wPlace') + '</div>';
-  h += '<table class="pv-t"><tr><th>작 업 일 시</th><td>' + dk + ' &nbsp; 09:00 ~ 완료 시까지 (' + pvF('wPeriod') + ')</td></tr>' +
-       '<tr><th>작 업 명</th><td><b>' + pvF('wName') + '</b></td></tr>' +
-       '<tr><th>작 업 장 소</th><td>' + pvF('sOrg') + ' ' + pvF('wPlace') + '</td></tr>' +
-       '<tr><th>작 업 인 원</th><td>' + pvF('wVendor') + '(협력업체) / 자체: ' + pvF('sLeader') + '(반장), ' + pvF('sP1') + ', ' + pvF('sP2') + '</td></tr>' +
-       '<tr><th>작 업 근 거</th><td>' + pvF('wNote') + '</td></tr></table>';
-  h += '<div class="pv-sec">■ 작업 전 점검 내용</div><table class="pv-t"><tr><th>점 검 항 목</th><th>점 검 결 과</th><th>비 고</th></tr>';
-  M.checkRows.forEach(function(r, i){
-    h += '<tr><td>' + pvE('checkRows.' + i + '.0', r[0]) + '</td><td>' + pvE('checkRows.' + i + '.1', r[1]) + '</td><td>' + pvE('checkRows.' + i + '.2', r[2] || '') + '</td></tr>';
-  });
-  h += '</table><div class="pv-sec">■ 작업 수행 내용</div><table class="pv-t"><tr><td>' + pvE('steps', M.steps.join('\n'), 'a', 'ml') + '</td></tr></table>';
-  h += '<div class="pv-sec">■ 작업 전·후 사진 첨부</div><table class="pv-t"><tr><th>구 분</th><th>작 업 전</th><th>작 업 후</th></tr>' +
-       ['작업 현장','주요 설비·부위','완료 상태'].map(function(n){ return '<tr><th>' + n + '</th><td class="pv-photo">[ 사진 첨부 ]</td><td class="pv-photo">[ 사진 첨부 ]</td></tr>'; }).join('') + '</table>';
-  h += '<div class="pv-sec">■ 특이사항 및 종합의견</div><table class="pv-t"><tr><th style="width:80px">특이사항</th><td>' + pvE('notes', M.notes.join('\n'), 'a', 'ml') + '</td></tr>' +
-       '<tr><th>종합의견</th><td>' + pvE('opinion', M.opinion.join('\n'), 'a', 'ml') + '</td></tr></table>';
-  h += '<div class="pv-sec">■ 결재</div><table class="pv-t"><tr><th>작 성</th><th>검 토</th><th>승 인</th></tr><tr><td align="center">' + pvF('wVendor') + '(협력업체)</td><td align="center">' + pvF('sLeader') + ' (반장)</td><td align="center">시 설 팀 장</td></tr></table>';
-  return h;
-}
-function renderPreview(){
-  const M = EDITED;
-  const d = new Date(fieldVal('wDate') || localToday());
-  const dk = d.toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'});
-  const ds = d.getFullYear() + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + String(d.getDate()).padStart(2, '0') + '.';
-  document.getElementById('pvBody').innerHTML =
-    '<div class="pv-page" id="pvP0">' + pvPage1(M, ds) + '</div><div class="pv-page" id="pvP1">' + pvPage2(M, dk) + '</div><div class="pv-page" id="pvP2">' + pvPage3(M, dk) + '</div>';
-  const st = document.getElementById('pvState');
-  if(st) st.textContent = M.custom ? '★ 내 기준으로 저장한 내용을 사용 중' : '기본 내용';
-  const del = document.getElementById('pvDelCustom');
-  if(del) del.style.display = M.custom ? '' : 'none';
-  pvTab(PV_TAB);
-}
-function pvTab(n){
-  PV_TAB = n;
-  for(let i = 0; i < 3; i++){
-    const p = document.getElementById('pvP' + i), b = document.getElementById('pvT' + i);
-    if(p) p.classList.toggle('on', i === n);
-    if(b) b.classList.toggle('on', i === n);
-  }
-  const body = document.getElementById('pvBody'); if(body) body.scrollTop = 0;
-}
-
-// ── 편집 내용을 모델에 반영 ──
-function pvSetPath(path, v){
-  const parts = path.split('.'); let o = EDITED;
-  for(let i = 0; i < parts.length - 1; i++){ o = o[parts[i]]; if(o == null) return false; }
-  o[parts[parts.length - 1]] = v; return true;
-}
-function pvInput(ev){
-  const el = ev.target.closest ? ev.target.closest('[data-k],[data-f]') : null;
-  if(!el || !EDITED) return;
-  const txt = el.innerText.replace(/\u00a0/g, ' ');
-  if(el.dataset.f){
-    setVal(el.dataset.f, txt.replace(/\s*\n+\s*/g, ' ').trim());
-    EDITED.sig = curSig();
-    document.querySelectorAll('[data-f="' + el.dataset.f + '"]').forEach(function(o){ if(o !== el && o.innerText !== txt) o.innerText = txt; });
-    return;
-  }
-  const t = el.dataset.t || 't', path = el.dataset.k;
-  if(t === 'n'){
-    const n = parseInt(txt.replace(/[^0-9]/g, ''), 10);
-    if(!(n >= 1 && n <= 3)) return;
-    pvSetPath(path, n);
-    const m = /^risks\.(\d+)\./.exec(path);
-    if(m){
-      const i = parseInt(m[1], 10), x = EDITED.risks[i];
-      x.c = x.a * x.b; x.f = x.d * x.e;
-      const c = document.getElementById('pvc_' + i), f = document.getElementById('pvf_' + i);
-      if(c){ c.textContent = x.c; c.className = gcls(x.c); }
-      if(f){ f.textContent = x.f; f.className = gcls(x.f); }
-    }
-  } else if(t === 'a'){
-    pvSetPath(path, txt.split('\n').map(function(s){ return s.replace(/\s+$/, ''); }).filter(function(s){ return s.trim() !== ''; }));
-  } else if(t === 's'){
-    pvSetPath(path, txt.replace(/\s+$/, ''));
-  } else {
-    pvSetPath(path, txt.replace(/\s*\n+\s*/g, ' ').trim());
-  }
-}
-function pvBind(){
-  if(PV_BOUND) return; PV_BOUND = true;
-  const root = document.getElementById('pvBody');
-  root.addEventListener('input', pvInput);
-  root.addEventListener('keydown', function(e){
-    const el = e.target.closest ? e.target.closest('.ce') : null;
-    if(el && e.key === 'Enter' && !el.classList.contains('ml')) e.preventDefault();
-  });
-  root.addEventListener('paste', function(e){
-    const el = e.target.closest ? e.target.closest('.ce') : null; if(!el) return;
-    e.preventDefault();
-    const t = (e.clipboardData || window.clipboardData).getData('text');
-    document.execCommand('insertText', false, el.classList.contains('ml') ? t : t.replace(/\s*\n+\s*/g, ' '));
-  });
-  root.addEventListener('focusout', function(e){
-    const el = e.target.closest ? e.target.closest('[data-t="n"]') : null;
-    if(el && EDITED){
-      const m = /^risks\.(\d+)\.(a|b|d|e)$/.exec(el.dataset.k);
-      if(m) el.textContent = EDITED.risks[parseInt(m[1], 10)][m[2]];
-    }
-  });
-}
-function pvAddRisk(){
-  const last = EDITED.risks[EDITED.risks.length - 1];
-  EDITED.risks.push({s: last ? last.s : '③작업', r: '', a: 2, b: 2, c: 4, m: '', d: 1, e: 1, f: 1});
-  renderPreview();
-  const rows = document.querySelectorAll('#pvP0 .pv-risk tbody tr'); const lastRow = rows[rows.length - 1];
-  if(lastRow){ const ce = lastRow.querySelectorAll('.ce')[1]; if(ce) ce.focus(); }
-}
-function pvDelRisk(i){
-  if(EDITED.risks.length <= 1){ alert('위험요인 행은 최소 1개가 필요합니다.'); return; }
-  if(!confirm((i + 1) + '번째 위험요인 행을 삭제할까요?')) return;
-  EDITED.risks.splice(i, 1); renderPreview();
-}
-function openPreview(){
-  if(!fieldVal('wName')){ alert('작업명을 입력하세요!'); document.getElementById('wName').focus(); return; }
-  if(!EDITED || EDITED.sig !== curSig()) EDITED = buildModel();
-  pvBind(); renderPreview();
-  document.getElementById('pvModal').classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-function closePreview(){ document.getElementById('pvModal').classList.remove('on'); document.body.style.overflow = ''; }
-function pvReset(){
-  if(!confirm('이 화면에서 수정한 내용을 모두 취소하고 처음 상태로 되돌릴까요?')) return;
-  EDITED = buildModel(); renderPreview();
-}
-function pvSaveCustom(){
-  if(!EDITED) return;
-  const key = customKey(EDITED.tid, EDITED.type);
-  const label = EDITED.tid && TASKS[EDITED.tid] ? TASKS[EDITED.tid].label : EDITED.type;
-  if(!confirm('「' + label + '」의 위험성평가표·TBM 내용을 지금 수정한 내용으로 저장할까요?\n다음에 이 작업을 선택하면 이 내용이 기본으로 나옵니다.\n(작업명·장소·보고서 문구는 저장되지 않습니다)')) return;
-  const all = loadCustom();
-  all[key] = {risks: clone(EDITED.risks), tbm: clone(EDITED.tbm)};
-  saveCustomObj(all);
-  EDITED.custom = true; renderPreview();
-  toast('⭐ 「' + label + '」 내 기준으로 저장했습니다');
-}
-function pvDeleteCustom(){
-  if(!EDITED || !EDITED.custom) return;
-  if(!confirm('저장해 둔 내 기준을 삭제하고 기본 내용으로 되돌릴까요?')) return;
-  const all = loadCustom(); delete all[customKey(EDITED.tid, EDITED.type)];
-  saveCustomObj(all);
-  EDITED = buildModel(); renderPreview();
-  toast('기본 내용으로 되돌렸습니다');
-}
-async function previewDownload(kind){
-  if(!EDITED) return;
-  window.__useEdited = true;
-  try{ if(kind === 'word') await generate(); else await generateHWP(); }
-  finally{ window.__useEdited = false; }
-}
+function saveDocumentPreview(){const root=document.getElementById('previewDocuments');if(!root||!root.innerHTML)return;const tid=resolveSelectedTaskId()||document.getElementById('wType').value;const name=document.getElementById('wName').value.trim();localStorage.setItem('safety3_preview_v5_'+tid+'_'+name,root.innerHTML);alert('수정한 3종 문서를 이 브라우저에 저장했습니다. 같은 작업을 다시 미리보기하면 저장본을 불러올 수 있습니다.');}
+function printDocumentPreview(){saveDocumentPreview();window.print();}
+function closeDocumentPreview(){document.getElementById('previewLayer').classList.remove('on');document.body.style.overflow='';}
 
 // ── Word 생성 ─────────────────────────────────────
 async function generate(){
@@ -24703,12 +24509,9 @@ async function generate(){
     const d=new Date(date);
     const ds=`${d.getFullYear()}. ${String(d.getMonth()+1).padStart(2,'0')}. ${String(d.getDate()).padStart(2,'0')}.`;
     const dk=d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
-    const tid=(document.getElementById('wTask')||{}).value||'';
-    const dset=getDocSet(tid,type); let risks=dset.risks; let tbm=dset.tbm;
-    let special=specialLines(tbm,note); let checkRows=checkRowsFor(tbm);
-    let steps=defaultSteps(name), notes=defaultNotes(note), opinion=defaultOpinion(org,name);
-    const AM=activeModel();
-    if(AM){ risks=AM.risks; tbm=AM.tbm; special=AM.special; checkRows=AM.checkRows; steps=AM.steps; notes=AM.notes; opinion=AM.opinion; }
+    const tid=resolveSelectedTaskId();
+    const dset=getDocSet(tid,type); const risks=dset.risks; const tbm=dset.tbm;
+    const special=specialLines(tbm,note); const checkRows=checkRowsFor(tbm);
 
     const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,
       AlignmentType,BorderStyle,WidthType,ShadingType,VerticalAlign}=docxLib;
@@ -24848,7 +24651,7 @@ async function generate(){
       new TableRow({children:[L('작 업 일 시'),S(dk,1,'FFFFFF',AlignmentType.LEFT,13,false),S('09:00 ~ 완료 시까지 ('+period+')',1,'FFFFFF',AlignmentType.LEFT,13,false)]}),
       new TableRow({children:[L('작  업  명'),S(name,2,'FFFFFF',AlignmentType.LEFT,14,true)]}),
       new TableRow({children:[L('작 업 장 소'),S(org+' '+place,2,'FFFFFF',AlignmentType.LEFT,13,false)]}),
-      new TableRow({children:[L('작 업 인 원'),S(vendor+'(협력업체) / 자체: '+leader+'(반장), '+p1+', '+p2,2,'FFFFFF',AlignmentType.LEFT,13,false)]}),
+      new TableRow({children:[L('작 업 인 원'),S(vendor+'(협력업체) / 자체: '+leader+'(반장), 기계안전관리자 '+p1+', 건축영선안전관리자 '+p2,2,'FFFFFF',AlignmentType.LEFT,13,false)]}),
       new TableRow({children:[L('작 업 근 거'),S(note||'시설 정기 유지보수 계획 및 현장 점검 결과에 따른 작업',2,'FFFFFF',AlignmentType.LEFT,13,false)]}),
       new TableRow({children:[new TableCell({columnSpan:3,borders:bbd,shading:{fill:'1F4E79',type:ShadingType.CLEAR},margins:{top:55,bottom:55,left:80,right:80},children:[new Paragraph({children:[new TextRun({text:'■ 작업 전 점검 내용',font:F,size:15,bold:true,color:'FFFFFF'})]})]})]}),
       new TableRow({children:[H('점 검 항 목',1,'2E75B6',13),H('점 검 결 과',1,'2E75B6',13),H('비  고',1,'2E75B6',13)]}),
@@ -24858,7 +24661,16 @@ async function generate(){
         S(c,1,i%2===0?'EBF3FB':'FFFFFF',AlignmentType.CENTER,13,!!c,c?'1F4E79':'000000'),
       ]})),
       new TableRow({children:[new TableCell({columnSpan:3,borders:bbd,shading:{fill:'1F4E79',type:ShadingType.CLEAR},margins:{top:55,bottom:55,left:80,right:80},children:[new Paragraph({children:[new TextRun({text:'■ 작업 수행 내용',font:F,size:15,bold:true,color:'FFFFFF'})]})]})]}),
-      new TableRow({children:[new TableCell({columnSpan:3,borders:bd,margins:{top:70,bottom:70,left:120,right:80},children:steps.map(tx=>new Paragraph({spacing:{before:22,after:22},children:[new TextRun({text:tx,font:F,size:13})]}))
+      new TableRow({children:[new TableCell({columnSpan:3,borders:bd,margins:{top:70,bottom:70,left:120,right:80},children:[
+        '① 작업 전 TBM 실시 및 위험성평가 공유·서명 (09:00~09:10)',
+        '② 개인보호구 착용 확인 및 작업구역 출입통제 조치',
+        '③ '+name+' 작업 수행',
+        '④ 작업 진행 중 이상 유무 지속 모니터링',
+        '⑤ 작업 완료 후 결과 육안 확인 및 이상 무 확인',
+        '⑥ 공구·자재 전수 수량 확인 및 정리정돈 완료',
+        '⑦ 작업구역 청소 및 출입통제 해제',
+        '⑧ 작업 완료 보고 및 담당자 서명',
+      ].map(tx=>new Paragraph({spacing:{before:22,after:22},children:[new TextRun({text:tx,font:F,size:13})]}))
       })]}),
       new TableRow({children:[new TableCell({columnSpan:3,borders:bbd,shading:{fill:'1F4E79',type:ShadingType.CLEAR},margins:{top:55,bottom:55,left:80,right:80},children:[new Paragraph({children:[new TextRun({text:'■ 작업 전·후 사진 첨부',font:F,size:15,bold:true,color:'FFFFFF'})]})]})]}),
       new TableRow({children:[H('구  분',1,'2E75B6',13),H('작  업  전',1,'2E75B6',13),H('작  업  후',1,'2E75B6',13)]}),
@@ -24868,8 +24680,8 @@ async function generate(){
         new TableCell({borders:bd,margins:{top:0,bottom:0},children:[new Paragraph({alignment:AlignmentType.CENTER,spacing:{before:280,after:280},children:[new TextRun({text:'[ 사진 첨부 ]',font:F,size:13,color:'AAAAAA'})]})]}),
       ]})),
       new TableRow({children:[new TableCell({columnSpan:3,borders:bbd,shading:{fill:'1F4E79',type:ShadingType.CLEAR},margins:{top:55,bottom:55,left:80,right:80},children:[new Paragraph({children:[new TextRun({text:'■ 특이사항 및 종합의견',font:F,size:15,bold:true,color:'FFFFFF'})]})]})]}),
-      new TableRow({children:[L('특이사항'),M(notes,2,'FFFFFF',13)]}),
-      new TableRow({children:[L('종합의견'),M(opinion,2,'FFFFFF',13)]}),
+      new TableRow({children:[L('특이사항'),M(['· 작업 기간 중 특이사항 없음 (정상 완료)',...(note?['· '+note]:[]),'· 안전사고 없음, 담당자 확인 완료'],2,'FFFFFF',13)]}),
+      new TableRow({children:[L('종합의견'),M(['· '+org+' '+name+'을 안전수칙을 철저히 이행하여 완료하였음.','· 작업 중 안전사고 없음. 작업 완료 상태 이상 무.'],2,'FFFFFF',13)]}),
       new TableRow({children:[new TableCell({columnSpan:3,borders:bbd,shading:{fill:'1F4E79',type:ShadingType.CLEAR},margins:{top:55,bottom:55,left:80,right:80},children:[new Paragraph({children:[new TextRun({text:'■ 결재',font:F,size:15,bold:true,color:'FFFFFF'})]})]})]}),
       new TableRow({children:[H('작  성',1,'2E75B6',14),H('검  토',1,'2E75B6',14),H('승  인',1,'2E75B6',14)]}),
       new TableRow({children:[S(vendor+'(협력업체)'),S(leader+' (반장)'),S('시  설  팀  장')]}),
@@ -24989,12 +24801,9 @@ async function generateHWP(){
     const d  = new Date(date);
     const dk = d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
     const ds = d.getFullYear() + '. ' + String(d.getMonth()+1).padStart(2,'0') + '. ' + String(d.getDate()).padStart(2,'0') + '.';
-    const tid=(document.getElementById('wTask')||{}).value||'';
-    const dset=getDocSet(tid,type); let risks=dset.risks; let tbm=dset.tbm;
-    let special=specialLines(tbm,note); let checkRows=checkRowsFor(tbm);
-    let steps=defaultSteps(name), notes=defaultNotes(note), opinion=defaultOpinion(org,name);
-    const AM=activeModel();
-    if(AM){ risks=AM.risks; tbm=AM.tbm; special=AM.special; checkRows=AM.checkRows; steps=AM.steps; notes=AM.notes; opinion=AM.opinion; }
+    const tid=resolveSelectedTaskId();
+    const dset=getDocSet(tid,type); const risks=dset.risks; const tbm=dset.tbm;
+    const special=specialLines(tbm,note); const checkRows=checkRowsFor(tbm);
 
     const L = function(t,w){ return {t:t, w:w, bg:3, bold:1, center:1}; };
     const V = function(t,w,o){ return Object.assign({t:t, w:w}, o || {}); };
@@ -25063,7 +24872,7 @@ async function generateHWP(){
     s3 += rtfRow([L('작 업 일 시',1800), V(dk,4000), V('09:00 ~ 완료 시까지 ('+period+')',4400)]);
     s3 += rtfRow([L('작  업  명',1800), V(name,8400,{bold:1})]);
     s3 += rtfRow([L('작 업 장 소',1800), V(org+' '+place,8400)]);
-    s3 += rtfRow([L('작 업 인 원',1800), V(vendor+'(협력업체) / 자체: '+leader+'(반장), '+p1+', '+p2,8400)]);
+    s3 += rtfRow([L('작 업 인 원',1800), V(vendor+'(협력업체) / 자체: '+leader+'(반장), 기계안전관리자 '+p1+', 건축영선안전관리자 '+p2,8400)]);
     s3 += rtfRow([L('작 업 근 거',1800), V(note || '시설 정기 유지보수 계획 및 현장 점검 결과에 따른 작업',8400)]);
     s3 += rtfRow([V('■ 작업 전 점검 내용',10200,{bg:1,bold:1})]);
     s3 += rtfRow([H('점 검 항 목',3000,7), H('점 검 결 과',5200,7), H('비  고',2000,7)]);
@@ -25071,6 +24880,16 @@ async function generateHWP(){
       s3 += rtfRow([V(r[0],3000), V(r[1],5200), V(r[2],2000,{center:1,bold:r[2]?1:0})]);
     });
     s3 += rtfRow([V('■ 작업 수행 내용',10200,{bg:1,bold:1})]);
+    const steps = [
+      '① 작업 전 TBM 실시 및 위험성평가 공유·서명 (09:00~09:10)',
+      '② 개인보호구 착용 확인 및 작업구역 출입통제 조치',
+      '③ ' + name + ' 작업 수행',
+      '④ 작업 진행 중 이상 유무 지속 모니터링',
+      '⑤ 작업 완료 후 결과 육안 확인 및 이상 무 확인',
+      '⑥ 공구·자재 전수 수량 확인 및 정리정돈 완료',
+      '⑦ 작업구역 청소 및 출입통제 해제',
+      '⑧ 작업 완료 보고 및 담당자 서명'
+    ];
     s3 += rtfRow([V(steps.join('\n'),10200,{fs:9})], 1800);
     s3 += rtfRow([V('■ 작업 전·후 사진 첨부',10200,{bg:1,bold:1})]);
     s3 += rtfRow([H('구  분',1800,7), H('작  업  전',4200,7), H('작  업  후',4200,7)]);
@@ -25078,8 +24897,8 @@ async function generateHWP(){
       s3 += rtfRow([L(r,1800), V('[ 사진 첨부 ]',4200,{center:1,color:8}), V('[ 사진 첨부 ]',4200,{center:1,color:8})], 1500);
     });
     s3 += rtfRow([V('■ 특이사항 및 종합의견',10200,{bg:1,bold:1})]);
-    s3 += rtfRow([L('특이사항',1800), V(notes.join('\n'),8400)], 800);
-    s3 += rtfRow([L('종합의견',1800), V(opinion.join('\n'),8400)], 800);
+    s3 += rtfRow([L('특이사항',1800), V('· 작업 기간 중 특이사항 없음 (정상 완료)\n' + (note ? '· ' + note + '\n' : '') + '· 안전사고 없음, 담당자 확인 완료',8400)], 800);
+    s3 += rtfRow([L('종합의견',1800), V('· ' + org + ' ' + name + '을 안전수칙을 철저히 이행하여 완료하였음.\n· 작업 중 안전사고 없음. 작업 완료 상태 이상 무.',8400)], 800);
     s3 += rtfRow([V('■ 결재',10200,{bg:1,bold:1})]);
     s3 += rtfRow([H('작  성',3400,7), H('검  토',3400,7), H('승  인',3400,7)]);
     s3 += rtfRow([V(vendor+'(협력업체)',3400,{center:1}), V(leader+' (반장)',3400,{center:1}), V('시  설  팀  장',3400,{center:1})]);
@@ -25099,6 +24918,82 @@ async function generateHWP(){
     setTimeout(function(){ icon.textContent = '📋'; txt.textContent = '한글(HWP) 3종 문서 생성'; }, 4000);
   }
 }
+
+
+// 전기·통신·전자설비 8개 작업: 공정별 현장 위험요인 세분화(기존 공통문구 중복 최소화)
+TASKS['light-replace'] = {label:'전등 교체', type:'고소작업-전기', permit:PHA, risks:[
+ mkRisk('①작업구역·회로 확인','객장·복도 등 이용객 통행 중 사다리 설치 및 작업구역 하부로 사람이 진입해 공구·등기구 낙하물에 맞음',2,3,'작업 시간·동선을 시설 운영부서와 협의하고 바리케이드·안내표지로 하부 통제, 유도자 배치 및 공구 낙하방지줄 사용',1,2,'작업구역 통제·유도자·공구 낙하방지'),
+ mkRisk('②전원 차단·검전','조명 회로 오인, 비상조명·공용회로 역전원 또는 스위치만 끄고 작업해 충전부 접촉 감전',2,3,'분전반 회로표와 현장 점등을 대조해 해당 차단기를 차단·잠금표지하고 검전기로 등기구 전원측 무전압 확인, 비상전원 연계 여부 확인',1,3,'회로 식별·차단·잠금표지·무전압 검전'),
+ mkRisk('③사다리·작업발판','천장 높이·바닥 상태에 맞지 않는 사다리 사용, 문·통로 앞 설치 또는 몸을 옆으로 뻗어 작업하다 전도·추락',2,3,'작업높이에 적합한 절연 사다리·작업발판 사용, 미끄럼·수평·잠금상태 확인, 문 개폐 통제 및 사다리 이동 시 작업자 하강',1,2,'적정 사다리·고정·3점 접촉·몸 기울임 금지'),
+ mkRisk('④기존 등기구 분리','천장 매립 등기구·커버를 받치지 않고 분리해 낙하하거나 스프링 클립·날카로운 철판 모서리에 손 베임',2,2,'등기구 무게와 고정방식을 먼저 확인하고 한 손으로 무리하게 지지하지 않도록 보조자와 받침 사용, 절단방지 장갑 착용',1,1,'등기구 지지 후 분리·절단방지 장갑'),
+ mkRisk('⑤램프·안정기 교체','점등 직후 램프·안정기 잔열 접촉 화상, 형광램프 파손으로 유리 파편·수은 함유 분진 노출',2,2,'전원 차단 후 충분히 냉각, 보안경·장갑 착용, 램프 양끝을 잡아 무리한 비틀림 없이 분리하고 폐램프는 전용 포장·분리보관',1,1,'냉각 후 분리·보안경·폐램프 파손 방지'),
+ mkRisk('⑥결선·고정·점등시험','전선 피복 눌림·접속단자 풀림·극성 오류 또는 등기구 고정 불량으로 누전·발열·낙하',2,3,'전선 피복·접속단자·접지 상태 확인 후 규정 방식으로 결선하고 고정클립·볼트 체결 확인, 커버 복구 후 작업자 퇴피 및 주변 통제 상태에서 점등시험',1,2,'결선·접지·고정 확인 후 통제 점등시험')
+], center:'조명 회로 오인·비상전원 역전원에 의한 감전 / 사다리 전도·추락 / 등기구 낙하·램프 파손', counter:'1. 회로 확인 후 차단·잠금표지·검전으로 무전압 확인\n2. 적정 사다리 고정 및 하부 통제, 공구·등기구 낙하방지\n3. 냉각 후 교체하고 결선·고정 확인 뒤 통제 점등시험', end:'· 등기구 고정·커버·접지·배선 피복 상태 확인\n· 점등·깜박임·이상 소음·발열 및 주변 조도 확인\n· 폐램프·파손 유리 분리수거, 공구·사다리 회수\n· 차단기·회로표찰 원상복구 및 작업구역 통제 해제'};
+
+TASKS['elec-work'] = {label:'분전반 점검', type:'전기작업', permit:PEL, risks:[
+ mkRisk('①점검계획·부하 확인','점검 대상 분전반·회로를 잘못 지정하거나 정전 범위 미협의로 필수 부하·소방·통신·승강기 전원이 차단되어 2차 사고',2,3,'단선결선도·회로명판·부하목록을 현장과 대조하고 운영부서에 정전 범위·시간 사전 통보, 비상·중요부하 및 발전기·UPS 연계 확인',1,2,'도면·회로 대조 및 중요부하 사전 협의'),
+ mkRisk('②분전반 외관·주변 확인','분전반 앞 적치물·협소 통로·바닥 물기로 비상 시 이탈 곤란 또는 미끄러짐',2,2,'분전반 전면 작업공간 확보, 물기·먼지 제거, 출입통제 표지 설치 및 절연매트 상태 확인',1,1,'전면 공간 확보·바닥 건조·절연매트 확인'),
+ mkRisk('③전원 격리·무전압 확인','분전반 내부 점검 중 인접 회로·모선·비상전원에서 역가압되거나 콘덴서 잔류전하로 감전',2,3,'점검 범위와 충전부를 구분하고 정전 작업은 전원 차단·잠금표지 후 검전기 작동 확인 및 각 상 무전압·잔류전하 방전 확인, 불가피한 충전부 인접 작업은 승인·방호조치 없이 진행 금지',1,3,'정전범위 격리·LOTO·검전·잔류전하 확인'),
+ mkRisk('④차단기·모선·단자 상태 확인','단자 풀림·변색·탄화·과열 흔적을 무리하게 접촉하거나 금속 공구가 상간 단락을 일으켜 아크·화상',2,3,'외관·열화상 등 비접촉 점검을 우선하고 정전·무전압 확인 후 절연공구로 상태 확인, 절연보호구·보안면 착용 및 금속장신구 제거',1,3,'비접촉 점검 우선·정전 후 절연공구·보호구'),
+ mkRisk('⑤누전·접지·계측 확인','절연저항·접지·누전차단기 시험 시 측정범위·시험전압 오류 또는 시험 중 회로 재투입으로 감전·기기 손상',2,3,'계측기 정격·리드선 절연상태를 사전 확인하고 제조사·설비 기준에 맞는 시험절차 적용, 시험 중 회로 격리 및 시험대상 전자기기 분리 필요성 확인',1,2,'계측기 정격·시험절차 확인 및 회로 격리'),
+ mkRisk('⑥복구·재투입','점검 공구·임시 접지선·작업자가 남은 상태에서 복전하거나 회로표찰 누락으로 오조작',2,3,'공구·부품·인원 철수 확인, 커버·차폐판 체결, 임시접지·잠금장치 회수 확인 후 책임자 승인과 순차 투입, 부하전류·이상음·발열 확인',1,3,'인원·공구 확인·커버 복구·승인 순차 복전')
+], center:'분전반 내부 충전부·역가압 접촉 감전 및 아크 / 단자 과열·단락 / 중요부하 오차단', counter:'1. 단선결선도·회로표찰·중요부하 확인 및 정전 협의\n2. 정전 작업은 LOTO·검전·잔류전하 방전 후 점검, 충전부 방호\n3. 공구·인원·커버 확인 후 책임자 승인 하에 순차 복전', end:'· 차단기 표시·단자 변색·탄화·이상 발열 및 접지 상태 기록\n· 시험·측정값과 이상 회로 조치사항 기록\n· 분전반 커버·차폐판·회로명판·잠금 상태 복구\n· 중요부하 정상 운전 및 전기안전관리자 확인'};
+
+TASKS['breaker-replace'] = {label:'차단기 교체', type:'전기작업', permit:PEL, risks:[
+ mkRisk('①교체 대상·정전범위 확인','동일 외형 차단기 오인 또는 회로표찰 오류로 다른 설비를 차단·교체해 정전·오결선 발생',2,3,'단선결선도·차단기 명판·부하측 설비를 3중 대조하고 부하부서 정전 협의, 발전기·UPS·태양광 등 역전원 유무 확인',1,2,'도면·명판·부하 대조 및 역전원 확인'),
+ mkRisk('②차단·잠금·검전','차단기 1차측 모선은 상시 충전 상태일 수 있고 제어·보조전원 역가압으로 감전·아크',2,3,'교체 대상뿐 아니라 작업범위 내 모든 전원을 식별·격리하고 LOTO, 검전기 작동 확인 후 각 상 무전압 확인. 1차측 충전부가 남으면 적격 전기작업 절차·방호 없이 접근 금지',1,3,'모든 전원 격리·LOTO·각 상 검전'),
+ mkRisk('③기존 차단기 탈거','단자 나사 풀림 중 공구 미끄러짐·인접 모선 접촉, 차단기 무게 지지 불량으로 손 끼임',2,3,'절연공구·절연보호구 사용, 인접 충전부 절연 방호, 차단기 지지 후 단자 순서대로 분리하고 손가락을 체결부 사이에 두지 않음',1,3,'인접부 방호·절연공구·차단기 지지'),
+ mkRisk('④신품 규격·설치','정격전류·극수·차단용량·트립특성 불일치 또는 장착 규격 부적합으로 과부하 보호 실패·화재',2,3,'기존품과 설계도서·보호협조 기준을 대조하고 승인된 동일 사양 사용, 제조사 체결 토크 및 단자 압착 기준 준수',1,3,'정격·차단용량·보호협조 확인'),
+ mkRisk('⑤단자 결선·체결','전선 심선 손상·압착 불량·상순서 오류·단자 토크 부족으로 접촉저항 증가와 발열',2,3,'전선 규격·피복 벗김 길이·압착단자 상태 확인, 상표시·극성 대조, 규정 토크 체결 후 당김 확인 및 절연거리 확보',1,3,'심선·압착·상표시·규정 토크 확인'),
+ mkRisk('⑥시험·복전','시험 전 공구·작업자 잔류, 분전반 덮개 미복구 또는 오결선 상태로 투입해 단락·아크',2,3,'절연·연속성 등 필요한 시험 완료, 커버·차폐판 복구 및 인원 퇴피 확인, 책임자 승인 후 단계적 복전과 무부하·부하 상태 확인',1,3,'시험·커버 복구·인원 퇴피 후 승인 복전')
+], center:'역전원·1차측 충전부 접촉 감전·아크 / 차단기 정격 불일치 / 단자 체결 불량 발열·화재', counter:'1. 교체 회로·정격·역전원 확인 후 전원 격리·LOTO·검전\n2. 인접 충전부 방호 및 차단기 지지, 절연공구 사용\n3. 정격·상표시·규정 토크 확인 후 커버 복구·승인 복전', end:'· 차단기 제조사·형식·정격·극수·차단용량 기록\n· 단자 압착·체결 토크·상표시·절연거리 확인\n· 분전반 커버·회로표찰 복구 및 부하전류·발열 확인'};
+
+TASKS['cable-replace'] = {label:'콘센트·배선 교체', type:'전기작업', permit:PEL, risks:[
+ mkRisk('①고장구간·회로 추적','공용 콘센트·다중 회로·천장 분기함의 전원 출처를 오인해 다른 회로가 살아 있는 상태에서 작업',2,3,'회로도·분전반 표찰과 현장 부하를 대조하고 회로추적기로 확인, 관련 차단기 차단·잠금 후 콘센트 단자에서 무전압 검전',1,3,'회로 추적·차단·잠금·단자 검전'),
+ mkRisk('②기존 콘센트·배선 철거','벽체 박스 내부 충전선·노후 피복을 잡아당기거나 절단해 감전·단락, 박스 모서리에 손 베임',2,3,'무전압 확인 후 절연공구로 단자 분리, 전선 양단 식별·표시 후 철거, 손상·탄화·수분 흔적 확인 및 절단방지 장갑 착용',1,2,'무전압 확인·전선 식별·절연공구'),
+ mkRisk('③벽체·천장 배선 경로 작업','전선관·몰딩 천공 중 매립 전선·수도관·소방배관 손상, 석고·콘크리트 분진 및 파편 비산',2,3,'도면·탐지기로 매립물 위치 확인 후 천공, 집진·보안경·방진마스크 사용, 방화구획 관통부는 적합한 내화충전재로 복구',1,2,'매립물 탐지·집진·보호구·관통부 복구'),
+ mkRisk('④전선 포설·인출','좁은 전선관에서 무리하게 당겨 피복이 벗겨지거나 케이블 당김 중 손·어깨 근골격 부담',2,2,'전선관 막힘·충전율 확인, 적정 윤활제·케이블 인출공구 사용, 2인 신호 작업으로 급격한 당김 금지, 전선관 끝단 부싱 설치',1,2,'전선관 상태·부싱·인출공구·2인 협업'),
+ mkRisk('⑤콘센트 결선·고정','전원선·중성선·접지선 오결선, 접지 누락, 단자 풀림으로 감전·접촉불량 발열·화재',2,3,'전선 색상·회로 극성 확인, 접지선 연속성 확보, 규정 길이 피복 제거·단자 토크 체결, 박스 내 전선 눌림·노출 구리선 여부 확인',1,3,'극성·접지·단자 체결·노출선 확인'),
+ mkRisk('⑥절연시험·통전','절연저항 시험 중 연결된 전자기기 손상 또는 커버 미체결·주변 습기로 통전 시 감전',2,3,'시험 전 민감기기 분리 여부 확인, 적정 시험전압으로 절연·접지·극성 확인, 플레이트 고정·주변 건조 후 통제된 상태에서 부하 시험',1,2,'시험전압·기기 분리·플레이트 고정 후 통전')
+], center:'전원 출처 오인·분기회로 역가압 감전 / 매립설비 천공 손상 / 접지·극성 오결선에 따른 감전·발열', counter:'1. 회로 추적 후 차단·잠금·콘센트 단자 무전압 검전\n2. 천공 전 매립물 확인, 전선관 부싱·인출공구 사용\n3. 극성·접지·절연 확인 후 플레이트 체결·통전시험', end:'· 콘센트 극성·접지 연속성·절연저항 시험 결과 확인\n· 전선관·몰딩·박스 커버·플레이트 고정 및 노출선 확인\n· 방화구획 관통부·벽체 마감 복구, 시험 부하 정상 작동 확인'};
+
+TASKS['comm-replace'] = {label:'통신장비 교체', type:'고소작업-전기', permit:PEL, risks:[
+ mkRisk('①서비스 영향·작업계획','스위치·허브·광단말 전원 차단 또는 포트 오접속으로 업무망·전화·출입통제·보안설비 통신 중단',2,2,'장비·포트 구성도와 장애 영향 범위 확인, 관계부서 작업 승인·점검시간 공지, 우회회선·백업 설정 및 복구 담당자 지정',1,2,'영향범위 확인·사전공지·백업·복구계획'),
+ mkRisk('②랙 접근·장비 인출','랙 상단 장비를 무리하게 들어 올리거나 레일 고정 해제 중 장비 낙하·손가락 협착',2,2,'장비 중량·장착 높이 확인, 레일·고정나사 해제 순서 준수, 무거운 장비는 2인 지지·받침대 사용, 랙 전도방지 고정 확인',1,2,'장비 지지·2인 인출·랙 고정'),
+ mkRisk('③전원·접지 분리','이중 전원공급장치·UPS 전원 중 한쪽만 차단해 잔류전원 접촉 감전 또는 접지 불량',2,3,'장비별 AC/DC 전원·이중 PSU·UPS 공급원을 모두 식별하고 제조사 절차에 따라 차단, 전원 케이블 분리 전 무전압 확인 및 접지 유지',1,3,'이중전원·UPS 확인 후 격리'),
+ mkRisk('④광케이블·패치코드 취급','광섬유 단면 파편이 피부에 박히거나 광원 출력단을 직접 응시해 눈 손상, 최소 굴곡반경 위반으로 광손실',2,2,'광원 차단·송신정지 확인 후 커넥터 분리, 광단면 직접 응시 금지, 파편 전용 수거함·보안경 사용, 광케이블 제조사 굴곡반경 준수',1,2,'광원 차단·단면 응시 금지·파편 전용수거'),
+ mkRisk('⑤포트·케이블 재결선','유사한 패치코드·포트 혼선으로 오결선, 케이블 장력·꺾임으로 통신 장애 및 랙 후면 걸림',2,2,'분리 전 양단 라벨·사진 기록, 한 회선씩 교체하고 색상·포트번호 대조, 케이블 가이드·벨크로로 정리하며 통풍구 막힘 금지',1,1,'양단 라벨·포트 대조·케이블 가이드'),
+ mkRisk('⑥전원 투입·통신 시험','접지·전원 어댑터 규격 오류, 냉각팬 막힘·과열 또는 설정 복원 누락으로 장비 장애',2,2,'정격 전원·접지 확인 후 전원 투입, 링크·속도·통신경로·전화·연동장치 상태를 단계별 확인하고 설정 백업과 비교, 온도·팬 이상 확인',1,2,'정격전원·링크·연동·온도 확인')
+], center:'통신망·출입통제 등 서비스 중단 / 랙 장비 낙하·협착 / 광섬유 파편·광원 노출 / 이중전원 감전', counter:'1. 서비스 영향·백업·복구계획 및 관계부서 승인\n2. 장비 중량 지지, 이중전원·UPS 격리 확인\n3. 광원 차단·양단 라벨링 후 포트별 교체·통신시험', end:'· 장비 고정·랙 접지·전원 이중화 상태 확인\n· 포트번호·패치코드 양단 라벨·케이블 굴곡·통풍 상태 확인\n· 네트워크·전화·출입통제 등 연동 서비스 정상 여부 사용자 확인\n· 설정 백업·작업 전후 변경사항·장애 여부 기록'};
+
+TASKS['cctv-replace'] = {label:'CCTV·영상장비 교체', type:'고소작업-전기', permit:PHA, risks:[
+ mkRisk('①촬영구역·작업통제','객장·복도·주차장 CCTV 작업 중 이용객이 사다리 하부로 접근하거나 카메라 사각지대가 발생해 안전·보안 감시 공백',2,2,'보안담당·운영부서와 작업구역·감시 공백 시간 협의, 임시 감시수단 확보, 하부 바리케이드·유도자 배치',1,2,'보안부서 협의·임시감시·하부통제'),
+ mkRisk('②전원·신호 격리','PoE 스위치·전원 어댑터·UPS가 함께 연결되어 한쪽만 차단한 상태에서 단자 접촉 감전 또는 장비 손상',2,3,'전원 방식(PoE/AC/DC)과 UPS 공급 여부 확인, 해당 포트·전원 분리 후 잔류전원 확인, 케이블 양단 표시',1,2,'PoE·UPS·어댑터 전원 확인 및 격리'),
+ mkRisk('③높은 위치 접근','천장·벽부 카메라 작업 중 사다리에서 몸을 뻗거나 카메라를 한 손으로 들고 체결하다 추락',2,3,'작업 높이에 맞는 고정 작업발판·사다리 사용, 3점 접촉 유지 가능한 작업방법 선택, 카메라·공구는 공구주머니·낙하방지줄 사용',1,2,'작업발판·3점 접촉·공구 낙하방지'),
+ mkRisk('④브라켓·배선 천공','벽·천장 천공 중 매립 전선·소방배관·급수관 손상, 콘크리트 파편·분진 비산',2,3,'도면·탐지기로 매립물 확인 후 천공, 집진·보안경·방진마스크 착용, 천공 깊이 제한 및 하부 출입통제',1,2,'매립물 탐지·천공깊이 확인·집진'),
+ mkRisk('⑤카메라·브라켓 설치','브라켓 앵커 체결 불량·기존 천장재 강도 부족으로 카메라 낙하, 커넥터 방수 불량으로 누전·고장',2,3,'구조체에 적합한 앵커·볼트 사용, 규정 체결·흔들림 확인 및 보조 안전와이어 설치, 옥외 연결부 방수·방수박스 적용',1,2,'구조체 고정·안전와이어·방수처리'),
+ mkRisk('⑥화각 조정·영상 확인','카메라 조정 중 렌즈·브라켓에 손 끼임, 초점·화각·시간 설정 오류로 사각지대·녹화 누락',2,2,'전원 투입 후 안전한 위치에서 조정, 모니터로 주·야간 화각·초점·녹화·시간동기 확인, 보안담당자 승인 후 감시체계 복귀',1,1,'모니터 확인·녹화·시간·사각지대 점검')
+], center:'고소 위치 카메라 교체 중 추락·장비 낙하 / 천공 중 매립 전선·배관 손상 / PoE·UPS 잔류전원 감전 / 감시 공백', counter:'1. 보안부서와 감시 공백·작업구역 협의 및 하부 통제\n2. PoE·UPS 전원 격리, 매립물 확인 후 천공\n3. 구조체 앵커·안전와이어·방수 확인 후 영상·녹화 시험', end:'· 카메라 브라켓·앵커·안전와이어·방수 커넥터 확인\n· 화각·초점·야간영상·녹화·시간동기 및 관제 화면 확인\n· 사각지대·임시 감시 해제 여부를 보안담당자와 확인\n· 천공 분진·폐자재·공구 회수 및 작업구역 복구'};
+
+TASKS['av-check'] = {label:'방송·음향장비 점검', type:'전기작업', permit:PEL, risks:[
+ mkRisk('①방송 영향·시험계획','객장 안내방송·비상방송 점검 중 방송 구역·시간을 잘못 설정해 실제 안내 누락 또는 이용객 혼란',2,3,'방송실·운영부서와 시험 시간·구역 사전 협의, 비상방송 회로는 임의 차단 금지, 시험방송임을 사전 안내하고 비상 시 즉시 복귀 절차 확보',1,2,'시험 시간·구역 공지·비상방송 회로 보호'),
+ mkRisk('②랙·앰프 접근','랙 후면 협소 통로와 다수 케이블·멀티탭으로 걸림·넘어짐, 장비를 선반에서 당기다 낙하',2,2,'랙 전·후면 통로와 조명 확보, 케이블 임시 정리, 장비 인출 시 무게·고정레일 확인 및 필요 시 2인 지지',1,1,'랙 통로·케이블 정리·장비 지지'),
+ mkRisk('③전원부·앰프 내부 점검','앰프 전원 차단 직후 콘덴서 잔류전하 또는 전원분배기 충전부 접촉으로 감전',2,3,'외관 점검과 내부 개방 작업을 구분, 내부 개방은 권한 있는 담당자가 전원·UPS 공급 차단 후 제조사 방전시간 준수 및 검전, 충전부 차폐·절연공구 사용',1,3,'내부 개방 전 전원격리·방전·검전'),
+ mkRisk('④스피커 회선·단자 확인','다수의 스피커 존·임피던스 회선을 혼동해 단락·앰프 과부하 또는 단자 접촉으로 감전',2,2,'존·채널·회선 라벨과 결선도를 대조하고 한 회선씩 분리, 출력 음소거·전원 차단 후 단자 체결·절연상태 확인',1,2,'존·채널 라벨 대조·음소거·회선별 점검'),
+ mkRisk('⑤냉각팬·필터 청소','앰프 냉각팬 회전 중 손가락 접촉·케이블 말림, 필터 분진 비산으로 눈·호흡기 자극',2,2,'전원 차단·팬 완전 정지 후 청소, 팬 가드 손상 확인, 보안경·방진마스크 착용하고 필터를 무리하게 털지 말고 흡입·닦음 방식 사용',1,1,'팬 정지·가드 확인·분진 보호구'),
+ mkRisk('⑥마이크·음원·비상방송 시험','마이크 피드백·갑작스러운 고출력 음향으로 청력 손상, 시험 중 비상방송 우선순위·자동절체 기능 미작동',2,3,'앰프 출력 최소에서 단계적으로 음량 상승, 스피커 근접 청취 금지, 마이크 피드백 확인, 일반방송·비상방송 우선순위와 절체 기능을 담당자 입회하에 시험',1,2,'저출력 단계시험·청력보호·비상방송 절체 확인')
+], center:'앰프·전원분배기 잔류전하 감전 / 스피커 존 오결선·앰프 과부하 / 고출력 시험음 청력 손상 / 비상방송 기능 저하', counter:'1. 비상방송 영향·시험시간 협의, 시험구역 사전 안내\n2. 내부 개방 전 전원격리·콘덴서 방전·검전\n3. 존·채널별 회선 확인 후 저출력 단계시험 및 비상방송 절체 확인', end:'· 앰프·전원분배기 단자·접지·팬·필터·랙 고정 상태 확인\n· 스피커 존별 음량·잡음·왜곡·끊김 및 마이크 피드백 확인\n· 비상방송 우선순위·자동절체·방송구역 정상 여부 담당자 확인\n· 커버·랙 문·케이블 정리 및 시험 이력 기록'};
+
+TASKS['generator-elec'] = {label:'비상발전기 정기점검', type:'전기작업', permit:PEL, risks:[
+ mkRisk('①점검 전 운전조건·자동기동 확인','정전신호·주간시험·원격명령 또는 ATS 연동으로 발전기가 예고 없이 기동하여 냉각팬·벨트·커플링 등 회전체에 말림·협착',2,3,'운영부서에 점검시간과 시험범위를 통보하고 자동/원격기동·ATS 연동 조건을 확인한다. 내부 정비·회전체 접근 시 제조사 절차에 따라 기동회로와 제어전원을 격리하고 기동금지 표지 및 잠금조치를 하며 완전 정지를 확인한다.',1,3,'자동·원격기동 및 ATS 연동 확인, 정비 시 기동금지·회전체 정지 확인'),
+ mkRisk('②경유 연료계통·누유 확인','연료탱크·연료필터·공급/리턴 배관·호스·접속부에서 경유가 새거나 흘러 바닥 미끄럼 및 화재 위험이 발생하고, 누유 부근에서 흡연·용접·불꽃·스파크가 발생하면 착화 위험',2,3,'연료탱크·밸브·필터·배관·호스·접속부의 균열·풀림·누유를 점검하고 누유가 있으면 운전·시험을 중지한 뒤 연료 차단 및 흡착포 등으로 회수한다. 발전기실과 연료 취급구역은 금연·화기엄금으로 관리하고 용접·절단·그라인더 등 불꽃작업과 점화원을 통제하며 적정 소화기를 비치한다. 경유를 옮기거나 보충할 때는 지정 용기와 깔때기 등을 사용하고 흘림 즉시 제거한다.',1,3,'경유 누유·유출 없음, 금연·화기엄금, 불꽃·스파크 차단, 소화기 비치'),
+ mkRisk('③시동배터리·충전기 점검','배터리 단자에 공구가 닿아 단락·아크가 발생하거나 전해액 누출로 피부·눈 화상, 충전 중 발생한 수소가스가 환기 불량 장소에 축적되어 폭발 위험',2,3,'금속장신구를 제거하고 절연공구를 사용하며 단자 극성·커버·케이블 체결상태를 확인한다. 보안경·내화학 장갑을 착용하고 누액·부식·팽창 여부를 확인하며 배터리 주변 환기를 확보하고 불꽃·흡연을 금지한다.',1,2,'절연공구·단자커버·보안경·내화학 장갑·환기 확인'),
+ mkRisk('④발전기 출력반·ATS·제어반 점검','출력단과 ATS의 상용/비상 양측 전원 또는 제어전원이 살아 있는 상태에서 단자·모선에 접근해 감전·아크·역송전이 발생하거나 계전기·센서 오결선으로 기동·정지 기능이 오작동',2,3,'전원 계통도와 절체방식을 먼저 확인하고 상용·발전기 양측 및 제어전원의 격리 범위를 정한다. 정전 점검은 승인된 절차에 따라 잠금·표찰, 검전, 잔류전하 확인 후 실시하고 충전부 방호와 절연보호구를 적용한다. 단자·센서·계전기는 회로도와 라벨을 대조하고 분리 전 사진·표시를 남긴다.',1,3,'상용·비상 양측 및 제어전원 격리범위, LOTO·검전·회로도 대조 확인'),
+ mkRisk('⑤시운전 중 소음·진동·고온부·배기가스','엔진 시운전과 부하시험 중 큰 엔진·배기 소음에 반복 노출되어 청력손상·이명이 발생하고, 진동·고온 배기관·냉각수·배기가스 누설로 신체 부담·화상·일산화탄소 중독 위험',2,3,'시운전 전 출입을 통제하고 소음 노출구역을 표시한다. 운전 중 발전기실 출입을 최소화하고 귀마개 또는 귀덮개 등 적합한 청력보호구를 착용하며 불필요한 체류·근접 청취를 금지한다. 배기덕트·플렉시블 연결부 누설과 배출구 주변 흡기구 유입 여부를 확인하고 환기 및 필요 시 CO 측정을 실시한다. 배기관·머플러·냉각수 계통은 고온 주의 표지를 하고 정지·냉각 전 접촉하지 않는다.',1,3,'청력보호구 착용·출입통제, 배기누설·CO·환기·고온부 방호 확인'),
+ mkRisk('⑥부하시험·ATS 절체·정상복귀','부하를 급격히 투입하거나 절체 순서를 잘못 적용해 과부하·전압/주파수 저하·중요부하 정전이 발생하고, 시험 종료 후 상용전원 또는 자동대기 상태로 복귀되지 않아 비상 시 발전 실패',2,3,'시험계획과 허용 부하목록을 승인받고 관계자에게 통보한 뒤 단계별로 부하를 투입한다. 전압·전류·주파수·오일압력·냉각수 온도·경보를 기록하며 이상값 발생 시 즉시 시험을 중지한다. 시험 후 ATS 상용/비상 절체, 상용전원 복귀, 자동기동 대기모드 및 경보 해제를 확인하고 결과를 기록·인계한다.',1,3,'승인된 부하계획·계측값 기록·ATS 절체 및 자동대기 복귀 확인')
+], center:'경유 연료계통 누유 및 화기·스파크에 의한 화재 / 시운전 소음에 의한 청력손상 / 자동기동 회전체 협착 / ATS 양측 전원 감전·역송전 / 배기가스 CO 중독', counter:`1. 경유 탱크·배관·호스 누유 확인, 금연·화기엄금 및 용접·절단·그라인더 등 점화원 통제, 소화기 비치\n2. 시운전 구역 출입통제 및 귀마개·귀덮개 착용, 배기누설·CO·환기·고온부 확인
+3. 정비 시 자동·원격기동 격리, 상용·비상 양측 전원 LOTO·검전 후 점검하고 부하시험 뒤 ATS·자동대기 복귀 확인`, end:`· 연료탱크·연료필터·공급/리턴 배관·호스·접속부 누유 및 바닥 유출·흡착포 처리상태 확인\n· 발전기실 금연·화기엄금 표지, 불꽃작업 통제 및 소화기 비치상태 확인
+· 시운전 시 귀마개·귀덮개 착용, 소음구역 출입통제 및 불필요한 체류 여부 확인\n· 배터리 전압·단자 부식·충전기·환기 상태와 출력반·ATS·제어반 점검결과 기록\n· 발전기 출력전압·전류·주파수·오일압력·냉각수 온도·진동·배기누설·CO 확인\n· ATS 상용/비상 절체, 상용전원 복귀, 자동기동 대기상태 및 이상 경보 여부 확인 후 결과 인계`} ;
 
 </script>
 </body>
