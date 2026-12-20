@@ -211,7 +211,8 @@ window.onload=function(){
 // 연간 점검계획에 저장된 법정점검 일정 → 30일 이내·기한초과 항목을 첫 화면에 요약
 (function(){
   function J(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[];}catch(e){return [];}}
-  var list=[].concat(J('fm_settings_mech'),J('fm_settings_elec'),J('fm_settings_edu'));
+  var legalList=[].concat(J('fm_settings_mech'),J('fm_settings_elec')), eduList=J('fm_settings_edu');
+  var list=legalList.map(function(x){x._edu=0;return x;}).concat(eduList.map(function(x){x._edu=1;return x;}));
   if(!list.length) return;
   var today=new Date(); today.setHours(0,0,0,0);
   var hits=[];
@@ -221,10 +222,10 @@ window.onload=function(){
     if(s.unit==='year') d.setFullYear(d.getFullYear()+Number(s.cycle)); else d.setMonth(d.getMonth()+Number(s.cycle));
     d.setHours(0,0,0,0);
     var dd=Math.round((d-today)/86400000);
-    if(dd<=30) hits.push({name:s.name||'점검',dd:dd});
+    if(dd<=30) hits.push({name:s.name||'점검',dd:dd,edu:s._edu});
   });
   if(!hits.length) return;
-  hits.sort(function(a,b){return a.dd-b.dd;});
+  hits.sort(function(a,b){return (a.edu-b.edu)||(a.dd-b.dd);});   // 법정점검 먼저
   var over=hits.filter(function(h){return h.dd<0;}).length;
   var top=hits.slice(0,3).map(function(h){return h.name+' ('+(h.dd<0?'D+'+Math.abs(h.dd)+' 초과':h.dd===0?'오늘':'D-'+h.dd)+')';}).join(' · ');
   document.getElementById('alertTxt').textContent='⚠️ 30일 이내 법정점검 '+hits.length+'건'+(over?' (기한초과 '+over+'건 포함)':'')+' — '+top+(hits.length>3?' 외':'');

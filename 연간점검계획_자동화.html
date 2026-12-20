@@ -788,12 +788,25 @@ function addLegalView(which){
 }
 
 // ── 대시보드 ──────────────────────────────────────────────
+// ── 전체 현황·기한 경보 공통: 법정점검(기계→전기) 먼저, 교육·자격은 그 뒤 ──
+function withKind(){
+  return [...SETTINGS.mech.map(s=>({...s,kind:'mech'})),
+          ...SETTINGS.elec.map(s=>({...s,kind:'elec'})),
+          ...SETTINGS.edu.map(s=>({...s,kind:'edu'}))];
+}
+const KIND_ORDER={mech:0,elec:0,edu:1};   // 기계·전기 법정점검 = 0, 교육·자격 = 1
+function kindThenDays(a,b){ return (KIND_ORDER[a.kind]-KIND_ORDER[b.kind]) || (a.dd-b.dd); }
+function kindBadge(k){
+  return k==='edu' ? '<span class="bd bd-navy" style="font-size:9px">교육·자격</span>'
+                   : '<span class="bd bd-legal" style="font-size:9px">법정</span>';
+}
+
 function renderDash(){
   document.getElementById('dashYear').textContent=`${YEAR}년 기준`;
   document.getElementById('mechYear').textContent=`${YEAR}년`;
   document.getElementById('elecYear').textContent=`${YEAR}년`;
 
-  const all=[...SETTINGS.mech,...SETTINGS.elec,...SETTINGS.edu];
+  const all=withKind();   // 법정점검(기계·전기) → 교육·자격 순
   let overdue=0,d30=0,d90=0,ok=0;
   const alerts=[];
   all.forEach(s=>{
@@ -812,9 +825,9 @@ function renderDash(){
     <div class="kpi ok"><div class="kpi-lbl">여유 있음</div><div class="kpi-val">${ok}</div></div>
     <div class="kpi"><div class="kpi-lbl">교육·자격</div><div class="kpi-val">${SETTINGS.edu.length}</div></div>`;
 
-  const sorted=alerts.sort((a,b)=>a.dd-b.dd).slice(0,8);
+  const sorted=alerts.sort(kindThenDays).slice(0,8);   // 법정점검 먼저, 같은 구분 안에서는 임박한 순
   document.getElementById('dashLegal').innerHTML=sorted.map(a=>`<tr>
-    <td><strong style="font-size:12px">${a.name}</strong></td>
+    <td><strong style="font-size:12px">${a.name}</strong> ${kindBadge(a.kind)}</td>
     <td style="text-align:center;font-size:11px">${fmtDate(a.nxt)}</td>
     <td style="text-align:center">${ddayBd(a.nxt.toISOString().slice(0,10))}</td>
     <td style="font-size:11px">${a.person||'-'}</td>
@@ -822,7 +835,9 @@ function renderDash(){
 
   const cm=TODAY.getMonth()+1;
   const thisMonth=[];
-  [...MECH_ITEMS,...ELEC_ITEMS].forEach(item=>{
+  // 이번 달 예정: 법정 항목(번호·법정점검 순) 먼저, 자체 점검은 그 뒤
+  const sm=sortPlanItems(MECH_ITEMS,'mech'), se=sortPlanItems(ELEC_ITEMS,'elec');
+  [...sm.filter(i=>i.legal),...se.filter(i=>i.legal),...sm.filter(i=>!i.legal),...se.filter(i=>!i.legal)].forEach(item=>{
     if(parsePlan(item.plan).includes(cm)) thisMonth.push(item);
   });
   document.getElementById('dashMonth').innerHTML=thisMonth.map(i=>`<tr>
@@ -850,15 +865,14 @@ function renderDash(){
 
 // ── 기한 경보 ────────────────────────────────────────────
 function renderAlerts(){
-  const all=[...SETTINGS.mech,...SETTINGS.elec,...SETTINGS.edu];
-  const items=all.map(s=>{const nxt=addPeriod(s.lastDate,s.cycle,s.unit);return{...s,nxt,dd:diffDays(nxt.toISOString().slice(0,10))};}).sort((a,b)=>a.dd-b.dd);
+  const items=withKind().map(s=>{const nxt=addPeriod(s.lastDate,s.cycle,s.unit);return{...s,nxt,dd:diffDays(nxt.toISOString().slice(0,10))};}).sort(kindThenDays);
   const groups={'🚨 기한 초과':items.filter(i=>i.dd<0),'🔴 30일 이내':items.filter(i=>i.dd>=0&&i.dd<=30),'🟠 31~90일':items.filter(i=>i.dd>30&&i.dd<=90),'🟢 91일 이상':items.filter(i=>i.dd>90)};
   let h='';
   Object.entries(groups).forEach(([title,list])=>{
     if(!list.length) return;
     h+=`<div class="card"><div class="card-hdr">${title} (${list.length}건)</div><div class="card-body tw">
       <table><thead><tr><th>항목</th><th>마지막시행</th><th>다음기한</th><th>남은기간</th><th>담당자</th><th>업체/비고</th></tr></thead><tbody>
-      ${list.map(s=>`<tr><td><strong>${s.name}</strong></td><td style="text-align:center">${s.lastDate}</td>
+      ${list.map(s=>`<tr><td><strong>${s.name}</strong> ${kindBadge(s.kind)}</td><td style="text-align:center">${s.lastDate}</td>
         <td style="text-align:center;font-weight:700">${fmtDate(s.nxt)}</td>
         <td style="text-align:center">${ddayBd(s.nxt.toISOString().slice(0,10))}</td>
         <td style="text-align:center">${s.person||'-'}</td>
