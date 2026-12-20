@@ -85,6 +85,9 @@ td{padding:5px 7px;border:1px solid var(--gray2);vertical-align:middle}
 /* 편집 인풋 */
 .ei{font-family:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--gray2);border-radius:4px;width:100%;outline:none}
 .ei:focus{border-color:var(--navy2)}
+#mechTable td.mc,#elecTable td.mc{cursor:pointer}
+#mechTable td.mc:hover,#elecTable td.mc:hover{outline:1px dashed #94a3b8}
+.tw table input.ei{background:#fff}
 .ei-sm{width:50px}
 .ei-md{width:90px}
 .ei-lg{width:150px}
@@ -111,10 +114,15 @@ select.ei{cursor:pointer}
       <label>관리연도</label>
       <input type="number" id="yearInput" value="2026" min="2020" max="2040">
     </div>
+    <span id="saveStat" style="font-size:11px;margin-right:8px;white-space:nowrap"></span>
     <button class="btn-apply" onclick="rebuildAll()">🔄 적용</button>
     <button class="btn-apply" style="background:#fff" onclick="exportCSV()">📥 엑셀</button>
+    <button class="btn-apply" style="background:#fff" onclick="exportBackup()" title="현재 데이터를 파일로 보관">💾 백업</button>
+    <button class="btn-apply" style="background:#fff" onclick="document.getElementById('bkFile').click()" title="백업 파일에서 불러오기">📂 복원</button>
+    <input type="file" id="bkFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
   </div>
 </header>
+<div id="storeWarn" style="display:none;background:#b3261e;color:#fff;padding:9px 16px;font-size:13px;line-height:1.5"></div>
 
 <div class="layout">
 <nav class="sidebar">
@@ -170,9 +178,10 @@ select.ei{cursor:pointer}
     <span style="background:#B71C1C;color:#fff;padding:3px 10px;border-radius:4px;font-weight:700">⚠ 기한초과</span>
     <span style="background:#F0A500;color:#111;padding:3px 10px;border-radius:4px;font-weight:700">📅 이번달</span>
   </div>
+  <div class="alert al-info" style="margin-bottom:8px">💡 표 안의 칸을 직접 수정하고, <b>월 칸을 클릭</b>하면 ● 계획 표시가 켜지고 꺼집니다. (★ 법정 표시는 법정점검 현황의 날짜로 자동 계산) 수정 후 <b>[💾 저장 및 반영]</b>을 눌러야 저장됩니다.</div>
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="addPlan('mech')">➕ 항목 추가</button>
-    <button class="btn btn-success" onclick="savePlan()">💾 저장 및 반영</button>
+    <button class="btn btn-primary" onclick="addPlanView('mech')">➕ 항목 추가</button>
+    <button class="btn btn-success" onclick="savePlanView('mech')">💾 저장 및 반영</button>
   </div>
   <div class="card"><div class="card-body tw"><table id="mechTable"></table></div></div>
 </div>
@@ -180,9 +189,10 @@ select.ei{cursor:pointer}
 <!-- 기계 법정점검 -->
 <div id="pg-legal-mech" class="pg">
   <div class="pg-title">📋 기계설비 법정점검 현황</div>
+  <div class="alert al-info" style="margin-bottom:8px">💡 표 안의 칸(담당자·업체·시행일 등)을 직접 수정한 뒤 <b>[💾 저장 및 반영]</b>을 누르세요. 시행일·주기를 바꾸면 다음기한이 바로 다시 계산됩니다.</div>
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="addLegal('mech')">➕ 항목 추가</button>
-    <button class="btn btn-success" onclick="saveLegal()">💾 저장 및 반영</button>
+    <button class="btn btn-primary" onclick="addLegalView('mech')">➕ 항목 추가</button>
+    <button class="btn btn-success" onclick="saveLegalView('mech')">💾 저장 및 반영</button>
   </div>
   <div class="card"><div class="card-body tw"><table id="legalMechTable"></table></div></div>
 </div>
@@ -195,9 +205,10 @@ select.ei{cursor:pointer}
     <span style="background:#c8e6c9;color:#1b5e20;padding:2px 7px;border-radius:3px;font-weight:700">● 계획</span>
     <span style="background:#ffe0b2;color:#e65100;padding:2px 7px;border-radius:3px;font-weight:700">★ 법정</span>
   </div>
+  <div class="alert al-info" style="margin-bottom:8px">💡 표 안의 칸을 직접 수정하고, <b>월 칸을 클릭</b>하면 ● 계획 표시가 켜지고 꺼집니다. (★ 법정 표시는 법정점검 현황의 날짜로 자동 계산) 수정 후 <b>[💾 저장 및 반영]</b>을 눌러야 저장됩니다.</div>
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="addPlan('elec')">➕ 항목 추가</button>
-    <button class="btn btn-success" onclick="savePlan()">💾 저장 및 반영</button>
+    <button class="btn btn-primary" onclick="addPlanView('elec')">➕ 항목 추가</button>
+    <button class="btn btn-success" onclick="savePlanView('elec')">💾 저장 및 반영</button>
   </div>
   <div class="card"><div class="card-body tw"><table id="elecTable"></table></div></div>
 </div>
@@ -205,9 +216,10 @@ select.ei{cursor:pointer}
 <!-- 전기 법정점검 -->
 <div id="pg-legal-elec" class="pg">
   <div class="pg-title">📋 전기설비 법정점검 현황</div>
+  <div class="alert al-info" style="margin-bottom:8px">💡 표 안의 칸(담당자·업체·시행일 등)을 직접 수정한 뒤 <b>[💾 저장 및 반영]</b>을 누르세요. 시행일·주기를 바꾸면 다음기한이 바로 다시 계산됩니다.</div>
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="addLegal('elec')">➕ 항목 추가</button>
-    <button class="btn btn-success" onclick="saveLegal()">💾 저장 및 반영</button>
+    <button class="btn btn-primary" onclick="addLegalView('elec')">➕ 항목 추가</button>
+    <button class="btn btn-success" onclick="saveLegalView('elec')">💾 저장 및 반영</button>
   </div>
   <div class="card"><div class="card-body tw"><table id="legalElecTable"></table></div></div>
 </div>
@@ -215,9 +227,10 @@ select.ei{cursor:pointer}
 <!-- 교육관리 -->
 <div id="pg-edu" class="pg">
   <div class="pg-title">🎓 자격·교육 이력 관리</div>
+  <div class="alert al-info" style="margin-bottom:8px">💡 표 안의 칸을 직접 수정한 뒤 <b>[💾 저장 및 반영]</b>을 누르세요.</div>
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="addLegal('edu')">➕ 항목 추가</button>
-    <button class="btn btn-success" onclick="saveLegal()">💾 저장 및 반영</button>
+    <button class="btn btn-primary" onclick="addLegalView('edu')">➕ 항목 추가</button>
+    <button class="btn btn-success" onclick="saveLegalView('edu')">💾 저장 및 반영</button>
   </div>
   <div class="card"><div class="card-body tw"><table id="eduTable"></table></div></div>
 </div>
@@ -304,27 +317,29 @@ const TODAY = new Date();
 // ── 기본 데이터 ───────────────────────────────────────────
 const DEFAULT_SETTINGS = {
   mech:[
-    {id:'boiler-open', name:'보일러 개방검사',         basis:'에너지이용합리화법', cycle:1, unit:'year',  lastDate:'2025-11-20', vendor:'에너지공단',   person:'김재홍', cat:'기계'},
-    {id:'fire-comp',   name:'소방 종합정밀점검',        basis:'화재예방법 제22조',  cycle:1, unit:'year',  lastDate:'2025-06-05', vendor:'소방안전(주)', person:'배진영', cat:'소방'},
-    {id:'fire-op',     name:'소방 작동기능점검',        basis:'화재예방법 제22조',  cycle:1, unit:'year',  lastDate:'2025-12-03', vendor:'소방안전(주)', person:'배진영', cat:'소방'},
-    {id:'gas-check',   name:'가스 정기점검',            basis:'도시가스사업법',     cycle:1, unit:'year',  lastDate:'2026-01-15', vendor:'도시가스공사', person:'김재홍', cat:'가스'},
-    {id:'water-clean', name:'물탱크 청소',              basis:'공중위생법',         cycle:6, unit:'month', lastDate:'2025-12-10', vendor:'위생업체',    person:'배진영', cat:'위생'},
-    {id:'water-clean2',name:'물탱크 청소(하반기)',      basis:'공중위생법',         cycle:6, unit:'month', lastDate:'2025-06-12', vendor:'위생업체',    person:'배진영', cat:'위생'},
-    {id:'water-qual',  name:'수질검사',                 basis:'수도법',             cycle:1, unit:'year',  lastDate:'2025-06-24', vendor:'수질검사소',  person:'배진영', cat:'위생'},
-    {id:'air-qual',    name:'주차장 공기질 측정',       basis:'실내공기질관리법',   cycle:1, unit:'year',  lastDate:'2025-06-12', vendor:'환경검사원',  person:'김재홍', cat:'환경'},
-    {id:'air-emit',    name:'대기배출시설 측정(상)',    basis:'대기환경보전법',     cycle:6, unit:'month', lastDate:'2025-06-12', vendor:'측정업체',    person:'배진영', cat:'환경'},
-    {id:'air-emit2',   name:'대기배출시설 측정(하)',    basis:'대기환경보전법',     cycle:6, unit:'month', lastDate:'2025-12-10', vendor:'측정업체',    person:'배진영', cat:'환경'},
-    {id:'mech-perf',   name:'기계설비 성능점검',        basis:'기계설비법',         cycle:1, unit:'year',  lastDate:'2025-04-09', vendor:'설비업체',    person:'김재홍', cat:'기계'},
-    {id:'bldg-safe',   name:'건물 안전진단(상)',        basis:'건축법 제35조',      cycle:6, unit:'month', lastDate:'2025-03-27', vendor:'건축안전원',  person:'김재홍', cat:'건축'},
-    {id:'bldg-safe2',  name:'건물 안전진단(하)',        basis:'건축법 제35조',      cycle:6, unit:'month', lastDate:'2025-11-20', vendor:'건축안전원',  person:'김재홍', cat:'건축'},
-    {id:'bldg-mgmt',   name:'건축물 유지관리점검',     basis:'건축법 제35조',      cycle:2, unit:'year',  lastDate:'2025-08-07', vendor:'달성군청',    person:'김재홍', cat:'건축'},
-    {id:'pest',        name:'방역(전층)',               basis:'감염병예방법',        cycle:1, unit:'year',  lastDate:'2025-10-01', vendor:'방역업체',    person:'배진영', cat:'위생'},
+    {id:'boiler-open', name:'보일러 개방검사', basis:'에너지이용합리화법', cycle:1, unit:'year', lastDate:'2026-11-19', vendor:'에너지공단', person:'에너지관리자1', cat:'기계'},
+    {id:'fire-comp', name:'소방 종합정밀점검', basis:'화재예방법 제22조', cycle:1, unit:'year', lastDate:'2026-06-04', vendor:'태성소방', person:'소방담당', cat:'소방'},
+    {id:'fire-op', name:'소방 작동기능점검', basis:'화재예방법 제22조', cycle:1, unit:'year', lastDate:'2026-12-03', vendor:'태성소방', person:'소방담당', cat:'소방'},
+    {id:'gas-check', name:'가스 정기점검', basis:'도시가스사업법', cycle:1, unit:'year', lastDate:'2026-01-15', vendor:'가스점검업체', person:'가스안전관리자', cat:'가스'},
+    {id:'water-clean', name:'물탱크 청소(상반기)', basis:'공중위생법', cycle:1, unit:'year', lastDate:'2026-06-17', vendor:'위생업체 우진', person:'수도관리자', cat:'위생'},
+    {id:'water-clean2', name:'물탱크 청소(하반기)', basis:'공중위생법', cycle:1, unit:'year', lastDate:'2026-12-02', vendor:'위생업체 우진', person:'수도관리자', cat:'위생'},
+    {id:'water-qual', name:'수질검사', basis:'수도법', cycle:1, unit:'year', lastDate:'2026-06-18', vendor:'수질검사소 기림생명과학원', person:'수도관리자', cat:'위생'},
+    {id:'air-qual', name:'주차장 공기질 측정', basis:'실내공기질관리법', cycle:1, unit:'year', lastDate:'2026-05-29', vendor:'환경검사원', person:'공기질관리자', cat:'환경'},
+    {id:'air-emit', name:'대기배출시설 측정(상)', basis:'대기환경보전법', cycle:1, unit:'year', lastDate:'2026-06-04', vendor:'측정업체 대동환경측정', person:'대기배출관리자', cat:'환경'},
+    {id:'air-emit2', name:'대기배출시설 측정(하)', basis:'대기환경보전법', cycle:1, unit:'year', lastDate:'2026-12-02', vendor:'측정업체 대동환경측정', person:'대기배출관리자', cat:'환경'},
+    {id:'mech-perf', name:'기계설비 성능점검', basis:'기계설비법', cycle:1, unit:'year', lastDate:'2026-04-15', vendor:'설비업체', person:'기계설비성능점검관리자', cat:'기계'},
+    {id:'bldg-safe', name:'건물 안전진단(상)', basis:'건축법 제35조', cycle:1, unit:'year', lastDate:'2026-05-06', vendor:'모회사업체', person:'건축담당자', cat:'건축'},
+    {id:'bldg-safe2', name:'건물 안전진단(하)', basis:'건축법 제35조', cycle:1, unit:'year', lastDate:'2026-10-01', vendor:'모회사업체', person:'건축담당자', cat:'건축'},
+    {id:'bldg-mgmt', name:'건축물 유지관리점검', basis:'건축법 제35조', cycle:2, unit:'year', lastDate:'2025-08-07', vendor:'달성군청', person:'건축담당자', cat:'건축'},
+    {id:'pest', name:'방역(전층)', basis:'감염병예방법', cycle:2, unit:'month', lastDate:'2026-10-29', vendor:'방역업체', person:'방역담당자', cat:'위생'},
+    {id:'air-qual2', name:'공기질측정(주차장)', basis:'법적근거', cycle:1, unit:'year', lastDate:'2026-06-24', vendor:'담당업체', person:'담당자', cat:'환경'},
   ],
   elec:[
-    {id:'elec-safe',   name:'전기안전진단 정기검사',   basis:'전기사업법 제63조',  cycle:3, unit:'year',  lastDate:'2025-09-16', vendor:'전기안전공사', person:'이준호', cat:'전기'},
-    {id:'elev1-ins',   name:'승강기 정기검사(1호기)',  basis:'승강기안전관리법',   cycle:1, unit:'year',  lastDate:'2025-07-23', vendor:'승강기관리원', person:'이준호', cat:'승강기'},
-    {id:'elev2-ins',   name:'승강기 정기검사(2호기)',  basis:'승강기안전관리법',   cycle:1, unit:'year',  lastDate:'2025-07-23', vendor:'승강기관리원', person:'이준호', cat:'승강기'},
-    {id:'ups-ins',     name:'UPS 정기검사',            basis:'전기용품안전법',     cycle:1, unit:'year',  lastDate:'2025-06-12', vendor:'UPS업체',     person:'이준호', cat:'전기'},
+    {id:'elec-safe', name:'전기안전진단 정기검사', basis:'전기사업법 제63조', cycle:3, unit:'year', lastDate:'2025-09-16', vendor:'전기안전공사', person:'전기안전관리자', cat:'전기'},
+    {id:'elev1-ins', name:'승강기 정기검사(1호기)', basis:'승강기안전관리법', cycle:1, unit:'year', lastDate:'2026-06-04', vendor:'승강기관리원', person:'승강기안전관리자', cat:'승강기'},
+    {id:'elev2-ins', name:'승강기 정기검사(2호기)', basis:'승강기안전관리법', cycle:1, unit:'year', lastDate:'2026-06-04', vendor:'승강기관리원', person:'승강기안전관리자', cat:'승강기'},
+    {id:'ups-ins', name:'UPS 정기검사', basis:'전기용품안전법', cycle:1, unit:'year', lastDate:'2026-06-17', vendor:'UPS업체 성신', person:'전기안전관리자', cat:'전기'},
+    {id:'elec-duty', name:'전기직무고시항목', basis:'법적근거', cycle:1, unit:'year', lastDate:'2026-12-19', vendor:'담당업체', person:'담당자', cat:'기타'},
   ],
   edu:[
     {id:'edu-mech',   name:'기계설비 유지관리자 교육(김재홍)', basis:'기계설비법',         cycle:3, unit:'year', lastDate:'2023-03-25', person:'김재홍', note:'임시수첩 만료 2026.4'},
@@ -340,7 +355,7 @@ const DEFAULT_SETTINGS = {
 };
 
 const DEFAULT_MECH = [
-  {name:'기계설비 성능점검',   sub:'해당장비',           cycle:'년1회',  plan:'M3',              legal:false},
+  {name:'기계설비 성능점검',   sub:'해당장비',           cycle:'년1회',  plan:'M3',              legal:true,  legalId:'mech-perf'},
   {name:'냉온수기',            sub:'300RT 2대 세관',     cycle:'년1회',  plan:'M4,M10',          legal:false},
   {name:'냉각탑',              sub:'약품투입(8주)',       cycle:'하절기', plan:'M5,M6,M7,M8',     legal:false},
   {name:'보일러 세관',         sub:'1톤 1대',            cycle:'년1회',  plan:'M11',             legal:false},
@@ -364,19 +379,25 @@ const DEFAULT_MECH = [
 ];
 
 const DEFAULT_ELEC = [
-  {name:'수배전 정밀점검',      sub:'년1회',             cycle:'년1회',  plan:'M6',              legal:false},
-  {name:'분전반 월간점검',      sub:'전층',              cycle:'월1회',  plan:'MONTHLY',         legal:false},
-  {name:'발전기 점검·시운전',   sub:'월2회',             cycle:'월2회',  plan:'MONTHLY',         legal:false},
-  {name:'수신기 점검(소방)',     sub:'반기',              cycle:'반기',   plan:'M6,M12',          legal:true,  legalId:'fire-comp'},
-  {name:'MCC 점검',             sub:'반기',              cycle:'반기',   plan:'M5,M10',          legal:false},
-  {name:'절연저항·접지저항 측정',sub:'년1회',            cycle:'년1회',  plan:'M9',              legal:false},
-  {name:'전기안전진단 정기검사', sub:'법정 3년 주기',    cycle:'3년',    plan:'TRIENNIAL',       legal:true,  legalId:'elec-safe'},
-  {name:'승강기 정기검사(1호)', sub:'법정 년1회',        cycle:'년1회',  plan:'M7',              legal:true,  legalId:'elev1-ins'},
-  {name:'승강기 정기검사(2호)', sub:'법정 년1회',        cycle:'년1회',  plan:'M7',              legal:true,  legalId:'elev2-ins'},
-  {name:'UPS 정기검사',         sub:'법정',              cycle:'년1회',  plan:'M6',              legal:true,  legalId:'ups-ins'},
-  {name:'열화상 측정',          sub:'전기실 분기',       cycle:'분기',   plan:'M3,M6,M9,M12',    legal:false},
-  {name:'변압기 점검',          sub:'전기실 년1회',      cycle:'년1회',  plan:'M12',             legal:false},
-  {name:'계전기·차단기동작시험',sub:'전기실 년1회',      cycle:'년1회',  plan:'M6',              legal:false},
+  // 법정 점검기록표 (번호순)
+  {name:'1.전기설비점검기록표',                               sub:'전층',            cycle:'월1회',  plan:'MONTHLY',      legal:true,  legalId:''},
+  {name:'2.예비발전기설비점검기록표',                         sub:'발전기실분기',    cycle:'년4회',  plan:'M3,M6,M9,M12', legal:true,  legalId:''},
+  {name:'3.열화상 측정측정표3(변압기,저압배전반,특고압수전반)', sub:'전기실 분기',     cycle:'분기',   plan:'M3,M6,M9,M12', legal:true,  legalId:''},
+  {name:'4.저압절연·접지저항 점검기록표',                     sub:'전기실반기',      cycle:'년1회',  plan:'M9',           legal:true,  legalId:''},
+  {name:'5.변압기 점검기록표',                                sub:'전기실 년1회',    cycle:'년1회',  plan:'M12',          legal:true,  legalId:''},
+  {name:'6.고압절연·접지저항 점검기록표',                     sub:'년1회',           cycle:'년1회',  plan:'M9',           legal:true,  legalId:''},
+  {name:'7.계전기·차단기동작시험기록표',                      sub:'전기실 년1회',    cycle:'년1회',  plan:'M6',           legal:true,  legalId:''},
+  {name:'8.전원품질검사점검표',                               sub:'업체',            cycle:'년1회',  plan:'M6',           legal:true,  legalId:''},
+  // 그 밖의 법정 검사
+  {name:'전기안전진단 정기검사',  sub:'법정 3년 주기', cycle:'3년',   plan:'TRIENNIAL', legal:true,  legalId:'elec-safe'},
+  {name:'승강기 정기검사(1호)',   sub:'법정 년1회',    cycle:'년1회', plan:'M7',        legal:true,  legalId:'elev1-ins'},
+  {name:'승강기 정기검사(2호)',   sub:'법정 년1회',    cycle:'년1회', plan:'M7',        legal:true,  legalId:'elev2-ins'},
+  {name:'UPS 정기검사',           sub:'법정',          cycle:'년1회', plan:'M6',        legal:true,  legalId:'ups-ins'},
+  // 일반 점검
+  {name:'수배전 정밀점검',        sub:'년1회',         cycle:'년1회', plan:'M6',        legal:false},
+  {name:'발전기 점검·시운전',     sub:'월2회',         cycle:'월2회', plan:'MONTHLY',   legal:false},
+  {name:'수신기 점검(소방)',      sub:'반기',          cycle:'반기',  plan:'M6,M12',    legal:false},
+  {name:'MCC 점검',               sub:'반기',          cycle:'반기',  plan:'M5,M10',    legal:false},
 ];
 
 // 실제 사용 데이터 (localStorage 우선)
@@ -397,16 +418,84 @@ function loadData(){
     ELEC_ITEMS = JSON.parse(JSON.stringify(DEFAULT_ELEC));
   }
 }
+window.__saveOK = true;
+window.__renderErrs = [];
+function storageUsable(){
+  try{ const k='__fm_probe', v=String(Date.now()); localStorage.setItem(k,v); const ok=localStorage.getItem(k)===v; localStorage.removeItem(k); return ok; }
+  catch(e){ return false; }
+}
+function updateSaveStat(){
+  const el=document.getElementById('saveStat'); if(!el) return;
+  if(!window.__saveOK){ el.textContent='❌ 저장 안 됨'; el.style.color='#ffb4b4'; return; }
+  let t=null; try{ t=localStorage.getItem('fm_last_saved'); }catch(e){}
+  if(!t){ el.textContent=''; return; }
+  const d=new Date(t); if(isNaN(d)){ el.textContent=''; return; }
+  const z=n=>String(n).padStart(2,'0');
+  el.textContent='✅ 마지막 저장 '+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes());
+  el.style.color='#c8f7d4';
+}
 function saveData(){
   try{
+    const stamp=new Date().toISOString();
     localStorage.setItem('fm_settings_mech', JSON.stringify(SETTINGS.mech));
     localStorage.setItem('fm_settings_elec', JSON.stringify(SETTINGS.elec));
     localStorage.setItem('fm_settings_edu',  JSON.stringify(SETTINGS.edu));
     localStorage.setItem('fm_mech_items', JSON.stringify(MECH_ITEMS));
     localStorage.setItem('fm_elec_items', JSON.stringify(ELEC_ITEMS));
-    // 저장 시각 기록 (대시보드 연동용)
-    localStorage.setItem('fm_last_saved', new Date().toISOString());
-  }catch(e){ console.log('saveData 오류:', e); }
+    // 저장 시각 기록 (대시보드 연동용) + 실제로 저장됐는지 다시 읽어 확인
+    localStorage.setItem('fm_last_saved', stamp);
+    if(localStorage.getItem('fm_last_saved')!==stamp || localStorage.getItem('fm_settings_mech')!==JSON.stringify(SETTINGS.mech))
+      throw new Error('저장 후 확인 실패');
+    window.__saveOK=true; updateSaveStat(); return true;
+  }catch(e){
+    console.log('saveData 오류:', e);
+    window.__saveOK=false; updateSaveStat(); showStoreWarn(); return false;
+  }
+}
+// 저장 결과 안내문: 실패했는데 '저장 완료'라고 말하지 않도록
+function saveMsg(okText){
+  let m = window.__saveOK ? okText
+    : '❌ 저장 실패!\n이 화면(열기 방식)에서는 브라우저 저장이 막혀 있어 수정한 내용이 유지되지 않습니다.\n→ 크롬·엣지에서 GitHub 인터넷 주소로 열어 다시 시도하거나, 상단 [💾 백업]으로 파일에 보관하세요.';
+  if(window.__renderErrs && window.__renderErrs.length) m += '\n⚠️ 일부 화면 갱신 오류: ' + window.__renderErrs.join(' / ');
+  return m;
+}
+function showStoreWarn(){
+  const el=document.getElementById('storeWarn'); if(!el) return;
+  const file=(location.protocol==='file:');
+  el.innerHTML='⚠️ 이 화면에서는 <b>브라우저 저장이 막혀 있어</b> 수정 내용이 저장되지 않습니다. '+(file?'내려받은 파일(file://)로 열면 이럴 수 있습니다. ':'')+'크롬·엣지로 GitHub 인터넷 주소에서 열어 주세요. (임시로는 상단 <b>[💾 백업]</b> 파일에 보관할 수 있습니다)';
+  el.style.display='block';
+}
+
+// ── 백업 / 복원 (PC↔휴대폰 이동, 저장이 막힌 환경 대비) ──────────
+function exportBackup(){
+  const data={app:'fm-plan-backup',version:1,saved:new Date().toISOString(),
+    data:{fm_settings_mech:SETTINGS.mech,fm_settings_elec:SETTINGS.elec,fm_settings_edu:SETTINGS.edu,fm_mech_items:MECH_ITEMS,fm_elec_items:ELEC_ITEMS}};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  const z=n=>String(n).padStart(2,'0'), t=new Date();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='점검계획_백업_'+t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importBackup(inp){
+  const f=inp.files&&inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result);
+      if(!o||o.app!=='fm-plan-backup'||!o.data) throw new Error('이 프로그램의 백업 파일이 아닙니다.');
+      const d=o.data, A=Array.isArray;
+      if(![d.fm_settings_mech,d.fm_settings_elec,d.fm_settings_edu,d.fm_mech_items,d.fm_elec_items].every(A)) throw new Error('백업 파일 내용이 올바르지 않습니다.');
+      if(!confirm('백업 파일('+(o.saved||'').slice(0,10)+')의 내용으로 현재 화면의 데이터를 바꿉니다. 계속할까요?')) { inp.value=''; return; }
+      SETTINGS.mech=d.fm_settings_mech; SETTINGS.elec=d.fm_settings_elec; SETTINGS.edu=d.fm_settings_edu;
+      MECH_ITEMS.splice(0,MECH_ITEMS.length,...d.fm_mech_items); ELEC_ITEMS.splice(0,ELEC_ITEMS.length,...d.fm_elec_items);
+      saveData(); rebuildAll(); try{renderEditLegal();renderEditPlan();}catch(e){}
+      alert(saveMsg('✅ 백업을 불러와 저장했습니다.'));
+    }catch(e){ alert('복원 오류: '+e.message); }
+    inp.value='';
+  };
+  r.readAsText(f,'utf-8');
 }
 
 // ── 날짜 유틸 ────────────────────────────────────────────
@@ -494,12 +583,37 @@ function switchLTab(btn,cls,target){
 }
 
 // ── 계획표 렌더 ───────────────────────────────────────────
+// ── 계획표 표시 순서: 법정점검 먼저 ───────────────────────
+// 1) 이름 앞에 번호가 붙은 법정 항목(예: '1.전기설비점검기록표') → 번호순
+// 2) 번호 없는 법정 항목 → 법정점검 현황(법정점검 편집)에 등록된 순서
+// 3) 그 외 일반 점검 항목 → 저장된 순서 그대로
+// 화면·엑셀(CSV) 표시에만 적용되며, 저장된 데이터의 순서는 바꾸지 않습니다.
+function sortPlanItems(items, type){
+  const lists = type==='elec' ? [SETTINGS.elec, SETTINGS.mech] : [SETTINGS.mech, SETTINGS.elec];
+  const reg = [].concat(lists[0]||[], lists[1]||[]);
+  const norm = t => String(t||'').replace(/^\s*\d+\s*[.)．、]\s*/,'').replace(/\s+/g,'');
+  const legalRank = it => {
+    let k = reg.findIndex(l => it.legalId && l.id===it.legalId);
+    if(k<0){ const n=norm(it.name); k = reg.findIndex(l => norm(l.name)===n); }
+    if(k<0){ const n=norm(it.name); k = reg.findIndex(l => { const m=norm(l.name); return m && n && (n.includes(m)||m.includes(n)); }); }
+    return k<0 ? 9999 : k;
+  };
+  const numOf = it => { const m=String(it.name||'').match(/^\s*(\d+)\s*[.)．、]/); return m ? parseInt(m[1],10) : null; };
+  return (items||[]).map((it,i)=>{
+    const num = it.legal ? numOf(it) : null;
+    const grp = !it.legal ? 2 : (num!==null ? 0 : 1);
+    return {it, i, grp, num: num===null?0:num, rk: it.legal ? legalRank(it) : 0};
+  }).sort((a,b)=> a.grp-b.grp || (a.grp===0 ? a.num-b.num : 0) || (a.grp<2 ? a.rk-b.rk : 0) || a.i-b.i).map(o=>o.it);
+}
+
+function escAttr(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function renderPlan(items, tblId){
+  items = sortPlanItems(items, tblId==='elecTable' ? 'elec' : 'mech');
   const tbl=document.getElementById(tblId);
   const mn=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
   let h=`<thead><tr><th style="min-width:140px;text-align:left">시설물</th><th>세부</th><th>주기</th>`;
   mn.forEach(m=>h+=`<th style="min-width:32px">${m}</th>`);
-  h+='</tr></thead><tbody>';
+  h+='<th></th></tr></thead><tbody>';
   items.forEach(item=>{
     const pm=parsePlan(item.plan);
     const lm=item.legal&&item.legalId?getLegalMonth(item.legalId):[];
@@ -507,66 +621,170 @@ function renderPlan(items, tblId){
       const m=i+1;
       const isNow=(m===TODAY.getMonth()+1&&YEAR===TODAY.getFullYear());
       const nowCls=isNow?' mc-now':'';
+      const at=` data-m="${m}" onclick="togglePlanMonth(this)"`;
       if(lm.includes(m)){
         const nxt=getLegalNext(item.legalId);
         const over=nxt&&diffDays(nxt.toISOString().slice(0,10))<0;
-        return `<td class="mc ${over?'mc-over':'mc-legal'}${nowCls}">★</td>`;
+        return `<td class="mc ${over?'mc-over':'mc-legal'}${nowCls}"${at} title="법정 기한(법정점검 현황의 마지막시행일 기준)">★</td>`;
       }
       // 지난달 이전 계획 → 완료로 표시
       const isPast = m < TODAY.getMonth()+1 && YEAR === TODAY.getFullYear() ||
                      YEAR < TODAY.getFullYear();
-      if(pm.includes(m)) return `<td class="mc ${isPast?'mc-done':'mc-plan'}${nowCls}">●</td>`;
-      return `<td class="mc${nowCls}"></td>`;
+      if(pm.includes(m)) return `<td class="mc ${isPast?'mc-done':'mc-plan'}${nowCls}"${at}>●</td>`;
+      return `<td class="mc${nowCls}"${at}></td>`;
     }).join('');
     const lb=item.legal?`<span class="bd bd-legal" style="font-size:9px">법정</span>`:'';
-    h+=`<tr><td style="font-weight:${item.legal?700:400};color:${item.legal?'var(--navy)':'inherit'};font-size:12px">${item.name} ${lb}</td>
-      <td style="font-size:11px;color:var(--gray3)">${item.sub}</td>
-      <td style="text-align:center;font-size:11px">${item.cycle}</td>${cells}</tr>`;
+    const nm=item.legal?'font-weight:700;color:var(--navy)':'';
+    h+=`<tr data-pr="1" data-legal="${item.legal?1:0}" data-legalid="${escAttr(item.legalId||'')}" data-plan="${escAttr(item.plan)}">
+      <td style="white-space:nowrap"><input type="text" data-f="name" class="ei ei-xl" style="${nm}" value="${escAttr(item.name)}"> ${lb}</td>
+      <td><input type="text" data-f="sub" class="ei ei-lg" value="${escAttr(item.sub)}"></td>
+      <td><input type="text" data-f="cycle" class="ei ei-md" style="text-align:center" value="${escAttr(item.cycle)}"></td>${cells}
+      <td><button class="del-btn" onclick="delRow(this)">삭제</button></td></tr>`;
   });
   tbl.innerHTML=h+'</tbody>';
 }
 
-// ── 법정점검 테이블 렌더 ──────────────────────────────────
+// 월 칸 클릭 → 계획 ●표시 켜기/끄기 (★ 법정 표시는 법정점검 현황의 날짜로 자동 계산)
+function togglePlanMonth(td){
+  if(td.classList.contains('mc-legal')||td.classList.contains('mc-over')) return;
+  const tr=td.closest('tr'), m=parseInt(td.dataset.m);
+  let list=parsePlan(tr.dataset.plan||'');
+  list = list.includes(m) ? list.filter(x=>x!==m) : [...list,m].sort((x,y)=>x-y);
+  tr.dataset.plan=list.map(n=>'M'+n).join(',');
+  const on=list.includes(m);
+  const isPast=(m<TODAY.getMonth()+1&&YEAR===TODAY.getFullYear())||YEAR<TODAY.getFullYear();
+  td.classList.remove('mc-plan','mc-done');
+  if(on){ td.classList.add(isPast?'mc-done':'mc-plan'); td.textContent='●'; } else { td.textContent=''; }
+}
+function planRowsFromView(tbId){
+  const tb=document.getElementById(tbId); if(!tb) return null;
+  return [...tb.querySelectorAll('tbody tr[data-pr]')].map(tr=>{
+    const g=f=>(tr.querySelector('[data-f="'+f+'"]')||{value:''}).value.trim();
+    return {name:g('name'),sub:g('sub'),cycle:g('cycle')||'년1회',
+            plan:(tr.dataset.plan==null?'M1':tr.dataset.plan),
+            legal:tr.dataset.legal==='1',legalId:tr.dataset.legalid||''};
+  });
+}
+function savePlanView(type){
+  try{
+    const tbId=type==='mech'?'mechTable':'elecTable';
+    const rows=planRowsFromView(tbId);
+    if(!rows||!rows.length){ alert('⚠️ 저장할 항목이 없습니다.'); return; }
+    const arr=type==='mech'?MECH_ITEMS:ELEC_ITEMS;
+    arr.splice(0,arr.length,...rows);
+    saveData(); rebuildAll(); renderEditPlan();
+    alert(saveMsg('✅ 계획표 저장 완료! 화면에 수정한 내용이 반영되었습니다.'));
+  }catch(e){ console.error('savePlanView 오류:',e); alert('저장 오류: '+e.message); }
+}
+function addPlanView(type){
+  const tbId=type==='mech'?'mechTable':'elecTable';
+  const arr=type==='mech'?MECH_ITEMS:ELEC_ITEMS;
+  const rows=planRowsFromView(tbId); if(rows) arr.splice(0,arr.length,...rows);   // 입력 중인 내용 보존
+  arr.push({name:'새 항목',sub:'',cycle:'년1회',plan:'M1',legal:false,legalId:''});
+  renderPlan(arr,tbId);
+  const last=document.querySelector('#'+tbId+' tbody tr:last-child [data-f="name"]');
+  if(last){ try{ last.focus(); last.select(); }catch(e){} }
+}
+
+// ── 법정점검 테이블 렌더 (표 안에서 바로 수정 가능) ─────────
+const LEGAL_F=['name','basis','cycle','unit','lastDate','person','vendor','cat'];
+const EDU_F=['name','basis','cycle','unit','lastDate','person','note'];
+function viewInp(f,v,cls,st){return `<input type="text" data-f="${f}" class="ei ${cls||''}" style="${st||''}" value="${escAttr(v)}">`;}
+function dueCells(s){
+  try{
+    const nxt=addPeriod(s.lastDate,s.cycle,s.unit);
+    if(isNaN(nxt)) throw new Error('date');
+    const iso=nxt.toISOString().slice(0,10), dd=diffDays(iso);
+    return {nx:fmtDate(nxt), color:dd<0?'var(--red)':dd<=90?'var(--amber)':'var(--green)', dd:ddayBd(iso)};
+  }catch(e){ return {nx:'-',color:'inherit',dd:''}; }
+}
+function cycleCell(s){
+  return `<input type="text" data-f="cycle" class="ei" style="width:44px;text-align:center" value="${escAttr(s.cycle)}" oninput="updDueRow(this)">
+    <select data-f="unit" class="ei" style="width:62px" onchange="updDueRow(this)"><option value="year"${s.unit==='year'?' selected':''}>년</option><option value="month"${s.unit==='month'?' selected':''}>개월</option></select>`;
+}
+function dateCell(s){return `<input type="date" data-f="lastDate" class="ei" style="width:128px" value="${escAttr(s.lastDate)}" oninput="updDueRow(this)" onchange="updDueRow(this)">`;}
+// 주기·시행일을 고치면 다음기한/남은기간을 바로 다시 계산
+function updDueRow(el){
+  const tr=el.closest('tr'), g=f=>tr.querySelector('[data-f="'+f+'"]');
+  const o={cycle:parseInt(g('cycle').value),unit:g('unit').value,lastDate:g('lastDate').value};
+  const c=(o.cycle&&o.lastDate)?dueCells(o):{nx:'-',color:'inherit',dd:''};
+  const nx=tr.querySelector('.nx'), dd=tr.querySelector('.dd');
+  nx.textContent=c.nx; nx.style.color=c.color; dd.innerHTML=c.dd;
+}
 function renderLegal(items, tblId){
   const tbl=document.getElementById(tblId);
-  let h=`<thead><tr><th>점검항목</th><th>법적근거</th><th>주기</th><th>마지막시행일</th><th>다음기한</th><th>남은기간</th><th>담당자</th><th>담당업체</th><th>분류</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>점검항목</th><th>법적근거</th><th>주기</th><th>마지막시행일</th><th>다음기한</th><th>남은기간</th><th>담당자</th><th>담당업체</th><th>분류</th><th></th></tr></thead><tbody>`;
   items.forEach((s,i)=>{
-    const nxt=addPeriod(s.lastDate,s.cycle,s.unit);
-    const dd=diffDays(nxt.toISOString().slice(0,10));
-    h+=`<tr style="background:${i%2===0?'#f8faff':'#fff'}">
-      <td><strong>${s.name}</strong></td>
-      <td style="font-size:11px;color:var(--gray3)">${s.basis}</td>
-      <td style="text-align:center">${s.cycle}${s.unit==='year'?'년':'개월'}</td>
-      <td style="text-align:center">${s.lastDate}</td>
-      <td style="text-align:center;font-weight:700;color:${dd<0?'var(--red)':dd<=90?'var(--amber)':'var(--green)'}">${fmtDate(nxt)}</td>
-      <td style="text-align:center">${ddayBd(nxt.toISOString().slice(0,10))}</td>
-      <td style="text-align:center">${s.person||'-'}</td>
-      <td>${s.vendor||'-'}</td>
-      <td style="text-align:center"><span class="bd bd-navy">${s.cat||'-'}</span></td>
+    const c=dueCells(s);
+    h+=`<tr data-id="${escAttr(s.id)}" style="background:${i%2===0?'#f8faff':'#fff'}">
+      <td>${viewInp('name',s.name,'ei-xl','font-weight:700')}</td>
+      <td>${viewInp('basis',s.basis,'ei-lg')}</td>
+      <td style="white-space:nowrap;text-align:center">${cycleCell(s)}</td>
+      <td style="text-align:center">${dateCell(s)}</td>
+      <td class="nx" style="text-align:center;font-weight:700;color:${c.color}">${c.nx}</td>
+      <td class="dd" style="text-align:center">${c.dd}</td>
+      <td>${viewInp('person',s.person,'ei-md')}</td>
+      <td>${viewInp('vendor',s.vendor,'ei-lg')}</td>
+      <td>${viewInp('cat',s.cat,'ei-sm','width:64px;text-align:center')}</td>
+      <td><button class="del-btn" onclick="delRow(this)">삭제</button></td>
     </tr>`;
   });
   tbl.innerHTML=h+'</tbody>';
 }
 
-// ── 교육 테이블 ───────────────────────────────────────────
+// ── 교육 테이블 (표 안에서 바로 수정 가능) ──────────────────
 function renderEdu(){
   const tbl=document.getElementById('eduTable');
-  let h=`<thead><tr><th>교육/자격명</th><th>법적근거</th><th>주기</th><th>최종이수일</th><th>다음기한</th><th>남은기간</th><th>대상자</th><th>비고</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>교육/자격명</th><th>법적근거</th><th>주기</th><th>최종이수일</th><th>다음기한</th><th>남은기간</th><th>대상자</th><th>비고</th><th></th></tr></thead><tbody>`;
   SETTINGS.edu.forEach((s,i)=>{
-    const nxt=addPeriod(s.lastDate,s.cycle,s.unit);
-    const dd=diffDays(nxt.toISOString().slice(0,10));
-    h+=`<tr style="background:${i%2===0?'#f8faff':'#fff'}">
-      <td><strong>${s.name}</strong></td>
-      <td style="font-size:11px;color:var(--gray3)">${s.basis}</td>
-      <td style="text-align:center">${s.cycle}년</td>
-      <td style="text-align:center">${s.lastDate}</td>
-      <td style="text-align:center;font-weight:700;color:${dd<0?'var(--red)':dd<=90?'var(--amber)':'var(--green)'}">${fmtDate(nxt)}</td>
-      <td style="text-align:center">${ddayBd(nxt.toISOString().slice(0,10))}</td>
-      <td style="text-align:center">${s.person||'-'}</td>
-      <td style="font-size:11px;color:var(--gray3)">${s.note||''}</td>
+    const c=dueCells(s);
+    h+=`<tr data-id="${escAttr(s.id)}" style="background:${i%2===0?'#f8faff':'#fff'}">
+      <td>${viewInp('name',s.name,'ei-xl','font-weight:700')}</td>
+      <td>${viewInp('basis',s.basis,'ei-lg')}</td>
+      <td style="white-space:nowrap;text-align:center">${cycleCell(s)}</td>
+      <td style="text-align:center">${dateCell(s)}</td>
+      <td class="nx" style="text-align:center;font-weight:700;color:${c.color}">${c.nx}</td>
+      <td class="dd" style="text-align:center">${c.dd}</td>
+      <td>${viewInp('person',s.person,'ei-md')}</td>
+      <td>${viewInp('note',s.note,'ei-lg')}</td>
+      <td><button class="del-btn" onclick="delRow(this)">삭제</button></td>
     </tr>`;
   });
   tbl.innerHTML=h+'</tbody>';
+}
+
+// 법정점검 현황 · 교육 화면에서 바로 저장 / 항목 추가
+function viewRows(tbId, fields){
+  const tb=document.getElementById(tbId); if(!tb) return null;
+  return [...tb.querySelectorAll('tbody tr[data-id]')].map((tr,i)=>{
+    const o={id:tr.dataset.id||(tbId+Date.now()+'_'+i)};
+    fields.forEach(f=>{const el=tr.querySelector('[data-f="'+f+'"]'); o[f]=el?el.value.trim():'';});
+    o.cycle=parseInt(o.cycle)||1;
+    return o;
+  });
+}
+const VIEW_TB={mech:'legalMechTable',elec:'legalElecTable',edu:'eduTable'};
+function saveLegalView(which){
+  try{
+    const rows=viewRows(VIEW_TB[which], which==='edu'?EDU_F:LEGAL_F);
+    if(!rows) return;
+    if(!rows.length){ alert('⚠️ 저장할 항목이 없습니다. 항목을 먼저 추가하세요.'); return; }
+    const bad=rows.find(r=>!r.name||!r.lastDate||isNaN(new Date(r.lastDate)));
+    if(bad){ alert('⚠️ 점검항목명과 마지막시행일은 비워둘 수 없습니다.'); return; }
+    SETTINGS[which]=rows;
+    saveData(); rebuildAll(); renderEditLegal();
+    alert(saveMsg('✅ 저장 완료! 수정한 내용이 D-Day 경보·계획표·현황에 반영되었습니다.'));
+  }catch(e){ console.error('saveLegalView 오류:',e); alert('저장 오류: '+e.message); }
+}
+function addLegalView(which){
+  const rows=viewRows(VIEW_TB[which], which==='edu'?EDU_F:LEGAL_F);
+  if(rows) SETTINGS[which]=rows;                       // 입력 중인 내용 보존
+  const today=new Date().toISOString().slice(0,10), id=which+Date.now();
+  if(which==='edu') SETTINGS.edu.push({id,name:'새 교육 항목',basis:'법적근거',cycle:3,unit:'year',lastDate:today,person:'담당자',note:''});
+  else SETTINGS[which].push({id,name:'새 점검 항목',basis:'법적근거',cycle:1,unit:'year',lastDate:today,vendor:'담당업체',person:'담당자',cat:'기타'});
+  if(which==='edu') renderEdu(); else renderLegal(SETTINGS[which],VIEW_TB[which]);
+  const last=document.querySelector('#'+VIEW_TB[which]+' tbody tr:last-child [data-f="name"]');
+  if(last){ try{ last.focus(); last.select(); }catch(e){} }
 }
 
 // ── 대시보드 ──────────────────────────────────────────────
@@ -665,7 +883,7 @@ function renderEditLegal(){
 function renderLegalTable(type,tbId){
   const items=SETTINGS[type];
   document.getElementById(tbId).innerHTML=items.map((s,i)=>`
-    <tr data-type="${type}" data-i="${i}" style="background:${i%2===0?'#f8faff':'#fff'}">
+    <tr data-type="${type}" data-i="${i}" data-id="${s.id||''}" style="background:${i%2===0?'#f8faff':'#fff'}">
       <td>${ei(s.name,'ei-xl')}</td>
       <td>${ei(s.basis,'ei-lg')}</td>
       <td>${ei(s.cycle,'ei-sm')}</td>
@@ -680,7 +898,7 @@ function renderLegalTable(type,tbId){
 
 function renderEduTable(tbId){
   document.getElementById(tbId).innerHTML=SETTINGS.edu.map((s,i)=>`
-    <tr data-type="edu" data-i="${i}" style="background:${i%2===0?'#f8faff':'#fff'}">
+    <tr data-type="edu" data-i="${i}" data-id="${s.id||''}" style="background:${i%2===0?'#f8faff':'#fff'}">
       <td>${ei(s.name,'ei-xl')}</td>
       <td>${ei(s.basis,'ei-lg')}</td>
       <td>${ei(s.cycle,'ei-sm')}</td>
@@ -703,7 +921,7 @@ function renderPlanTable(type,tbId){
   const tb=document.getElementById(tbId);
   if(!tb) return;
   tb.innerHTML=items.map((s,i)=>{
-    const legalSel=`<select class="ei" style="width:130px">
+    const legalSel=`<select class="ei" style="width:130px" onchange="this.closest('tr').querySelector('.legal-chk').value=this.value?'true':'false'">
       <option value="">해당없음</option>
       ${allLegal.map(ls=>`<option value="${ls.id}"${ls.id===s.legalId?' selected':''}>${ls.name}</option>`).join('')}
     </select>`;
@@ -711,7 +929,7 @@ function renderPlanTable(type,tbId){
       <td><input class="ei ei-xl" type="text" value="${(s.name||'').replace(/"/g,'&quot;')}"></td>
       <td><input class="ei ei-lg" type="text" value="${(s.sub||'').replace(/"/g,'&quot;')}"></td>
       <td><input class="ei ei-md" type="text" value="${s.cycle||'년1회'}"></td>
-      <td><input class="ei ei-lg" type="text" value="${s.plan||'M1'}" placeholder="M1,M6,MONTHLY"></td>
+      <td><input class="ei ei-lg" type="text" value="${s.plan==null?'M1':s.plan}" placeholder="M1,M6,MONTHLY"></td>
       <td style="text-align:center">
         <input type="hidden" class="legal-chk" value="${s.legal?'true':'false'}">
       </td>
@@ -735,28 +953,36 @@ function getRowVals(tr, fields){
 
 // 저장
 function saveLegal(){
+  const __bak=JSON.stringify(SETTINGS);
   try{
     const getTb=(id)=>[...document.getElementById(id).querySelectorAll('tr[data-type]')];
     SETTINGS.mech=getTb('tbMech').map((tr,i)=>{
       const v=getRowVals(tr,['name','basis','cycle','unit','lastDate','vendor','person','cat']);
-      return {id:'mech'+i,...v,cycle:parseInt(v.cycle)||1};
+      return {id:tr.dataset.id||('mech'+Date.now()+'_'+i),...v,cycle:parseInt(v.cycle)||1};
     });
     SETTINGS.elec=getTb('tbElec').map((tr,i)=>{
       const v=getRowVals(tr,['name','basis','cycle','unit','lastDate','vendor','person','cat']);
-      return {id:'elec'+i,...v,cycle:parseInt(v.cycle)||1};
+      return {id:tr.dataset.id||('elec'+Date.now()+'_'+i),...v,cycle:parseInt(v.cycle)||1};
     });
     SETTINGS.edu=getTb('tbEdu').map((tr,i)=>{
       const v=getRowVals(tr,['name','basis','cycle','unit','lastDate','person','note']);
-      return {id:'edu'+i,...v,cycle:parseInt(v.cycle)||1};
+      return {id:tr.dataset.id||('edu'+Date.now()+'_'+i),...v,cycle:parseInt(v.cycle)||1};
     });
     if(!SETTINGS.mech.length&&!SETTINGS.elec.length){
       alert('⚠️ 저장할 항목이 없습니다. 항목을 먼저 추가하세요.');
+      SETTINGS=JSON.parse(__bak);
+      return;
+    }
+    const __bad=[['기계설비',SETTINGS.mech],['전기설비',SETTINGS.elec],['교육·자격',SETTINGS.edu]].map(([t,a])=>[t,a.find(r=>!r.name||!r.lastDate||isNaN(new Date(r.lastDate)))]).find(x=>x[1]);
+    if(__bad){
+      alert('⚠️ ['+__bad[0]+'] '+(__bad[1].name?('"'+__bad[1].name+'"'):'이름 없는 항목')+' 의 점검명 또는 마지막시행일(이수일)이 비어 있거나 날짜 형식이 올바르지 않습니다.\n수정한 뒤 다시 저장해 주세요.');
+      SETTINGS=JSON.parse(__bak);
       return;
     }
     saveData();
     rebuildAll();          // 대시보드·계획표·법정현황 전체 갱신
     renderEditLegal();     // 편집 테이블도 갱신
-    alert('✅ 법정점검 저장 완료!\nD-Day 경보·계획표·법정점검 현황에 즉시 반영되었습니다.');
+    alert(saveMsg('✅ 법정점검 저장 완료!\nD-Day 경보·계획표·법정점검 현황에 즉시 반영되었습니다.'));
   }catch(e){
     console.error('saveLegal 오류:',e);
     alert('저장 오류: '+e.message);
@@ -773,8 +999,8 @@ function savePlan(){
         name:  inputs[0]?.value||'',
         sub:   inputs[1]?.value||'',
         cycle: inputs[2]?.value||'년1회',
-        plan:  inputs[3]?.value||'M1',
-        legal: !!legalId,
+        plan:  (inputs[3]?inputs[3].value:'M1'),
+        legal: !!legalId || tr.querySelector('.legal-chk')?.value==='true',
         legalId: legalId,
       };
     });
@@ -789,15 +1015,39 @@ function savePlan(){
     saveData();
     rebuildAll();
     renderEditPlan();
-    alert('✅ 계획항목 저장 완료! 계획표에 즉시 반영되었습니다.');
+    alert(saveMsg('✅ 계획항목 저장 완료! 계획표에 즉시 반영되었습니다.'));
   }catch(e){
     console.error('savePlan 오류:',e);
     alert('저장 오류: '+e.message);
   }
 }
 
+// 화면에 입력 중인 값을 데이터에 먼저 반영 (항목 추가 시 수정 내용이 사라지지 않도록)
+function syncLegalFromDom(){
+  try{
+    const rd=(tbId,fields)=>{const tb=document.getElementById(tbId); if(!tb) return null;
+      return [...tb.querySelectorAll('tr[data-type]')].map((tr,i)=>({id:tr.dataset.id||(tbId+Date.now()+'_'+i),...getRowVals(tr,fields)})).map(o=>({...o,cycle:parseInt(o.cycle)||1}));};
+    const f1=['name','basis','cycle','unit','lastDate','vendor','person','cat'];
+    const m=rd('tbMech',f1), e=rd('tbElec',f1), d=rd('tbEdu',['name','basis','cycle','unit','lastDate','person','note']);
+    if(m) SETTINGS.mech=m; if(e) SETTINGS.elec=e; if(d) SETTINGS.edu=d;
+  }catch(err){ console.error('syncLegalFromDom',err); }
+}
+function syncPlanFromDom(){
+  try{
+    const rd=(tbId)=>{const tb=document.getElementById(tbId); if(!tb) return null;
+      return [...tb.querySelectorAll('tr[data-type]')].map(tr=>{
+        const inp=[...tr.querySelectorAll('input[type=text]')], sel=tr.querySelector('select'), legalId=sel?sel.value:'';
+        return {name:inp[0]?.value||'',sub:inp[1]?.value||'',cycle:inp[2]?.value||'년1회',plan:inp[3]?.value||'M1',
+                legal:!!legalId||tr.querySelector('.legal-chk')?.value==='true',legalId};});};
+    const m=rd('tbMechPlan'), e=rd('tbElecPlan');
+    if(m) MECH_ITEMS.splice(0,MECH_ITEMS.length,...m);
+    if(e) ELEC_ITEMS.splice(0,ELEC_ITEMS.length,...e);
+  }catch(err){ console.error('syncPlanFromDom',err); }
+}
+
 // 항목 추가
 function addLegal(type){
+  syncLegalFromDom();
   const today=new Date().toISOString().slice(0,10);
   if(type==='edu'){
     SETTINGS.edu.push({id:'edu'+Date.now(),name:'새 교육 항목',basis:'법적근거',cycle:3,unit:'year',lastDate:today,person:'담당자',note:''});
@@ -808,6 +1058,7 @@ function addLegal(type){
   }
 }
 function addPlan(type){
+  syncPlanFromDom();
   const newItem={name:'새 항목',sub:'',cycle:'년1회',plan:'M1',legal:false,legalId:''};
   if(type==='mech'){ MECH_ITEMS.push(newItem); renderPlanTable('mech','tbMechPlan'); }
   else { ELEC_ITEMS.push(newItem); renderPlanTable('elec','tbElecPlan'); }
@@ -816,14 +1067,14 @@ function addPlan(type){
 function exportCSV(){
   const mn=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
   let csv=`KRA 대구지사 빌딩 ${YEAR}년 연간 점검보수 계획표\n\n[기계설비]\n시설물,세부,주기,${mn.join(',')}\n`;
-  MECH_ITEMS.forEach(item=>{
+  sortPlanItems(MECH_ITEMS,'mech').forEach(item=>{
     const pm=parsePlan(item.plan);
     const lm=item.legal&&item.legalId?getLegalMonth(item.legalId):[];
     const cells=Array.from({length:12},(_,i)=>lm.includes(i+1)?'★법정':pm.includes(i+1)?'●':'');
     csv+=`${item.name},${item.sub},${item.cycle},${cells.join(',')}\n`;
   });
   csv+=`\n[전기설비]\n시설물,세부,주기,${mn.join(',')}\n`;
-  ELEC_ITEMS.forEach(item=>{
+  sortPlanItems(ELEC_ITEMS,'elec').forEach(item=>{
     const pm=parsePlan(item.plan);
     const lm=item.legal&&item.legalId?getLegalMonth(item.legalId):[];
     const cells=Array.from({length:12},(_,i)=>lm.includes(i+1)?'★법정':pm.includes(i+1)?'●':'');
@@ -839,13 +1090,15 @@ function exportCSV(){
 // ── 전체 재구성 ───────────────────────────────────────────
 function rebuildAll(){
   YEAR=parseInt(document.getElementById('yearInput').value)||2026;
-  renderDash();
-  renderAlerts();
-  renderPlan(MECH_ITEMS,'mechTable');
-  renderPlan(ELEC_ITEMS,'elecTable');
-  renderLegal(SETTINGS.mech,'legalMechTable');
-  renderLegal(SETTINGS.elec,'legalElecTable');
-  renderEdu();
+  window.__renderErrs=[];
+  const T=(name,fn)=>{ try{ fn(); }catch(e){ console.error(name,e); window.__renderErrs.push(name+'('+e.message+')'); } };
+  T('전체현황',renderDash);
+  T('기한경보',renderAlerts);
+  T('기계계획표',()=>renderPlan(MECH_ITEMS,'mechTable'));
+  T('전기계획표',()=>renderPlan(ELEC_ITEMS,'elecTable'));
+  T('기계법정',()=>renderLegal(SETTINGS.mech,'legalMechTable'));
+  T('전기법정',()=>renderLegal(SETTINGS.elec,'legalElecTable'));
+  T('교육',renderEdu);
 }
 
 
@@ -890,7 +1143,7 @@ function saveAll(){
   localStorage.setItem('fm_mech_items', JSON.stringify(MECH_ITEMS));
   localStorage.setItem('fm_elec_items', JSON.stringify(ELEC_ITEMS));
   rebuildAll();
-  alert('✅ 저장 완료! 계획표·기한경보에 즉시 반영되었습니다.');
+  alert(saveMsg('✅ 저장 완료! 계획표·기한경보에 즉시 반영되었습니다.'));
 }
 
 function collectLegal(type, tbId){
@@ -965,8 +1218,10 @@ function renderSettings(){
 
 
 window.onload=function(){
+  if(!storageUsable()){ window.__saveOK=false; showStoreWarn(); }
   loadSaved();
   rebuildAll();
+  updateSaveStat();
   // 편집 테이블 미리 렌더 (데이터 로드 후)
   try{ renderEditLegal(); }catch(e){}
   try{ renderEditPlan(); }catch(e){}
