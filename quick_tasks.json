@@ -1,7 +1,7 @@
 {
  "app": "fm-safety-docs",
  "version": 1,
- "saved": "2026-12-19T04:03:43.000Z",
+ "saved": "2026-12-23T00:50:40.000Z",
  "quick": [
   {
    "g": "전기·통신·전자설비",
@@ -108,7 +108,7 @@
      "place": "공조기실·각층 공조기",
      "vendor": "자체",
      "period": "1일 / 2명",
-     "tid": "air-handler-check"
+     "tid": "air-handler-belt"
     },
     {
      "n": "공조기 점검",
@@ -154,6 +154,15 @@
      "vendor": "협력업체",
      "period": "1일 / 2명",
      "tid": "pipe-insul"
+    },
+    {
+     "n": "오수배관보수",
+     "name": "오수배관 보수작업",
+     "type": "밀폐작업",
+     "place": "B2F 오배수실·오수배관",
+     "vendor": "자체",
+     "period": "1일 / 3명",
+     "tid": "sewage-pipe"
     }
    ]
   },
