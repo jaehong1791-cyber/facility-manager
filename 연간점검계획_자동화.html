@@ -102,11 +102,13 @@ select.ei{cursor:pointer}
 </head>
 <body>
 <style>.fm-home{position:fixed;left:12px;bottom:12px;z-index:90;background:#1F4E79;color:#fff;text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:9px 14px;border-radius:99px;box-shadow:0 3px 12px rgba(0,0,0,.3);opacity:.92}.fm-home:hover{opacity:1;background:#153352}@media print{.fm_home,.fm-home{display:none!important}}</style>
+<style>.fm-home{z-index:9990!important}.hdr-home{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:5px 11px;border-radius:99px;margin-right:6px;white-space:nowrap;cursor:pointer}.hdr-home:hover{background:rgba(255,255,255,.32)}@media print{.hdr-home{display:none!important}}</style>
 <a class="fm-home" href="index.html" title="시설관리 자동화 시스템 첫 화면">🏠 홈</a>
 
 
 <header class="hdr">
   <span style="font-size:18px">📅</span>
+  <a class="hdr-home" href="index.html" title="시설관리 자동화 시스템 첫 화면(홈)으로 이동">🏠 홈</a>
   <span class="hdr-title">연간 점검계획 자동화</span>
   <span id="fmOrgLbl" style="font-size:11px;opacity:.75;margin-left:6px"></span>
   <div class="hdr-right">
@@ -117,6 +119,7 @@ select.ei{cursor:pointer}
     <span id="saveStat" style="font-size:11px;margin-right:8px;white-space:nowrap"></span>
     <button class="btn-apply" onclick="rebuildAll()">🔄 적용</button>
     <button class="btn-apply" style="background:#fff" onclick="exportCSV()">📥 엑셀</button>
+    <button class="btn-apply" style="background:#fff" onclick="location.href='시설관리_통합대시보드.html'" title="통합 시설관리 대시보드로 이동">📊 대시보드</button>
     <button class="btn-apply" style="background:#fff" onclick="exportBackup()" title="현재 데이터를 파일로 보관">💾 백업</button>
     <button class="btn-apply" style="background:#fff" onclick="document.getElementById('bkFile').click()" title="백업 파일에서 불러오기">📂 복원</button>
     <input type="file" id="bkFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)">
@@ -1235,6 +1238,8 @@ window.onload=function(){
   if(!storageUsable()){ window.__saveOK=false; showStoreWarn(); }
   loadSaved();
   rebuildAll();
+  // 저장된 데이터가 하나도 없는 처음 실행이면 기본 계획을 저장해 대시보드와 바로 연동
+  try{ if(window.__saveOK!==false && ['fm_settings_mech','fm_settings_elec','fm_settings_edu','fm_mech_items','fm_elec_items'].some(function(k){return !localStorage.getItem(k);})) saveData(); }catch(e){}
   updateSaveStat();
   // 편집 테이블 미리 렌더 (데이터 로드 후)
   try{ renderEditLegal(); }catch(e){}

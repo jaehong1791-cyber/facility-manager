@@ -261,10 +261,12 @@ document.addEventListener('DOMContentLoaded', function(){
 </head>
 <body>
 <style>.fm-home{position:fixed;left:12px;bottom:12px;z-index:90;background:#1F4E79;color:#fff;text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:9px 14px;border-radius:99px;box-shadow:0 3px 12px rgba(0,0,0,.3);opacity:.92}.fm-home:hover{opacity:1;background:#153352}@media print{.fm_home,.fm-home{display:none!important}}</style>
+<style>.fm-home{z-index:9990!important}.hdr-home{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);text-decoration:none;font:700 12px "맑은 고딕","Malgun Gothic",sans-serif;padding:5px 11px;border-radius:99px;margin-right:6px;white-space:nowrap;cursor:pointer}.hdr-home:hover{background:rgba(255,255,255,.32)}@media print{.hdr-home{display:none!important}}</style>
 <a class="fm-home" href="index.html" title="시설관리 자동화 시스템 첫 화면">🏠 홈</a>
 
 
 <header class="header">
+  <a class="hdr-home" href="index.html" title="시설관리 자동화 시스템 첫 화면(홈)으로 이동">🏠 홈</a>
   <span style="font-size:18px">🏢</span>
   <span class="header-logo">한국마사회시설관리 대구사업소</span>
   <span class="header-badge">통합관리</span>
@@ -291,6 +293,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <nav class="sidebar">
     <div class="nav-section">
       <div class="nav-label">메인</div>
+      <a class="nav-item" href="index.html" style="text-decoration:none"><span class="icon">🏠</span>첫 화면(홈)</a>
       <button class="nav-item active" onclick="goPage('dashboard')"><span class="icon">📊</span>대시보드</button>
     </div>
     <div class="nav-section">
@@ -418,7 +421,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <div class="form-grid col3">
             <div class="form-group"><label class="lbl">점검일자</label><input type="date" id="nInspDate"></div>
             <div class="form-group"><label class="lbl">점검유형</label><select id="nInspType"><option>정기점검</option><option>비정기점검</option><option>법정점검</option></select></div>
-            <div class="form-group"><label class="lbl">점검분류</label><select id="nInspCat"><option>소방설비</option><option>전기설비</option><option>공조설비</option><option>승강기</option><option>급배수</option><option>가스설비</option><option>보안설비</option><option>건축/구조</option></select></div>
+            <div class="form-group"><label class="lbl">점검분류</label><select id="nInspCat"></select></div>
           </div>
           <div class="form-grid col3">
             <div class="form-group"><label class="lbl">점검항목</label><input type="text" id="nInspItem" placeholder="예) 소화기 점검"></div>
@@ -1943,6 +1946,12 @@ select.ed-in{padding:4px 2px}
 .ed-del:hover{background:#fdecec}
 .ed-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .ed-hint{font-size:12px;color:var(--gray3)}
+#catMgr{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:center;justify-content:center}
+.cm-box{background:#fff;border-radius:12px;padding:22px 24px;width:min(520px,92vw);max-height:84vh;overflow:auto;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+.cm-box h3{margin:0 0 6px;color:#1F4E79;font-size:16px}
+.cm-box p{font-size:12px;color:#6b7280;margin:0 0 12px;line-height:1.5}
+.cm-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cm-cnt{font-size:11px;color:#6b7280;white-space:nowrap;min-width:54px}
 .ed-empty{text-align:center;color:#9CA3AF;padding:16px!important}
 .ed-no{color:var(--gray3);font-size:12px;text-align:center}
 .tbl-wrap{overflow-x:auto}
@@ -2014,6 +2023,8 @@ function edNormalize(){
   DATA._custom=DATA._custom||{};
   if(!DATA.contacts) DATA.contacts=JSON.parse(JSON.stringify(COMPANY_DEFAULT.contacts));
   ['facilities','inspections','repairs','complaints','costs','vendors'].forEach(function(k){ if(!Array.isArray(DATA[k])) DATA[k]=[]; });
+  if(!Array.isArray(DATA.catList)||!DATA.catList.length) DATA.catList=OPT.facCat.slice();
+  ['facilities','inspections'].forEach(function(k){ DATA[k].forEach(function(r){ if(r.cat&&DATA.catList.indexOf(r.cat)<0) DATA.catList.push(r.cat); }); });
   // 예전 데이터(7개월)도 12개월로 맞춤
   (DATA.costs||[]).forEach(function(c){ c.m=(c.m||[]).slice(0,12); while(c.m.length<12) c.m.push(0); c.budget=Number(c.budget)||0; });
 }
@@ -2071,13 +2082,13 @@ function ddInfo(r){
 
 // ── 표 정의 ─────────────────────────────────────────────
 var ET={
-  facilities:{tbody:'facilityTbl',label:'설비',no:true,
-    cols:[{k:'name',l:'설비명',w:150,req:1},{k:'cat',l:'분류',t:'sel',o:OPT.facCat},{k:'loc',l:'설치위치',w:100},{k:'life',l:'내용연수(년)',t:'num',w:56},
+  facilities:{tbody:'facilityTbl',label:'설비',no:true,suggest:'name',
+    cols:[{k:'name',l:'설비명',w:150,req:1},{k:'cat',l:'분류',t:'cat'},{k:'loc',l:'설치위치',w:100},{k:'life',l:'내용연수(년)',t:'num',w:56},
           {k:'nextReplace',l:'교체예정(년-월)',w:84,ph:'2030-01'},{k:'status',l:'상태',t:'sel',o:OPT.facStatus},{k:'vendor',l:'담당업체',w:110}],
     blank:function(){return {name:'새 설비',cat:'기타',loc:'',life:0,nextReplace:'',status:'정상',vendor:''};},
     extra:{l:'관리',html:function(r,i){return '<button class="btn btn-secondary btn-sm" onclick="edAI('+i+')">AI분석</button>';}}},
-  inspections:{tbody:'inspectTbl',label:'점검이력',no:true,top:true,
-    cols:[{k:'date',l:'점검일자',t:'date'},{k:'type',l:'유형',t:'sel',o:OPT.inspType},{k:'cat',l:'분류',t:'sel',o:OPT.facCat},{k:'item',l:'점검항목',w:140,req:1},
+  inspections:{tbody:'inspectTbl',label:'점검이력',no:true,top:true,suggest:'item',
+    cols:[{k:'date',l:'점검일자',t:'date'},{k:'type',l:'유형',t:'sel',o:OPT.inspType},{k:'cat',l:'분류',t:'cat'},{k:'item',l:'점검항목',w:140,req:1},
           {k:'loc',l:'위치',w:90},{k:'person',l:'점검자',w:80},{k:'org',l:'점검기관',w:90},{k:'result',l:'결과',t:'sel',o:OPT.inspResult},
           {k:'action',l:'조치사항',w:160},{k:'next',l:'다음점검',t:'date'}],
     blank:function(){return {date:todayStr(),type:'정기점검',cat:'기타',item:'',loc:'',person:'',org:'자체',result:'양호',action:'',next:''};}},
@@ -2145,6 +2156,7 @@ function edCell(c,row){
     if(v!==''&&!opts.some(function(o){return o[0]===v;})) opts.push([v,v]);
     return '<select class="ed-in" '+at+'>'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';
   }
+  if(c.t==='cat') return '<select class="ed-in" '+at+' data-prev="'+esc(v)+'">'+edCatOptions(v)+'</select>';
   if(c.t==='date') return '<input type="date" class="ed-in" '+at+' value="'+esc(v)+'">';
   if(c.t==='num') return '<input type="text" inputmode="numeric" class="ed-in" '+at+' style="'+st+'text-align:right" value="'+esc(v)+'">';
   return '<input type="text" class="ed-in" '+at+' style="'+st+'" value="'+esc(v)+'"'+(c.ph?' placeholder="'+esc(c.ph)+'"':'')+'>';
@@ -2198,7 +2210,7 @@ function edRead(key){
 function edAdd(key){
   var sp=ET[key], rows=edRead(key)||edRows(key).slice();
   var nr=sp.blank(); if(sp.top) rows.unshift(nr); else rows.push(nr);
-  edRenderRows(key,rows); __dirty[key]=true;
+  edRenderRows(key,rows); __dirty[key]=true; edCatList();
   var tr=edTable(key).querySelector('tr[data-i="'+(sp.top?0:rows.length-1)+'"]'); var f=tr&&tr.querySelector('input,select');
   if(f){ try{ f.focus(); if(f.select) f.select(); }catch(e){} }
 }
@@ -2211,6 +2223,12 @@ document.addEventListener('input',function(ev){
   var table=ev.target.closest&&ev.target.closest('table[data-edkey]'); if(!table) return;
   var key=table.getAttribute('data-edkey'); __dirty[key]=true;
   var sp=ET[key], tr=ev.target.closest('tr[data-i]'); if(!tr) return;
+  var dk=ev.target.getAttribute&&ev.target.getAttribute('data-k');
+  if(dk==='cat'){ ev.target.dataset.auto=''; }
+  else if(sp.suggest&&dk===sp.suggest){
+    var ci=tr.querySelector('[data-k="cat"]');
+    if(ci&&(!ci.value||ci.value==='기타'||ci.dataset.auto==='1')){ var sg=edSuggestCat(ev.target.value,tr); if(sg&&[].some.call(ci.options,function(o){return o.value===sg;})){ ci.value=sg; ci.dataset.prev=sg; ci.dataset.auto='1'; } }
+  }
   var calc=sp.cols.filter(function(c){return c.calc;}); if(!calc.length) return;
   var row=edReadRow(key,tr);
   calc.forEach(function(c){ var td=tr.querySelector('td[data-c="'+c.k+'"]'); if(td) td.innerHTML=c.calc(row); });
@@ -2251,6 +2269,89 @@ function edRepTotal(){
 }
 function edAI(i){ var f=(edRead('facilities')||[])[i]; if(f) aiEquipDetail(f.name,f.cat,f.status); }
 function edReply(i){ var c=(edRead('complaints')||[])[i]; if(c) aiComplaintReplyDirect(c.content,c.type,c.person); }
+
+
+// ── 분류: 한 번 등록해 저장해 두고 목록에서 선택 ─────────────────────
+var CAT_KEYWORDS=[
+  ['소방설비',['소화','스프링클러','소방','수신기','감지기','방화','비상방송','유도등','소화전']],
+  ['승강기',['승강기','엘리베이터','에스컬레이터','리프트']],
+  ['전기설비',['변압기','수배전','배전반','분전반','UPS','발전기','차단기','MCC','전기','조명','콘센트','축전지','접지']],
+  ['공조설비',['냉각탑','냉온수기','보일러','공조기','칠러','송풍기','냉동기','냉방','난방','에어컨','환기','팬코일','항온']],
+  ['급배수',['펌프','급수','배수','오수','오배수','집수정','물탱크','저수조','정화조','수조']],
+  ['보안설비',['CCTV','출입통제','방범','카메라','보안']],
+  ['가스설비',['가스','LNG','LPG']],
+  ['주차설비',['주차']],
+  ['건축',['옥상','방수','외벽','도장','지붕','창호','천장','바닥']]
+];
+function edCatItems(){ return (DATA.catList||[]).slice(); }
+function edCatOptions(cur){
+  var list=edCatItems(); cur=String(cur==null?'':cur);
+  var h=list.map(function(c){return '<option value="'+esc(c)+'"'+(c===cur?' selected':'')+'>'+esc(c)+'</option>';}).join('');
+  if(cur&&list.indexOf(cur)<0) h+='<option value="'+esc(cur)+'" selected>'+esc(cur)+'</option>';
+  return h+'<option value="__new__">＋ 새 분류 추가…</option>';
+}
+function edRefreshCatSelects(){
+  [].slice.call(document.querySelectorAll('select[data-k="cat"],#nInspCat')).forEach(function(sel){
+    var v=sel.value==='__new__'?(sel.dataset.prev||''):sel.value;
+    sel.innerHTML=edCatOptions(v); if(v) sel.value=v; else if(sel.options.length) sel.selectedIndex=0;
+    sel.dataset.prev=sel.value;
+  });
+}
+function edCatList(){ edRefreshCatSelects(); }
+function edSuggestCat(name,tr){
+  name=String(name||'').trim(); if(!name) return '';
+  var first=name.split(/[\s(（]/)[0];
+  if(first.length>=2){   // 같은 이름으로 이미 분류한 설비가 있으면 그 분류를 따라감
+    var cand=[];
+    (DATA.facilities||[]).forEach(function(f){ cand.push([f.name,f.cat]); });
+    [].slice.call(document.querySelectorAll('#facilityTbl tr[data-i]')).forEach(function(r){ if(r!==tr){ var n=r.querySelector('[data-k="name"]'), c=r.querySelector('[data-k="cat"]'); if(n&&c) cand.push([n.value,c.value]); } });
+    for(var i=0;i<cand.length;i++){ var n=String(cand[i][0]||''), c=String(cand[i][1]||''); if(c&&c!=='기타'&&c!=='__new__'&&n.split(/[\s(（]/)[0]===first) return c; }
+  }
+  for(var k=0;k<CAT_KEYWORDS.length;k++){ for(var j=0;j<CAT_KEYWORDS[k][1].length;j++){ if(name.toUpperCase().indexOf(CAT_KEYWORDS[k][1][j].toUpperCase())>=0) return CAT_KEYWORDS[k][0]; } }
+  return '';
+}
+// 분류 선택 칸에서 '＋ 새 분류 추가…'를 고르면: 이름 입력 → 목록에 저장 → 바로 선택
+document.addEventListener('focusin',function(ev){ var t=ev.target; if(t&&t.tagName==='SELECT'&&(t.getAttribute('data-k')==='cat'||t.id==='nInspCat')&&t.value!=='__new__') t.dataset.prev=t.value; });
+document.addEventListener('change',function(ev){
+  var t=ev.target; if(!t||t.tagName!=='SELECT'||!(t.getAttribute('data-k')==='cat'||t.id==='nInspCat')) return;
+  if(t.value!=='__new__'){ t.dataset.prev=t.value; return; }
+  var prev=t.dataset.prev||'';
+  var n=prompt('추가할 분류 이름을 입력하세요.\n(예: 경마장 특수설비)'); n=(n||'').trim();
+  if(!n){ t.value=prev; return; }
+  if(DATA.catList.indexOf(n)<0){ DATA.catList.push(n); persistDash(); }
+  edRefreshCatSelects(); t.value=n; t.dataset.prev=n;
+});
+
+// ── 분류 목록 관리 (이름 바꾸기 · 삭제 · 추가) ─────────────────────────
+function cmCount(n){ var c=0; ['facilities','inspections'].forEach(function(k){ (DATA[k]||[]).forEach(function(r){ if(r.cat===n) c++; }); }); return c; }
+function cmRow(name){
+  return '<div class="cm-row" data-orig="'+esc(name)+'"><input type="text" class="ed-in" value="'+esc(name)+'" placeholder="새 분류 이름"><span class="cm-cnt">'+(name?('사용 '+cmCount(name)+'건'):'새 분류')+'</span><button class="ed-del" onclick="this.parentNode.remove()">삭제</button></div>';
+}
+function edCatManage(){
+  var old=document.getElementById('catMgr'); if(old) old.remove();
+  var ov=document.createElement('div'); ov.id='catMgr'; ov.setAttribute('data-noorg','1');
+  ov.innerHTML='<div class="cm-box"><h3>🏷 분류 목록 관리</h3><p>여기에 등록한 분류가 시설현황·점검이력의 <b>분류 선택 목록</b>에 나타납니다. 이름을 고치면 이미 입력된 설비·점검이력도 함께 바뀌고, 삭제한 분류를 쓰던 항목은 「기타」가 됩니다.</p><div id="cmRows">'+edCatItems().map(cmRow).join('')+'</div><div class="btn-row" style="margin-top:12px"><button class="btn btn-secondary btn-sm" onclick="cmAdd()">＋ 분류 추가</button><button class="btn btn-success btn-sm" onclick="cmSave()">💾 저장</button><button class="btn btn-secondary btn-sm" onclick="cmClose()">닫기</button></div></div>';
+  document.body.appendChild(ov);
+}
+function cmAdd(){ var box=document.getElementById('cmRows'); var d=document.createElement('div'); d.innerHTML=cmRow(''); box.appendChild(d.firstChild); var i=box.querySelectorAll('input'); i[i.length-1].focus(); }
+function cmClose(){ var o=document.getElementById('catMgr'); if(o) o.remove(); }
+function cmSave(){
+  var rows=[].slice.call(document.querySelectorAll('#cmRows .cm-row')).map(function(r){return {orig:r.getAttribute('data-orig'),name:r.querySelector('input').value.trim()};});
+  var names=[]; rows.forEach(function(r){ if(r.name&&names.indexOf(r.name)<0) names.push(r.name); });
+  if(!names.length){ alert('분류가 하나 이상 있어야 합니다.'); return; }
+  var ren={}, kept={}; rows.forEach(function(r){ if(r.orig&&r.name){ kept[r.orig]=1; if(r.name!==r.orig) ren[r.orig]=r.name; } });
+  var removed=edCatItems().filter(function(c){ return !kept[c]; });
+  var fallback=names.indexOf('기타')>=0?'기타':null; if(!fallback&&removed.length){ names.push('기타'); fallback='기타'; }
+  var moved=0, renamed=0;
+  ['facilities','inspections'].forEach(function(k){ (DATA[k]||[]).forEach(function(r){
+    if(ren[r.cat]){ r.cat=ren[r.cat]; renamed++; } else if(removed.indexOf(r.cat)>=0){ r.cat=fallback; moved++; } }); });
+  [].slice.call(document.querySelectorAll('table[data-edkey] select[data-k="cat"]')).forEach(function(e){ var v=e.value;
+    if(ren[v]) e.value=ren[v]; else if(removed.indexOf(v)>=0) e.value=fallback; });
+  DATA.catList=names; var ok=persistDash();
+  [].slice.call(document.querySelectorAll('table[data-edkey] select[data-k="cat"]')).forEach(function(e){ e.dataset.prev=e.value; });
+  edRefreshCatSelects(); cmClose(); renderAll();
+  alert(ok?'✅ 분류 목록을 저장했습니다.'+(renamed?'\n이름이 바뀐 항목 '+renamed+'건':'')+(moved?'\n「기타」로 옮긴 항목 '+moved+'건':''):FAIL_MSG);
+}
 
 // 기존 render 함수를 편집형으로 교체
 function renderFacility(){ edRender('facilities'); var h=document.querySelector('#page-facility .card-header'); if(h) h.textContent='주요 설비 목록 ('+(DATA.facilities||[]).length+'개)'; }
@@ -2387,7 +2488,7 @@ function renderFacilityStatus(){
 }
 function renderAll(){
   renderFacility(); renderInspect(); renderRepair(); renderSafety(); renderComplaint(); renderCost(); renderSchedule(); renderVendor();
-  renderCostBars(); renderStatBars(); renderFacilityStatus(); renderHome();
+  renderCostBars(); renderStatBars(); renderFacilityStatus(); renderHome(); edCatList();
   setTimeout(function(){ try{ syncAll(); }catch(e){ console.error(e); } },50);
 }
 // 다른 화면(연간점검계획)에서 저장되면: 입력 중인 표는 건드리지 않고 나머지만 갱신
@@ -2464,12 +2565,13 @@ edInitData();
 (function(){
   // 각 화면 위쪽에 추가/저장 막대를 붙임
   var bars={facilities:'facility',inspections:'inspList',repairs:'repList',complaints:'cmpList',costs:'page-cost',vendors:'page-vendor',legal:'page-safety'};
-  var hints={facilities:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',inspections:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요. (새 점검은 [신규 등록] 탭에서도 입력할 수 있습니다)',repairs:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',complaints:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',costs:'예산과 월별 집행액을 입력한 뒤 [저장 및 반영]을 누르세요.',vendors:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',legal:'이 표는 <b>연간점검계획의 법정점검 현황과 같은 데이터</b>입니다. 여기서 고치면 연간점검계획·경보·KPI에 모두 반영됩니다.'};
+  var hints={facilities:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요. <b>분류</b>는 목록에서 선택하고, 목록에 없으면 선택 칸 맨 아래 <b>＋ 새 분류 추가…</b> 또는 [🏷 분류 목록 관리]에서 등록해 저장합니다. 설비명을 입력하면 분류가 자동 추천됩니다.',inspections:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요. (새 점검은 [신규 등록] 탭에서도 입력할 수 있습니다)',repairs:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',complaints:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',costs:'예산과 월별 집행액을 입력한 뒤 [저장 및 반영]을 누르세요.',vendors:'표의 칸을 직접 고친 뒤 [저장 및 반영]을 누르세요.',legal:'이 표는 <b>연간점검계획의 법정점검 현황과 같은 데이터</b>입니다. 여기서 고치면 연간점검계획·경보·KPI에 모두 반영됩니다.'};
   Object.keys(bars).forEach(function(key){
     var tb=document.getElementById(ET[key].tbody); if(!tb) return;
     var card=tb.closest('.card'); if(!card) return;
     var bar=document.createElement('div'); bar.className='ed-bar';
     bar.innerHTML='<button class="btn btn-primary btn-sm" onclick="edAdd(\''+key+'\')">＋ 추가</button><button class="btn btn-success btn-sm" onclick="edSave(\''+key+'\')">💾 저장 및 반영</button><span class="ed-hint">'+hints[key]+'</span>';
+    if(key==='facilities'){ var rb=document.createElement('button'); rb.className='btn btn-secondary btn-sm'; rb.textContent='🏷 분류 목록 관리'; rb.onclick=edCatManage; bar.insertBefore(rb,bar.querySelector('.ed-hint')); }
     card.parentNode.insertBefore(bar,card);
   });
   // 업체 화면의 긴급연락처 표
@@ -2477,6 +2579,7 @@ edInitData();
     bar2.innerHTML='<button class="btn btn-primary btn-sm" onclick="edAdd(\'contacts\')">＋ 추가</button><button class="btn btn-success btn-sm" onclick="edSave(\'contacts\')">💾 저장</button>'; card.querySelector('.card-body').appendChild(bar2); }
 })();
 document.addEventListener('DOMContentLoaded',function(){
+  edRefreshCatSelects();
   if(!dashStorageUsable()){ window.__dashOK=false; showDashWarn(); }
   updateDashStat();
 });
