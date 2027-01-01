@@ -23264,15 +23264,30 @@ body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;background:#eef2f7;f
       <span id="genIcon2">📋</span>
       <span id="genTxt2">한글(HWP) 3종 문서 생성</span>
     </button>
+    <button class="btn-gen" id="genBtn3" onclick="generateExcel()" style="background:#1d6f42">
+      <span>📊</span><span>Excel 3종 문서 생성</span>
+    </button>
   </div>
 
 </div>
 
+<style>
+.pv-tools{margin:3px 0 8px;display:flex;gap:6px}
+.pv-tools button{border:1px solid #9fb6cf;background:#f3f8fd;color:#1f4e79;border-radius:5px;padding:3px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+.pv-tools button:hover{background:#e3effa}
+.preview-paper [contenteditable=true]{outline:none}
+.preview-paper [contenteditable=true]:hover{background:rgba(255,235,59,.2)}
+.preview-paper [contenteditable=true]:focus{background:#fff9c4;box-shadow:inset 0 0 0 1px #f0b400}
+@media print{.pv-tools,.preview-paper .hint{display:none!important}}
+</style>
 <div class="preview-layer" id="previewLayer">
   <div class="preview-toolbar">
     <strong>📑 안전서류 3종 미리보기</strong><span class="pv-note">공정별 최신 위험요인 데이터 적용본</span>
-    <span class="pv-note">문서 안의 글자를 클릭해 직접 수정하세요. 수정 후 저장하고 출력할 수 있습니다.</span>
+    <span class="pv-note">문서의 모든 글자를 클릭해 직접 수정하세요. 표 아래 [행 추가·삭제]도 가능합니다. 수정한 내용은 아래 버튼으로 파일 저장·출력합니다.</span>
     <button class="pv-save" onclick="saveDocumentPreview()">💾 수정내용 저장</button>
+    <button class="pv-save" style="background:#1d6f42" onclick="pvExport('xlsx')">📊 Excel 수정본 저장</button>
+    <button class="pv-save" style="background:#2b5797" onclick="pvExport('docx')">📄 Word 수정본 저장</button>
+    <button class="pv-save" style="background:#00558A" onclick="pvExport('hwp')">📋 한글 수정본 저장</button>
     <button class="pv-print" onclick="printDocumentPreview()">🖨 저장 후 출력</button>
     <button class="pv-close" onclick="closeDocumentPreview()">닫기</button>
   </div>
@@ -24494,33 +24509,296 @@ fillTaskSelect();
 (function(){ const y = document.getElementById('wType'); if(y) y.addEventListener('change', onTypeChange); })();
 
 
-// ── 3종 문서 미리보기·직접 수정·저장·출력 ───────────────
+// ── 3종 문서 미리보기 · 직접 수정 · 저장 · 출력 · Excel/Word/한글 내보내기 ──────────
 function pvEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pvCell(v,edit=true){return '<td'+(edit?' contenteditable="true" spellcheck="false"':'')+'>'+pvEsc(v).replace(/\n/g,'<br>')+'</td>';}
-function pvTable(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+pvEsc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>pvCell(x)).join('')+'</tr>').join('')+'</tbody></table>';}
-function pvPaper(title,body){return '<section class="preview-paper" contenteditable="false"><div class="hint">※ 노란색 영역 및 문서 내용을 클릭하여 수정할 수 있습니다.</div><h2>'+title+'</h2>'+body+'</section>';}
-function openDocumentPreview(){
- const name=document.getElementById('wName').value.trim(); if(!name){alert('작업명을 먼저 입력하거나 빠른 작업을 선택하세요.');return;}
- const date=document.getElementById('wDate').value||localToday(), place=document.getElementById('wPlace').value||'작업장소', vendor=document.getElementById('wVendor').value||'협력업체', period=document.getElementById('wPeriod').value||'1일', type=document.getElementById('wType').value, note=document.getElementById('wNote').value, org=document.getElementById('sOrg').value, leader=document.getElementById('sLeader').value, elec=document.getElementById('sElec').value, p1=document.getElementById('sP1').value, p2=document.getElementById('sP2').value;
- const tid=resolveSelectedTaskId(); const ds=date.replace(/-/g,'.'); const dk=date;
- const set=getDocSet(tid,type), risks=set.risks||[], tbm=set.tbm||{}, task=set.task||{}; const checks=checkRowsFor(tbm); const ex=tbm.extra||getTbmExtra(tid,type);
- const riskRows=risks.map((r,i)=>[i+1,r.s,r.r,'가능성 '+r.a+' / 중대성 '+r.b+' / 위험도 '+r.c,r.m,'가능성 '+r.d+' / 중대성 '+r.e+' / 위험도 '+r.f]);
- const tbmRows=(tbm.risks||[]).map((r,i)=>[i+1,r,(tbm.counters||[])[i]||'','□ 예  □ 아니오']);
- const checkHtml=pvTable(['작업 전 점검항목','점검결과','비고'],checks);
- const riskHtml=pvTable(['No','작업단계','위험요인','개선 전 위험도','감소대책','개선 후 위험도'],riskRows);
- const tbmHtml=pvTable(['No','잠재위험요인','안전조치 및 확인사항','확인'],tbmRows);
- const reportRows=[['작업일시',dk+' / 09:00~완료 시까지 ('+period+')','작업장소',org+' '+place],['작업명',name,'작업업체·인원',vendor+' / '+leader+', '+p1+', '+p2],['작업근거',note||'시설 정기 유지보수 계획 및 현장 점검 결과','작업분류',type]];
- const docs=[];
- docs.push(pvPaper('위 험 성 평 가 표','<p class="meta">'+pvEsc(org)+'　|　평가일자 '+pvEsc(ds)+'　|　평가자 '+pvEsc(leader)+'</p><h3>1. 작업 기본정보</h3>'+pvTable(['항목','내용','항목','내용'],[['작업명',name,'작업장소',place],['작업분류',type,'작업인원',vendor+' / '+period],['평가구분','수시평가','평가자',leader+' (반장)'],['평가근거',ex.law,'평가방법','가능성 × 중대성 = 위험도']])+'<h3>2. 공정별 위험요인 및 감소대책</h3>'+riskHtml+'<h3>3. 중점관리 및 추가 확인사항</h3><div class="editable-block" contenteditable="true">'+pvEsc(specialLines(tbm,note).join('\n')).replace(/\n/g,'<br>')+'</div>'));
- docs.push(pvPaper('T B M 일 지','<p class="meta">'+pvEsc(org)+'　|　작업명 '+pvEsc(name)+'　|　장소 '+pvEsc(place)+'　|　일자 '+pvEsc(ds)+'</p><h3>1. 작업 전 잠재위험요인 및 안전조치 확인</h3>'+tbmHtml+'<h3>2. 중점관리 위험요인</h3><div class="editable-block" contenteditable="true"><b>중점 위험:</b> '+pvEsc(tbm.center||'현장 위험요인 확인')+'<br><b>중점 대책:</b><br>'+pvEsc(tbm.counter||'작업 전 안전조치 확인') .replace(/\n/g,'<br>')+'</div><h3>3. TBM 5대 항목 확인 (③ 보호구·사전조치 / ④ 작업지휘·허가 / ⑤ 비상대응·중지)</h3>'+pvTable(['항목','확인 내용','확인'],[['③ 보호구·사전조치',ex.ppe,'□ 예  □ 아니오'],['④ 작업지휘·허가',ex.cmd,'□ 예  □ 아니오'],['⑤ 비상대응·중지',ex.emg,'□ 예  □ 아니오']])+'<h3>4. 작업 종료 후 미팅 및 추가 조치</h3><div class="editable-block" contenteditable="true">'+pvEsc(tbm.end||'작업 결과 및 잔여 위험 확인').replace(/\n/g,'<br>')+'</div><h3>5. 참석자 확인</h3>'+pvTable(['구분','성명','확인','구분','성명','확인'],[['반장',leader,'서명','전기안전관리자',elec,'서명'],['기계안전관리자',p1,'서명','건축영선안전관리자',p2,'서명']]) ));
- docs.push(pvPaper('작 업 완 료 보 고 서','<p class="meta">'+pvEsc(org)+'　|　'+pvEsc(place)+'</p><h3>1. 작업 개요</h3>'+pvTable(['항목','내용','항목','내용'],[['작업일시',dk+' / '+period,'작업명',name],['작업장소',place,'작업업체',vendor],['작업인원',leader+', '+p1+', '+p2,'작업근거',note||'시설 유지보수 계획 및 현장 점검 결과']])+'<h3>2. 작업 전 점검 내용</h3>'+checkHtml+'<h3>3. 작업 수행 및 완료 확인</h3><div class="editable-block" contenteditable="true">'+pvEsc((task.end||tbm.end||'작업 완료 후 상태 확인')+'\n① 작업 전 TBM 실시 및 위험성평가 공유\n② 작업별 안전조치 및 보호구 착용 확인\n③ '+name+' 수행\n④ 작업 결과 및 설비 정상 작동 확인\n⑤ 공구·자재 회수 및 작업구역 정리정돈').replace(/\n/g,'<br>')+'</div><h3>4. 작업 전·후 사진 및 특이사항</h3>'+pvTable(['구분','작업 전','작업 후'],[['현장 사진','[사진 첨부 영역]','[사진 첨부 영역]'],['설비 상태','[사진 첨부 영역]','[사진 첨부 영역]']])+'<div class="editable-block" contenteditable="true">특이사항 및 종합의견: 작업 결과, 잔여 위험요인, 후속 조치사항을 기록하세요.</div><h3>5. 결재</h3>'+pvTable(['작성','검토','승인'],[[vendor+' / '+leader,'시설 담당자','시설팀장'],['서명','서명','서명']]) ));
- const root=document.getElementById('previewDocuments'); root.innerHTML=docs.join('');
- const saved=localStorage.getItem('safety3_preview_v5_'+(tid||type)+'_'+name); if(saved && confirm('이번 수정본에서 저장한 미리보기 내용이 있습니다. 불러올까요?')) root.innerHTML=saved;
- document.getElementById('previewLayer').classList.add('on'); document.body.style.overflow='hidden';
+function pvTable(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th contenteditable="true" spellcheck="false">'+pvEsc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>pvCell(x)).join('')+'</tr>').join('')+'</tbody></table>'
+  +'<div class="pv-tools"><button type="button" onclick="pvAddRow(this)">＋ 행 추가</button><button type="button" onclick="pvDelRow(this)">－ 선택한 행 삭제</button></div>';}
+
+// 입력값 → 문서 내용(모델): 미리보기·엑셀이 같은 내용을 씁니다
+function pvInputs(){
+  const g=id=>document.getElementById(id);
+  const name=g('wName').value.trim();
+  const date=g('wDate').value||localToday();
+  return {name:name,date:date,place:g('wPlace').value||'작업장소',vendor:g('wVendor').value||'협력업체',period:g('wPeriod').value||'1일',type:g('wType').value,note:g('wNote').value,
+    org:g('sOrg').value,leader:g('sLeader').value,elec:g('sElec').value,p1:g('sP1').value,p2:g('sP2').value,tid:resolveSelectedTaskId()};
 }
-function saveDocumentPreview(){const root=document.getElementById('previewDocuments');if(!root||!root.innerHTML)return;const tid=resolveSelectedTaskId()||document.getElementById('wType').value;const name=document.getElementById('wName').value.trim();localStorage.setItem('safety3_preview_v5_'+tid+'_'+name,root.innerHTML);alert('수정한 3종 문서를 이 브라우저에 저장했습니다. 같은 작업을 다시 미리보기하면 저장본을 불러올 수 있습니다.');}
-function printDocumentPreview(){saveDocumentPreview();window.print();}
+function buildDocModels(I){
+  const {name,date,place,vendor,period,type,note,org,leader,elec,p1,p2,tid}=I; const ds=date.replace(/-/g,'.'), dk=date;
+  const set=getDocSet(tid,type), risks=set.risks||[], tbm=set.tbm||{}, task=set.task||{}; const checks=checkRowsFor(tbm); const ex=tbm.extra||getTbmExtra(tid,type);
+  const riskRows=risks.map((r,i)=>[String(i+1),r.s,r.r,'가능성 '+r.a+' / 중대성 '+r.b+' / 위험도 '+r.c,r.m,'가능성 '+r.d+' / 중대성 '+r.e+' / 위험도 '+r.f]);
+  const tbmRows=(tbm.risks||[]).map((r,i)=>[String(i+1),r,(tbm.counters||[])[i]||'','□ 예  □ 아니오']);
+  return [
+    {key:'risk',sheet:'위험성평가표',title:'위 험 성 평 가 표',meta:org+'　|　평가일자 '+ds+'　|　평가자 '+leader,sections:[
+      {h:'1. 작업 기본정보',type:'table',headers:['항목','내용','항목','내용'],rows:[['작업명',name,'작업장소',place],['작업분류',type,'작업인원',vendor+' / '+period],['평가구분','수시평가','평가자',leader+' (반장)'],['평가근거',ex.law,'평가방법','가능성 × 중대성 = 위험도']]},
+      {h:'2. 공정별 위험요인 및 감소대책',type:'table',headers:['No','작업단계','위험요인','개선 전 위험도','감소대책','개선 후 위험도'],rows:riskRows},
+      {h:'3. 중점관리 및 추가 확인사항',type:'text',text:specialLines(tbm,note).join('\n')}]},
+    {key:'tbm',sheet:'TBM일지',title:'T B M 일 지',meta:org+'　|　작업명 '+name+'　|　장소 '+place+'　|　일자 '+ds,sections:[
+      {h:'1. 작업 전 잠재위험요인 및 안전조치 확인',type:'table',headers:['No','잠재위험요인','안전조치 및 확인사항','확인'],rows:tbmRows},
+      {h:'2. 중점관리 위험요인',type:'text',text:'중점 위험: '+(tbm.center||'현장 위험요인 확인')+'\n중점 대책:\n'+(tbm.counter||'작업 전 안전조치 확인')},
+      {h:'3. TBM 5대 항목 확인 (③ 보호구·사전조치 / ④ 작업지휘·허가 / ⑤ 비상대응·중지)',type:'table',headers:['항목','확인 내용','확인'],rows:[['③ 보호구·사전조치',ex.ppe,'□ 예  □ 아니오'],['④ 작업지휘·허가',ex.cmd,'□ 예  □ 아니오'],['⑤ 비상대응·중지',ex.emg,'□ 예  □ 아니오']]},
+      {h:'4. 작업 종료 후 미팅 및 추가 조치',type:'text',text:tbm.end||'작업 결과 및 잔여 위험 확인'},
+      {h:'5. 참석자 확인',type:'table',headers:['구분','성명','확인','구분','성명','확인'],rows:[['반장',leader,'서명','전기안전관리자',elec,'서명'],['기계안전관리자',p1,'서명','건축영선안전관리자',p2,'서명']]}]},
+    {key:'report',sheet:'작업완료보고서',title:'작 업 완 료 보 고 서',meta:org+'　|　'+place,sections:[
+      {h:'1. 작업 개요',type:'table',headers:['항목','내용','항목','내용'],rows:[['작업일시',dk+' / '+period,'작업명',name],['작업장소',place,'작업업체',vendor],['작업인원',leader+', '+p1+', '+p2,'작업근거',note||'시설 유지보수 계획 및 현장 점검 결과']]},
+      {h:'2. 작업 전 점검 내용',type:'table',headers:['작업 전 점검항목','점검결과','비고'],rows:checks},
+      {h:'3. 작업 수행 및 완료 확인',type:'text',text:(task.end||tbm.end||'작업 완료 후 상태 확인')+'\n① 작업 전 TBM 실시 및 위험성평가 공유\n② 작업별 안전조치 및 보호구 착용 확인\n③ '+name+' 수행\n④ 작업 결과 및 설비 정상 작동 확인\n⑤ 공구·자재 회수 및 작업구역 정리정돈'},
+      {h:'4. 작업 전·후 사진 및 특이사항',type:'table',headers:['구분','작업 전','작업 후'],rows:[['현장 사진','[사진 첨부 영역]','[사진 첨부 영역]'],['설비 상태','[사진 첨부 영역]','[사진 첨부 영역]']]},
+      {h:null,type:'text',text:'특이사항 및 종합의견: 작업 결과, 잔여 위험요인, 후속 조치사항을 기록하세요.'},
+      {h:'5. 결재',type:'table',headers:['작성','검토','승인'],rows:[[vendor+' / '+leader,'시설 담당자','시설팀장'],['서명','서명','서명']]}]}
+  ];
+}
+function pvRenderText(t){ return pvEsc(t).replace(/\n/g,'<br>').replace(/(^|<br>)(중점 위험:|중점 대책:)/g,'$1<b>$2</b>'); }
+function pvRenderDoc(d){
+  let h='<section class="preview-paper" contenteditable="false" data-doc="'+d.key+'" data-sheet="'+pvEsc(d.sheet)+'"><div class="hint">※ 문서의 모든 글자(제목·표·내용)를 클릭해 수정할 수 있습니다. 표 아래 [행 추가]·[행 삭제]로 줄을 늘리고 줄일 수 있습니다.</div>'
+    +'<h2 contenteditable="true" spellcheck="false">'+pvEsc(d.title)+'</h2><p class="meta" contenteditable="true" spellcheck="false">'+pvEsc(d.meta)+'</p>';
+  d.sections.forEach(function(sec){
+    if(sec.h!=null) h+='<h3 contenteditable="true" spellcheck="false">'+pvEsc(sec.h)+'</h3>';
+    if(sec.type==='table') h+=pvTable(sec.headers,sec.rows);
+    else h+='<div class="editable-block" contenteditable="true" spellcheck="false">'+pvRenderText(sec.text)+'</div>';
+  });
+  return h+'</section>';
+}
+function openDocumentPreview(){
+  const I=pvInputs(); if(!I.name){alert('작업명을 먼저 입력하거나 빠른 작업을 선택하세요.');return;}
+  const root=document.getElementById('previewDocuments'); root.innerHTML=buildDocModels(I).map(pvRenderDoc).join('');
+  let saved=null; try{ saved=localStorage.getItem('safety3_preview_v5_'+(I.tid||I.type)+'_'+I.name); }catch(e){}
+  if(saved && confirm('이번 작업에서 저장한 미리보기 수정본이 있습니다. 불러올까요?\n[확인] 저장본 불러오기 / [취소] 새로 만들기')) root.innerHTML=saved;
+  document.getElementById('previewLayer').classList.add('on'); document.body.style.overflow='hidden';
+}
+function saveDocumentPreview(){
+  const root=document.getElementById('previewDocuments');if(!root||!root.innerHTML)return false;
+  const tid=resolveSelectedTaskId()||document.getElementById('wType').value;const name=document.getElementById('wName').value.trim();
+  try{ const k='safety3_preview_v5_'+tid+'_'+name; localStorage.setItem(k,root.innerHTML); if(localStorage.getItem(k)!==root.innerHTML) throw new Error('verify'); }
+  catch(e){ alert('❌ 저장 실패!\n이 화면에서는 브라우저 저장이 막혀 있습니다. 위의 [Excel/Word/한글 수정본 저장] 버튼으로 파일에 보관하세요.'); return false; }
+  alert('✅ 수정한 3종 문서를 이 브라우저에 저장했습니다.\n같은 작업을 다시 미리보기하면 불러올 수 있고, [Excel 3종 생성]에서도 이 수정본을 쓸 수 있습니다.'); return true;
+}
+function printDocumentPreview(){ if(saveDocumentPreview()!==false) window.print(); }
 function closeDocumentPreview(){document.getElementById('previewLayer').classList.remove('on');document.body.style.overflow='';}
+
+// ── 표 행 추가 / 삭제 ──
+function pvTableOf(btn){ const t=btn.closest('.pv-tools'); return t&&t.previousElementSibling; }
+function pvRenumber(table){
+  const first=table.tHead&&table.tHead.rows[0]&&table.tHead.rows[0].cells[0]; if(!first||first.textContent.trim()!=='No') return;
+  [].forEach.call(table.tBodies[0].rows,function(r,i){ if(r.cells[0]) r.cells[0].textContent=String(i+1); });
+}
+function pvAddRow(btn){
+  const table=pvTableOf(btn); if(!table) return; const body=table.tBodies[0], n=table.tHead.rows[0].cells.length;
+  const tr=document.createElement('tr');
+  for(let i=0;i<n;i++){ const td=document.createElement('td'); td.setAttribute('contenteditable','true'); td.setAttribute('spellcheck','false'); tr.appendChild(td); }
+  const last=body.rows[body.rows.length-1];
+  if(last&&last.cells[n-1]&&/예|확인/.test(last.cells[n-1].textContent)&&/□/.test(last.cells[n-1].textContent)) tr.cells[n-1].textContent=last.cells[n-1].textContent;
+  body.appendChild(tr); pvRenumber(table); tr.cells[Math.min(1,n-1)].focus();
+}
+function pvDelRow(btn){
+  const table=pvTableOf(btn); if(!table) return;
+  // 마지막으로 클릭한 칸을 우선 사용, 없으면 현재 커서 위치
+  let td=(window.__pvLastTd&&table.contains(window.__pvLastTd))?window.__pvLastTd:null;
+  if(!td){ const sel=window.getSelection&&window.getSelection();
+    if(sel&&sel.anchorNode){ const el=sel.anchorNode.nodeType===1?sel.anchorNode:sel.anchorNode.parentElement; const c=el&&el.closest&&el.closest('td'); if(c&&table.contains(c)) td=c; } }
+  if(!td){ alert('삭제할 줄의 칸을 먼저 클릭한 뒤 [행 삭제]를 누르세요.'); return; }
+  if(table.tBodies[0].rows.length<=1){ alert('마지막 한 줄은 삭제할 수 없습니다. 내용을 지워서 비워 두세요.'); return; }
+  td.closest('tr').remove(); pvRenumber(table); window.__pvLastTd=null;
+}
+document.addEventListener('focusin',function(ev){ const td=ev.target&&ev.target.closest&&ev.target.closest('#previewDocuments td'); if(td) window.__pvLastTd=td; });
+
+// ── 미리보기(수정본) → 문서 내용 읽기 ──
+function pvText(el){
+  if(!el) return ''; let out='';
+  (function walk(n){ [].forEach.call(n.childNodes,function(c){
+    if(c.nodeType===3) out+=c.nodeValue;
+    else if(c.nodeName==='BR') out+='\n';
+    else { const blk=/^(DIV|P)$/.test(c.nodeName); if(blk&&out&&!/\n$/.test(out)) out+='\n'; walk(c); if(blk&&!/\n$/.test(out)) out+='\n'; }
+  }); })(el);
+  return out.replace(/\u00a0/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n+$/,'').trim();
+}
+function pvReadModel(root){
+  root=root||document.getElementById('previewDocuments'); const docs=[];
+  [].forEach.call(root.querySelectorAll('section.preview-paper'),function(p,idx){
+    const h2=p.querySelector('h2'), meta=p.querySelector('p.meta');
+    const title=pvText(h2), d={key:p.getAttribute('data-doc')||('doc'+idx),sheet:p.getAttribute('data-sheet')||title.replace(/\s/g,''),title:title,meta:meta?pvText(meta):'',sections:[]};
+    let pending=null;
+    [].forEach.call(p.children,function(el){
+      if(el.tagName==='H3') pending=pvText(el);
+      else if(el.tagName==='TABLE'){
+        d.sections.push({h:pending,type:'table',headers:[].map.call(el.tHead?el.tHead.rows[0].cells:[],pvText),rows:[].map.call(el.tBodies[0].rows,function(r){return [].map.call(r.cells,pvText);})}); pending=null; }
+      else if(el.classList&&el.classList.contains('editable-block')){ d.sections.push({h:pending,type:'text',text:pvText(el)}); pending=null; }
+    });
+    docs.push(d);
+  });
+  return docs;
+}
+
+// ── 공통: 글자 폭 계산 / 표 열 너비 ──
+function pvUnits(s){ let u=0; s=String(s||''); for(let i=0;i<s.length;i++){ u+=(s.charCodeAt(i)<128)?1:2; } return u; }
+function pvLongest(t){ return Math.max.apply(null,String(t==null?'':t).split('\n').map(pvUnits).concat([0])); }
+function pvWeights(sec){
+  const n=Math.max(sec.headers.length,...sec.rows.map(r=>r.length),1), w=[];
+  for(let j=0;j<n;j++){ let m=pvLongest(sec.headers[j]); sec.rows.forEach(r=>{ m=Math.max(m,pvLongest(r[j])); }); w.push(Math.max(6,Math.min(m,44))); }
+  return w;
+}
+function pvFileBase(){ const n=(document.getElementById('wName').value.trim()||'작업').replace(/\s/g,'_'), d=document.getElementById('wDate').value||localToday(); return '안전서류_3종_'+n+'_'+d; }
+
+// ── Excel(.xlsx) 만들기 (외부 라이브러리 없이 직접 생성) ──
+function crc32(buf){
+  let t=crc32.t; if(!t){ t=crc32.t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); t[n]=c>>>0; } }
+  let c=0xFFFFFFFF; for(let i=0;i<buf.length;i++) c=t[(c^buf[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0;
+}
+function zipStore(files,mime){
+  const enc=new TextEncoder(), parts=[], central=[]; let offset=0;
+  const now=new Date(), dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1)), dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate());
+  files.forEach(function(f){
+    const name=enc.encode(f.name), data=typeof f.data==='string'?enc.encode(f.data):f.data, crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30)); lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true); lh.setUint16(10,dt,true); lh.setUint16(12,dd,true); lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,name.length,true); lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),name,data);
+    const ch=new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true); ch.setUint16(12,dt,true); ch.setUint16(14,dd,true); ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,name.length,true); ch.setUint32(42,offset,true);
+    central.push(new Uint8Array(ch.buffer),name); offset+=30+name.length+data.length;
+  });
+  const csize=central.reduce((a,b)=>a+b.length,0), end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,csize,true); end.setUint32(16,offset,true);
+  return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:mime});
+}
+function xEsc(s){ return String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function xCol(n){ let s=''; n++; while(n>0){ const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function pvSpans(n,w,cw){   // 열 수가 적은 표는 시트 열을 내용 비율대로 묶어(병합) 균형 있게 배치
+  const N=cw.length; if(n>=N){ const o=[]; for(let j=0;j<N;j++) o.push([j,j]); return o; }
+  const total=cw.reduce((a,b)=>a+b,0), sw=w.reduce((a,b)=>a+b,0)||1, spans=[]; let g=0, acc=0, tgt=0;
+  for(let j=0;j<n;j++){
+    tgt+=w[j]/sw*total; const s=g, remain=n-j-1; let e=s; acc+=cw[s];
+    while(e+1<=N-1-remain && acc+cw[e+1]/2<=tgt){ e++; acc+=cw[e]; }
+    if(j===n-1){ while(e<N-1){ e++; acc+=cw[e]; } }
+    spans.push([s,e]); g=e+1;
+  }
+  return spans;
+}
+function xSheet(d){
+  const tables=d.sections.filter(s=>s.type==='table'); let N=1; tables.forEach(t=>{ N=Math.max(N,t.headers.length,...t.rows.map(r=>r.length)); });
+  const cw=[]; for(let j=0;j<N;j++) cw.push(10);
+  tables.forEach(t=>{ if(Math.max(t.headers.length,...t.rows.map(r=>r.length))<N) return; pvWeights(t).forEach((x,j)=>{ cw[j]=Math.max(cw[j],Math.min(52,Math.round(x*1.05)+2)); }); });
+  { const t0=cw.reduce((a,b)=>a+b,0); if(t0<150){ for(let j=0;j<N;j++) cw[j]=Math.round(cw[j]*150/t0); } }   // 열이 적은 시트도 읽기 좋은 너비로
+  const total=cw.reduce((a,b)=>a+b,0), rows=[], merges=[]; let r=0;
+  const cell=(c,txt,st)=>{ const t=String(txt==null?'':txt);
+    return /^[1-9]\d{0,8}$/.test(t)?'<c r="'+xCol(c)+(r+1)+'" s="'+st+'"><v>'+t+'</v></c>':'<c r="'+xCol(c)+(r+1)+'" s="'+st+'" t="inlineStr"><is><t xml:space="preserve">'+xEsc(t)+'</t></is></c>'; };
+  const blank=(c,st)=>'<c r="'+xCol(c)+(r+1)+'" s="'+st+'"/>';
+  const lines=(txt,width)=>String(txt).split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(pvUnits(l)/Math.max(width-1,4))),0);
+  const push=(cells,ht)=>{ rows.push('<row r="'+(r+1)+'"'+(ht?' ht="'+ht+'" customHeight="1"':'')+'>'+cells+'</row>'); r++; };
+  const wide=(txt,st,ht)=>{ let c=cell(0,txt,st); for(let j=1;j<N;j++) c+=blank(j,st); if(N>1) merges.push('A'+(r+1)+':'+xCol(N-1)+(r+1)); push(c,ht); };
+  const spanned=(vals,spans,styleOf)=>{ let c='', mx=1;
+    spans.forEach(function(sp,j){ const txt=vals[j]==null?'':vals[j], st=styleOf(txt,j); c+=cell(sp[0],txt,st); for(let k=sp[0]+1;k<=sp[1];k++) c+=blank(k,st);
+      if(sp[1]>sp[0]) merges.push(xCol(sp[0])+(r+1)+':'+xCol(sp[1])+(r+1));
+      let wd=0; for(let k=sp[0];k<=sp[1];k++) wd+=cw[k]; mx=Math.max(mx,lines(txt,wd)); });
+    return {c:c,mx:mx}; };
+  wide(d.title,1,32); wide(d.meta,2,20); push('');
+  d.sections.forEach(function(sec){
+    if(sec.h){ wide(sec.h,3,22); }
+    if(sec.type==='table'){
+      const n=Math.max(sec.headers.length,...sec.rows.map(x=>x.length)), spans=pvSpans(n,pvWeights(sec),cw);
+      const hd=spanned(sec.headers.concat(Array(Math.max(0,n-sec.headers.length)).fill('')),spans,()=>4); push(hd.c,Math.max(22,hd.mx*15+8));
+      sec.rows.forEach(function(row){
+        const rr=spanned(row,spans,function(txt,j){ return (pvUnits(txt)<=8&&!/\n/.test(txt)&&(j===0||/^(서명|□|\d)/.test(txt)))?7:5; });
+        push(rr.c,Math.max(22,rr.mx*15+8));
+      });
+    } else {
+      wide(sec.text,6,Math.max(24,lines(sec.text,total)*15+10));
+    }
+    push('');
+  });
+  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>'
+    +cw.map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.join('')+'</sheetData>'
+    +(merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')
+    +'<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  return xml;
+}
+function xlsxBlob(docs){
+  const names=[]; docs.forEach(function(d,i){ let n=String(d.sheet||('문서'+(i+1))).replace(/[\[\]:*?\/\\]/g,'').slice(0,31)||('문서'+(i+1)); let k=n,c=2; while(names.indexOf(k)>=0){ k=n.slice(0,28)+'_'+(c++); } names.push(k); });
+  const font=(sz,b,color)=>'<font>'+(b?'<b/>':'')+'<sz val="'+sz+'"/>'+(color?'<color rgb="'+color+'"/>':'')+'<name val="맑은 고딕"/><family val="2"/></font>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    +'<fonts count="5">'+font(10,0)+font(10,1)+font(16,1,'FF1F4E79')+font(11,1,'FFFFFFFF')+font(9,0,'FF555555')+'</fonts>'
+    +'<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E79"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE6F1"/><bgColor indexed="64"/></patternFill></fill></fills>'
+    +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF8EA9C1"/></left><right style="thin"><color rgb="FF8EA9C1"/></right><top style="thin"><color rgb="FF8EA9C1"/></top><bottom style="thin"><color rgb="FF8EA9C1"/></bottom><diagonal/></border></borders>'
+    +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +'<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'
+    +'<xf numFmtId="0" fontId="3" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="left" vertical="center" indent="1"/></xf>'
+    +'<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const files=[
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+docs.map((d,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((n,i)=>'<sheet name="'+xEsc(n).replace(/"/g,'&quot;')+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'},
+    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+docs.map((d,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(docs.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'xl/styles.xml',data:styles}
+  ];
+  docs.forEach((d,i)=>files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:xSheet(d)}));
+  return zipStore(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+
+// ── Word(.docx) / 한글(.rtf) : 미리보기 수정본 그대로 저장 ──
+async function wordFromModel(docs,fname){
+  const D=window.docx; const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType,ShadingType,BorderStyle}=D;
+  const F='맑은 고딕', TOTAL=10200, line={style:BorderStyle.SINGLE,size:4,color:'8EA9C1'}, bd={top:line,bottom:line,left:line,right:line};
+  const paras=(txt,o)=>String(txt==null?'':txt).split('\n').map(l=>new Paragraph({alignment:o.center?AlignmentType.CENTER:AlignmentType.LEFT,children:[new TextRun({text:l,font:F,size:o.size||18,bold:!!o.bold,color:o.color})]}));
+  const kids=[];
+  docs.forEach(function(d,di){
+    kids.push(new Paragraph({alignment:AlignmentType.CENTER,pageBreakBefore:di>0,spacing:{after:80},children:[new TextRun({text:d.title,font:F,size:34,bold:true,color:'1F4E79'})]}));
+    kids.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:140},children:[new TextRun({text:d.meta||'',font:F,size:17,color:'555555'})]}));
+    d.sections.forEach(function(sec){
+      if(sec.h) kids.push(new Paragraph({spacing:{before:140,after:60},shading:{type:ShadingType.CLEAR,fill:'1F4E79'},children:[new TextRun({text:' '+sec.h,font:F,size:19,bold:true,color:'FFFFFF'})]}));
+      if(sec.type==='table'){
+        const wts=pvWeights(sec), sum=wts.reduce((a,b)=>a+b,0), cw=wts.map(w=>Math.max(700,Math.round(w/sum*TOTAL))), tot=cw.reduce((a,b)=>a+b,0), n=wts.length;
+        const mk=(txt,j,head)=>new TableCell({width:{size:cw[j],type:WidthType.DXA},borders:bd,margins:{top:50,bottom:50,left:80,right:80},shading:head?{type:ShadingType.CLEAR,fill:'DCE6F1'}:undefined,children:paras(txt,{bold:head,center:head,size:18})});
+        const rows=[new TableRow({tableHeader:true,children:sec.headers.map((h,j)=>mk(h,j,true))})];
+        sec.rows.forEach(r=>{ const c=[]; for(let j=0;j<n;j++) c.push(mk(r[j]||'',j,false)); rows.push(new TableRow({children:c})); });
+        kids.push(new Table({width:{size:tot,type:WidthType.DXA},columnWidths:cw,rows:rows}));
+      } else {
+        kids.push(new Table({width:{size:TOTAL,type:WidthType.DXA},columnWidths:[TOTAL],rows:[new TableRow({children:[new TableCell({width:{size:TOTAL,type:WidthType.DXA},borders:bd,margins:{top:70,bottom:70,left:100,right:100},children:paras(sec.text,{size:18})})]})]}));
+      }
+    });
+  });
+  const doc=new Document({sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:850,bottom:850,left:850,right:850}}},children:kids}]});
+  downloadBlob(await Packer.toBlob(doc),fname);
+}
+function hwpFromModel(docs,fname){
+  const secs=docs.map(function(d){
+    let s=rtfTitle(d.title)+'\\pard\\plain\\qc\\f0\\fs17 '+rtfEsc(d.meta||'')+'\\par\n'+rtfGap();
+    d.sections.forEach(function(sec){
+      if(sec.h) s+=rtfRow([{t:sec.h,w:10200,bg:1,bold:1}]);
+      if(sec.type==='table'){
+        const wts=pvWeights(sec), sum=wts.reduce((a,b)=>a+b,0), cw=wts.map(w=>Math.max(650,Math.round(w/sum*10200)));
+        cw[cw.length-1]+=10200-cw.reduce((a,b)=>a+b,0);
+        s+=rtfRow(sec.headers.map((h,j)=>({t:h,w:cw[j],bg:7,bold:1,center:1,fs:8})));
+        sec.rows.forEach(r=>{ s+=rtfRow(cw.map((w,j)=>({t:r[j]||'',w:w,fs:8,center:(pvUnits(r[j]||'')<=6&&!/\n/.test(r[j]||''))?1:0}))); });
+      } else s+=rtfRow([{t:sec.text,w:10200,fs:9}]);
+      s+=rtfGap();
+    });
+    return s;
+  });
+  downloadBlob(new Blob([rtfDoc(secs)],{type:'application/rtf'}),fname);
+}
+
+// ── 버튼 동작 ──
+function pvExport(kind){
+  const docs=pvReadModel(); if(!docs.length){ alert('미리보기 내용이 없습니다.'); return; }
+  pvSaveSilent();
+  const base=pvFileBase();
+  if(kind==='xlsx') downloadBlob(xlsxBlob(docs),base+'_수정본.xlsx');
+  else if(kind==='docx') wordFromModel(docs,base+'_수정본.docx').catch(e=>alert('Word 저장 오류: '+e.message));
+  else hwpFromModel(docs,base+'_수정본.rtf');
+}
+function pvSaveSilent(){ try{ const tid=resolveSelectedTaskId()||document.getElementById('wType').value, name=document.getElementById('wName').value.trim(); localStorage.setItem('safety3_preview_v5_'+tid+'_'+name,document.getElementById('previewDocuments').innerHTML); }catch(e){} }
+function generateExcel(){
+  const I=pvInputs(); if(!I.name){ alert('작업명을 입력하세요!'); return; }
+  let docs=null, saved=null; try{ saved=localStorage.getItem('safety3_preview_v5_'+(I.tid||I.type)+'_'+I.name); }catch(e){}
+  if(saved && confirm('이 작업에서 미리보기로 수정해 저장한 내용이 있습니다.\n[확인] 수정본으로 엑셀 만들기\n[취소] 현재 입력값으로 새로 만들기')){
+    const tmp=document.createElement('div'); tmp.innerHTML=saved; docs=pvReadModel(tmp);
+  }
+  if(!docs||!docs.length) docs=buildDocModels(I);
+  downloadBlob(xlsxBlob(docs),pvFileBase()+'.xlsx');
+}
 
 // ── Word 생성 ─────────────────────────────────────
 async function generate(){
